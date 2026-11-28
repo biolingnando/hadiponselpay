@@ -1,8 +1,13 @@
 {
-"name": "hadiponselpay",
-"version": "1.0.0",
-"private": true,
-"scripts": {
-"build": "echo 'Static site ready'"
-}
+  "name": "hadiponselpay",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"const fs=require('node:fs'); if (!fs.existsSync('index.html')) { console.error('index.html tidak ditemukan'); process.exit(1); } console.log('Static site siap di-deploy');\"",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }
