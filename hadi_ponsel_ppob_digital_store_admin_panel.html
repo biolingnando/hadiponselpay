@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HADI PONSEL — Top Up Pulsa, Paket Data, Game & Token Listrik</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo (Secret 10x Click Trigger for Admin) -->
+            <button type="button" onclick="handleLogoTap()" class="flex items-center gap-2.5 group text-left select-none focus:outline-none">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-primary-500/25 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-bolt text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-primary-600 to-cyan-500 bg-clip-text text-transparent">HADI PONSEL</span>
+                    <span class="hidden sm:inline-block ml-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-50 text-primary-600 dark:bg-primary-950 dark:text-primary-400">24/7 Instan</span>
+                </div>
+            </button>
+
+            <!-- Navigation Actions (Admin button completely hidden from public navbar) -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="switchView('store')" id="navStoreBtn" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-primary-50 text-primary-600 dark:bg-primary-950/70 dark:text-primary-400 transition-all">
+                    <i class="fa-solid fa-store mr-1.5"></i><span class="hidden sm:inline">Toko</span>
+                </button>
+                <button onclick="switchView('history')" id="navHistoryBtn" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all relative">
+                    <i class="fa-solid fa-receipt mr-1.5"></i><span>Riwayat & Status</span>
+                    <span id="historyBadge" class="hidden ml-1 px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-emerald-500 text-white">0</span>
+                </button>
+                <button onclick="toggleDarkMode()" aria-label="Ganti Tema" class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== STORE VIEW ==================== -->
+    <main id="storeView" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 text-white p-6 sm:p-10 mb-8 shadow-xl border border-white/10">
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-cyan-300 mb-3">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Layanan Resmi HADI PONSEL • Cepat, Aman & Terpercaya
+                    </div>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight mb-2.5">
+                        Top Up Produk Digital <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-indigo-300">HADI PONSEL</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Isi pulsa semua operator, paket data, diamond game favorit, hingga token listrik PLN dengan harga konter bersahabat & layanan ramah.
+                    </p>
+                </div>
+
+                <!-- Live Sync Status Pill -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex items-center gap-3.5 shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-300">Katalog Layanan</div>
+                        <div id="catalogSourceLabel" class="font-display font-bold text-sm text-white">HADI PONSEL Official</div>
+                        <div id="productCountBadge" class="text-[11px] text-cyan-300 mt-0.5">0 Produk Tersedia</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 1: Category Selection -->
+        <div class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-primary-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+                    Pilih Kategori Layanan
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <button onclick="selectCategory('pulsa')" id="cat-pulsa" class="category-btn active group p-4 rounded-2xl border-2 border-primary-600 bg-primary-50/70 dark:bg-primary-950/40 text-left transition-all shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div class="font-display font-bold text-sm sm:text-base">Pulsa Reguler</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Semua Operator</div>
+                </button>
+
+                <button onclick="selectCategory('data')" id="cat-data" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <div class="font-display font-bold text-sm sm:text-base">Paket Data</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kuota Internet</div>
+                </button>
+
+                <button onclick="selectCategory('game')" id="cat-game" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div class="font-display font-bold text-sm sm:text-base">Voucher Game</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">FF, MLBB, Genshin</div>
+                </button>
+
+                <button onclick="selectCategory('pln')" id="cat-pln" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </div>
+                    <div class="font-display font-bold text-sm sm:text-base">Token Listrik</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">PLN Prabayar</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Target Number / ID Input & Provider Selection -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-6">
+            <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-2 mb-4">
+                <span class="w-6 h-6 rounded-full bg-primary-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+                <span id="targetStepTitle">Masukkan Nomor HP Tujuan</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <!-- Primary Target Input -->
+                <div id="targetMainCol" class="md:col-span-7">
+                    <label id="targetInputLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                        Nomor Handphone (Otomatis Deteksi Kartu)
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="targetInput" oninput="handleTargetInput(this.value)" placeholder="Contoh: 081234567890" class="w-full pl-4 pr-36 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none font-semibold text-base transition-all">
+                        <span id="detectedOperatorBadge" class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-3 py-1 rounded-xl text-xs font-bold bg-primary-100 text-primary-700 dark:bg-primary-900/60 dark:text-primary-300 flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-sim-card"></i>
+                            <span id="detectedOperatorText">Telkomsel</span>
+                        </span>
+                    </div>
+                    <p id="autoDetectHint" class="hidden text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span id="autoDetectHintText">Kartu Telkomsel terdeteksi! Paket otomatis ditampilkan.</span>
+                    </p>
+                </div>
+
+                <!-- Dynamic Game Zone / Server Input -->
+                <div id="zoneIdContainer" class="hidden md:col-span-5">
+                    <label id="zoneInputLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                        Server / Zone ID
+                    </label>
+                    <input type="text" id="zoneInput" placeholder="Contoh: 2145" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 outline-none font-semibold text-base transition-all">
+                    <select id="serverSelectInput" class="hidden w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 outline-none font-semibold text-sm transition-all">
+                        <option value="Asia">Server Asia</option>
+                        <option value="America">Server America</option>
+                        <option value="Europe">Server Europe</option>
+                        <option value="TW, HK, MO">Server TW, HK, MO</option>
+                    </select>
+                </div>
+
+                <!-- Provider Filter Dropdown -->
+                <div id="providerFilterWrapper" class="md:col-span-5">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                        Pilih Provider / Jenis Produk <span class="text-rose-500">*</span>
+                    </label>
+                    <select id="providerFilterSelect" onchange="filterByProvider(this.value)" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 outline-none font-semibold text-sm transition-all">
+                        <option value="">-- Pilih Provider / Game Terlebih Dahulu --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Provider Quick Pills & Product Catalog Grid -->
+        <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-primary-600 text-white text-xs flex items-center justify-center font-bold">3</span>
+                    Pilih Provider & Nominal Produk
+                </h2>
+                <span id="activeFilterSummary" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    Pilih provider di bawah atau masukkan nomor HP
+                </span>
+            </div>
+
+            <!-- Interactive Provider Pills -->
+            <div id="providerPillsContainer" class="flex flex-wrap gap-2 mb-5"></div>
+
+            <!-- Prompt State Before Choosing Provider -->
+            <div id="selectProviderPromptState" class="text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-3xl border-2 border-dashed border-primary-200 dark:border-primary-900/60">
+                <div class="w-16 h-16 rounded-2xl bg-primary-50 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 flex items-center justify-center text-2xl mx-auto mb-3 shadow-sm">
+                    <i class="fa-solid fa-hand-pointer"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Pilih Provider / Jenis Produk Terlebih Dahulu</h3>
+                <p id="promptSubtext" class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
+                    Silakan klik salah satu tombol provider di atas atau ketikkan nomor HP tujuan Anda agar daftar nominal muncul.
+                </p>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyProductState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg">Produk Tidak Ditemukan</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
+                    Belum ada produk untuk pilihan ini. Tambahkan produk baru melalui Panel Admin.
+                </p>
+            </div>
+        </div>
+
+        <!-- Store Location & Offline Outlet Section -->
+        <footer class="mt-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 text-xs font-bold">
+                        <i class="fa-solid fa-location-dot"></i> Lokasi Gerai & Konter Fisik
+                    </div>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                        Kunjungi Toko Offline Kami
+                    </h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Ingin bayar tunai langsung di tempat, beli kartu perdana fisik, atau konsultasi kendala transaksi? Silakan datang langsung ke konter resmi kami.
+                    </p>
+
+                    <div class="space-y-3 pt-1 text-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-primary-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-map-pin"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800 dark:text-slate-200">Alamat Lengkap</div>
+                                <div class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Jl. Sudirman No. 128, Kel. Tangkerang Tengah, Kec. Marpoyan Damai, Kota Pekanbaru, Riau 28125</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800 dark:text-slate-200">Jam Operasional Toko</div>
+                                <div class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Setiap Hari: 08.00 – 22.00 WIB (Website Otomatis 24 Jam)</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800 dark:text-slate-200">Layanan Bantuan & CS HADI PONSEL</div>
+                                <div class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">+62 812-7788-9900 (Fast Response)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="https://maps.google.com/?q=Pekanbaru+Riau" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold shadow-md shadow-primary-600/25 transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-diamond-turn-right"></i> Buka Petunjuk Arah (Google Maps)
+                        </a>
+                        <button type="button" onclick="copyStoreAddress()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all inline-flex items-center gap-2">
+                            <i class="fa-regular fa-copy"></i> Salin Alamat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Embedded Interactive Map -->
+                <div class="lg:col-span-7">
+                    <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-inner relative bg-slate-100 dark:bg-slate-950">
+                        <iframe
+                            title="Peta Lokasi Toko HADI PONSEL"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=101.4300%2C0.4950%2C101.4650%2C0.5250&amp;layer=mapnik&amp;marker=0.5104%2C101.4478"
+                            class="w-full h-full border-0"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==================== HISTORY VIEW ==================== -->
+    <main id="historyView" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="font-display font-extrabold text-2xl">Riwayat & Status Pesanan</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Pantau status Pending, Terkirim, atau Gagal serta SN / Token Listrik Anda.</p>
+            </div>
+            <button onclick="switchView('store')" class="px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition-all">
+                <i class="fa-solid fa-plus mr-1.5"></i>Transaksi Baru
+            </button>
+        </div>
+
+        <div id="historyList" class="space-y-4">
+            <!-- Rendered via JS -->
+        </div>
+    </main>
+
+    <!-- ==================== ADMIN & GITHUB SYNC VIEW ==================== -->
+    <main id="adminView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+        <!-- Admin Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-1">
+                    <i class="fa-solid fa-shield-halved"></i> Database Admin Rahasia • HADI PONSEL
+                </div>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Pusat Kontrol Admin & Orderan</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-all">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Keluar Mode Admin
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <button onclick="switchAdminTab('orders')" id="adminTab-orders" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-cart-flatbed"></i>
+                <span>Data Orderan Member</span>
+                <span id="pendingOrderCountBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-amber-400 text-slate-950 font-extrabold">0 Pending</span>
+            </button>
+            <button onclick="switchAdminTab('payments')" id="adminTab-payments" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Rekening Bank, E-Wallet & QRIS</span>
+            </button>
+            <button onclick="switchAdminTab('products')" id="adminTab-products" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Produk & Sinkronisasi GitHub</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: MEMBER ORDERS MANAGEMENT (PENDING / SENT / FAILED) -->
+        <section id="adminSection-orders" class="space-y-4">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display font-bold text-lg">Daftar Orderan Masuk & Bukti Transfer</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Periksa bukti pembayaran member, lalu ubah status menjadi <strong>Terkirim (Sukses)</strong> atau <strong>Gagal</strong>.</p>
+                    </div>
+                    <select id="adminOrderStatusFilter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-semibold outline-none">
+                        <option value="ALL">Semua Status Order</option>
+                        <option value="PENDING">Pending (Menunggu Proses)</option>
+                        <option value="SUCCESS">Terkirim / Sukses</option>
+                        <option value="FAILED">Gagal / Ditolak</option>
+                    </select>
+                </div>
+
+                <div id="adminOrdersContainer" class="divide-y divide-slate-200 dark:divide-slate-800">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: PAYMENT METHODS (EWALLET, BANK, QRIS IMAGE) -->
+        <section id="adminSection-payments" class="hidden space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-bold text-lg">Pengaturan E-Wallet, Bank & Gambar QRIS</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tambahkan rekening transfer bank, nomor DANA/OVO/GoPay/ShopeePay, atau unggah gambar QRIS toko Anda.</p>
+                </div>
+                <button onclick="openPaymentMethodModal()" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-md shadow-primary-600/20 transition-all shrink-0">
+                    <i class="fa-solid fa-plus mr-1.5"></i>Tambah Metode Bayar
+                </button>
+            </div>
+
+            <div id="adminPaymentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 3: PRODUCTS & GITHUB SYNC -->
+        <section id="adminSection-products" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-end gap-2.5">
+                <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-lg shadow-primary-600/25 transition-all">
+                    <i class="fa-solid fa-plus mr-1.5"></i>Tambah Produk
+                </button>
+                <button onclick="exportCatalogJSON()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition-all">
+                    <i class="fa-solid fa-download mr-1.5"></i>Export JSON (Untuk GitHub)
+                </button>
+                <button onclick="resetDefaultCatalog()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-all">
+                    <i class="fa-solid fa-rotate-left mr-1"></i>Reset Default
+                </button>
+            </div>
+
+            <!-- GitHub Sync Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-display font-bold text-lg">Sinkronisasi Katalog dari GitHub Raw JSON</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                            Masukkan URL file <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">products.json</code> dari repository GitHub Anda. Klik <strong>Export JSON</strong> untuk mendapatkan template formatnya.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="url" id="githubJsonUrlInput" placeholder="https://raw.githubusercontent.com/user/repo/main/products.json" class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:ring-2 focus:ring-primary-500 outline-none">
+                    <button onclick="syncFromGitHub()" id="syncGithubBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 shrink-0">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data GitHub
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Products Table -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="font-display font-bold text-base">Daftar Semua Produk (<span id="adminTotalCount">0</span>)</h3>
+                    <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="Cari nama produk / provider..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-primary-500 w-full sm:w-64">
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                                <th class="py-3.5 px-5 font-semibold">Kode / Produk</th>
+                                <th class="py-3.5 px-4 font-semibold">Kategori</th>
+                                <th class="py-3.5 px-4 font-semibold">Provider</th>
+                                <th class="py-3.5 px-4 font-semibold">Format ID Akun</th>
+                                <th class="py-3.5 px-4 font-semibold">Harga Jual</th>
+                                <th class="py-3.5 px-4 font-semibold">Status</th>
+                                <th class="py-3.5 px-5 font-semibold text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                            <!-- Rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== CHECKOUT MODAL (WITH MANDATORY PAYMENT PROOF UPLOAD) ==================== -->
+    <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <h3 class="font-display font-bold text-lg">Pembayaran & Upload Bukti</h3>
+                    <p class="text-xs text-slate-500">HADI PONSEL • Wajib unggah bukti transfer sebelum checkout</p>
+                </div>
+                <button onclick="closeModal('checkoutModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="py-4 space-y-3.5 text-sm">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Produk</span>
+                        <span id="modalProdName" class="font-bold text-right">Pulsa 10.000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Provider</span>
+                        <span id="modalProdProvider" class="font-semibold">Telkomsel</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Nomor / ID Tujuan</span>
+                        <span id="modalTarget" class="font-mono font-bold text-primary-600 dark:text-primary-400">081234567890</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <span class="font-semibold">Total Wajib Transfer</span>
+                        <span id="modalPrice" class="font-display font-extrabold text-lg text-primary-600 dark:text-primary-400">Rp 11.500</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Payment Method Selector from Admin Database -->
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">1. Pilih Rekening Bank / E-Wallet / QRIS</label>
+                    <select id="paymentMethodSelect" onchange="renderSelectedPaymentDetails()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-semibold outline-none">
+                        <!-- Populated from state.paymentMethods -->
+                    </select>
+                </div>
+
+                <!-- Selected Payment Details & QRIS Preview -->
+                <div id="paymentDestinationBox" class="p-4 rounded-2xl bg-primary-50/70 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800/70 space-y-2.5">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Buyer Name / WhatsApp -->
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">2. Nama Pembeli / No. WhatsApp Konfirmasi</label>
+                    <input type="text" id="buyerContactInput" placeholder="Contoh: Budi (0812xxxx)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-medium outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+
+                <!-- Mandatory Proof of Payment Upload -->
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">
+                        3. Upload Gambar Bukti Transaksi <span class="text-rose-500">* (Wajib)</span>
+                    </label>
+                    <label for="proofFileInput" class="flex flex-col items-center justify-center p-4 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-primary-500 rounded-2xl cursor-pointer bg-slate-50/70 dark:bg-slate-950/70 transition-all text-center">
+                        <div id="proofUploadPlaceholder" class="space-y-1">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-primary-600"></i>
+                            <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Klik untuk pilih foto / screenshot bukti transfer</div>
+                            <div class="text-[11px] text-slate-400">Format JPG, PNG, WEBP</div>
+                        </div>
+                        <img id="proofPreviewImg" alt="Preview Bukti Transfer" class="hidden max-h-44 rounded-xl object-contain mx-auto shadow-sm">
+                    </label>
+                    <input type="file" id="proofFileInput" accept="image/*" onchange="handleProofFileUpload(event)" class="hidden">
+                </div>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeModal('checkoutModal')" class="flex-1 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                    Batal
+                </button>
+                <button onclick="processCheckout()" id="confirmPayBtn" disabled class="flex-1 py-3 rounded-xl bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed font-bold text-sm transition-all">
+                    Upload Bukti Dulu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PIN GATE MODAL ==================== -->
+    <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl text-center">
+            <div class="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl">Verifikasi Owner HADI PONSEL</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Masukkan PIN Database Admin (Default PIN: <strong>1234</strong>)</p>
+            <input type="password" id="adminPinInput" maxlength="8" onkeydown="if(event.key==='Enter') verifyAdminPin()" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500 mb-4">
+            <div class="flex gap-2.5">
+                <button onclick="closeModal('adminPinModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">Batal</button>
+                <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-bold hover:bg-primary-700">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADD / EDIT PAYMENT METHOD MODAL ==================== -->
+    <div id="paymentMethodModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+                <h3 id="paymentModalTitle" class="font-display font-bold text-lg">Tambah E-Wallet / Bank / QRIS</h3>
+                <button onclick="closeModal('paymentMethodModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="savePaymentMethodFromForm(event)" class="space-y-4 text-sm">
+                <input type="hidden" id="payFormId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Jenis Pembayaran</label>
+                    <select id="payFormType" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none font-semibold">
+                        <option value="E-Wallet">E-Wallet (DANA, OVO, GoPay, ShopeePay)</option>
+                        <option value="Transfer Bank">Transfer Bank (BRI, BCA, Mandiri, BNI)</option>
+                        <option value="QRIS">QRIS (Scan Barcode Gambar)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Nama Penyedia (Contoh: DANA / Bank BRI / QRIS HADI PONSEL)</label>
+                    <input type="text" id="payFormName" required placeholder="Contoh: DANA / Bank BRI / QRIS" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Nomor Rekening / No. HP</label>
+                        <input type="text" id="payFormNumber" required placeholder="Contoh: 081277889900" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Atas Nama (Pemilik)</label>
+                        <input type="text" id="payFormHolder" required placeholder="Contoh: HADI PONSEL" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Upload Gambar QRIS / Logo Pembayaran (Opsional)</label>
+                    <input type="file" id="payFormImageFile" accept="image/*" onchange="handlePaymentImageUpload(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:bg-primary-50 file:text-primary-700 dark:file:bg-primary-950 dark:file:text-primary-300 file:font-bold">
+                    <img id="payFormImagePreview" alt="Preview QRIS" class="hidden mt-3 max-h-40 rounded-xl border border-slate-200 dark:border-slate-700 mx-auto object-contain">
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeModal('paymentMethodModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold">Simpan Metode</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN ORDER PROCESS MODAL (PENDING -> SUCCESS / FAILED) ==================== -->
+    <div id="orderActionModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+                <h3 class="font-display font-bold text-lg">Proses Orderan Member</h3>
+                <button onclick="closeModal('orderActionModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="orderActionDetails" class="space-y-3 text-sm mb-4"></div>
+
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Serial Number (SN) / 20 Digit Token Listrik / Catatan Admin</label>
+                    <input type="text" id="adminSnInput" placeholder="Masukkan SN / Kode Token / Alasan Gagal..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 pt-2">
+                    <button type="button" onclick="updateOrderStatus('PENDING')" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs transition-all">
+                        <i class="fa-solid fa-clock mr-1"></i>Pending
+                    </button>
+                    <button type="button" onclick="updateOrderStatus('SUCCESS')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all">
+                        <i class="fa-solid fa-paper-plane mr-1"></i>Kirim / Sukses
+                    </button>
+                    <button type="button" onclick="updateOrderStatus('FAILED')" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-all">
+                        <i class="fa-solid fa-circle-xmark mr-1"></i>Gagal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADD / EDIT PRODUCT MODAL ==================== -->
+    <div id="productFormModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+                <h3 id="productFormTitle" class="font-display font-bold text-lg">Tambah Produk Digital</h3>
+                <button onclick="closeModal('productFormModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="productForm" onsubmit="saveProductFromForm(event)" class="space-y-4 text-sm">
+                <input type="hidden" id="formProdId">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Kategori</label>
+                        <select id="formCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                            <option value="pulsa">Pulsa Reguler</option>
+                            <option value="data">Paket Data</option>
+                            <option value="game">Voucher Game</option>
+                            <option value="pln">Token Listrik PLN</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Provider / Game</label>
+                        <input type="text" id="formProvider" required placeholder="Contoh: Telkomsel / Free Fire" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Nama Produk / Nominal</label>
+                    <input type="text" id="formName" required placeholder="Contoh: Pulsa 25.000 / 140 Diamonds" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Deskripsi Singkat</label>
+                    <input type="text" id="formDesc" required placeholder="Contoh: Masa aktif +30 hari, proses instan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Harga Jual (Rp)</label>
+                        <input type="number" id="formPrice" required min="500" step="100" placeholder="26500" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Status Stok</label>
+                        <select id="formStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                            <option value="active">Aktif / Tersedia</option>
+                            <option value="empty">Gangguan / Kosong</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Game ID Format Config -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Format Input ID (Khusus Kategori Game)</label>
+                        <select id="formInputMode" onchange="toggleServerOptionsField()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none text-xs font-semibold">
+                            <option value="id_only">ID Saja (Contoh: Free Fire, PUBG Mobile)</option>
+                            <option value="id_zone">ID + Zone ID (Contoh: Mobile Legends)</option>
+                            <option value="id_server">UID + Pilihan Server (Contoh: Genshin Impact)</option>
+                        </select>
+                    </div>
+                    <div id="formServerListWrapper" class="hidden">
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Daftar Pilihan Server (Pisahkan dengan koma)</label>
+                        <input type="text" id="formServerOptions" value="Asia, America, Europe, TW/HK/MO" placeholder="Asia, America, Europe, TW/HK/MO" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none text-xs">
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeModal('productFormModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold">Simpan Produk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC (FIREBASE + ADMIN + GITHUB SYNC) ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Default Product Catalog (All Indonesian Operators + Games + PLN)
+        const DEFAULT_PRODUCTS = [
+            // PULSA REGULER
+            { id: 'PLS-TSEL-10', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 10.000', desc: 'Menambah masa aktif +15 hari', price: 11500, status: 'active' },
+            { id: 'PLS-TSEL-25', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 25.000', desc: 'Menambah masa aktif +30 hari', price: 26500, status: 'active' },
+            { id: 'PLS-TSEL-50', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 50.000', desc: 'Menambah masa aktif +45 hari', price: 51000, status: 'active' },
+            { id: 'PLS-BYU-10', category: 'pulsa', provider: 'by.U', name: 'Pulsa by.U 10.000', desc: 'Pulsa reguler by.U tanpa masa tenggang', price: 11200, status: 'active' },
+            { id: 'PLS-BYU-25', category: 'pulsa', provider: 'by.U', name: 'Pulsa by.U 25.000', desc: 'Pulsa reguler by.U instan', price: 26000, status: 'active' },
+            { id: 'PLS-ISAT-10', category: 'pulsa', provider: 'Indosat', name: 'Pulsa Indosat 10.000', desc: 'IM3 & Mentari tambah masa aktif', price: 11400, status: 'active' },
+            { id: 'PLS-ISAT-25', category: 'pulsa', provider: 'Indosat', name: 'Pulsa Indosat 25.000', desc: 'IM3 & Mentari proses otomatis', price: 26200, status: 'active' },
+            { id: 'PLS-XL-10', category: 'pulsa', provider: 'XL', name: 'Pulsa XL 10.000', desc: 'Pulsa reguler XL Axiata', price: 11400, status: 'active' },
+            { id: 'PLS-XL-25', category: 'pulsa', provider: 'XL', name: 'Pulsa XL 25.000', desc: 'Pulsa reguler XL Axiata', price: 26200, status: 'active' },
+            { id: 'PLS-AXIS-10', category: 'pulsa', provider: 'Axis', name: 'Pulsa Axis 10.000', desc: 'Pulsa reguler kartu Axis', price: 11300, status: 'active' },
+            { id: 'PLS-TRI-10', category: 'pulsa', provider: 'Tri (3)', name: 'Pulsa Tri 10.000', desc: 'Menambah masa aktif kartu 3', price: 11200, status: 'active' },
+            { id: 'PLS-SF-10', category: 'pulsa', provider: 'Smartfren', name: 'Pulsa Smartfren 10.000', desc: 'Pulsa reguler Smartfren 4G', price: 11200, status: 'active' },
+
+            // PAKET DATA
+            { id: 'DATA-TSEL-5', category: 'data', provider: 'Telkomsel', name: 'Telkomsel Combo Sakti 5GB', desc: 'Kuota Utama 5GB + Nelpon 30 Hari', price: 28000, status: 'active' },
+            { id: 'DATA-TSEL-15', category: 'data', provider: 'Telkomsel', name: 'Telkomsel InternetMAX 15GB', desc: 'Full 24 Jam Nasional 30 Hari', price: 54000, status: 'active' },
+            { id: 'DATA-BYU-10', category: 'data', provider: 'by.U', name: 'by.U Yang Bikin Nagih 10GB', desc: 'Kuota Utama 10GB 30 Hari Full 24 Jam', price: 32000, status: 'active' },
+            { id: 'DATA-BYU-23', category: 'data', provider: 'by.U', name: 'by.U Yang Bikin Jaya 23GB', desc: 'Kuota Utama 23GB 30 Hari Full 24 Jam', price: 56000, status: 'active' },
+            { id: 'DATA-ISAT-12', category: 'data', provider: 'Indosat', name: 'Freedom Internet 12GB', desc: 'Kuota Utama 24 Jam tanpa pembagian', price: 38500, status: 'active' },
+            { id: 'DATA-XL-15', category: 'data', provider: 'XL', name: 'XL Xtra Combo Flex 15GB', desc: 'Kuota 24 Jam + Bonus Akses Aplikasi', price: 42000, status: 'active' },
+            { id: 'DATA-AXIS-8', category: 'data', provider: 'Axis', name: 'Axis Bronet 24 Jam 8GB', desc: 'Kuota Nasional 30 Hari', price: 27500, status: 'active' },
+            { id: 'DATA-TRI-14', category: 'data', provider: 'Tri (3)', name: 'Tri Happy 14GB 30 Hari', desc: 'Full 24 Jam Semua Jaringan', price: 34000, status: 'active' },
+            { id: 'DATA-SF-16', category: 'data', provider: 'Smartfren', name: 'Smartfren Kuota Nonstop 16GB', desc: '24 Jam + Akses Nonstop 30 Hari', price: 36000, status: 'active' },
+
+            // VOUCHER GAME (ID Only, ID + Zone ID, UID + Server)
+            { id: 'GAME-FF-70', category: 'game', provider: 'Free Fire', name: '70 Diamonds Free Fire', desc: 'Top Up Direct via Player ID (Cukup 1 ID)', price: 10500, status: 'active', inputMode: 'id_only' },
+            { id: 'GAME-FF-140', category: 'game', provider: 'Free Fire', name: '140 Diamonds Free Fire', desc: 'Top Up Direct via Player ID (Cukup 1 ID)', price: 19800, status: 'active', inputMode: 'id_only' },
+            { id: 'GAME-ML-86', category: 'game', provider: 'Mobile Legends', name: '86 Diamonds (78 + 8 Bonus)', desc: 'Proses 1 Detik via User ID + Zone ID', price: 21500, status: 'active', inputMode: 'id_zone' },
+            { id: 'GAME-ML-WDP', category: 'game', provider: 'Mobile Legends', name: 'Weekly Diamond Pass (WDP)', desc: 'Total 220 Diamonds + Starlight Point', price: 28500, status: 'active', inputMode: 'id_zone' },
+            { id: 'GAME-GI-60', category: 'game', provider: 'Genshin Impact', name: '60 Genesis Crystals', desc: 'Top Up Resmi via UID & Pilihan Server', price: 15500, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'] },
+            { id: 'GAME-GI-330', category: 'game', provider: 'Genshin Impact', name: '300 + 30 Genesis Crystals', desc: 'Top Up Resmi via UID & Pilihan Server', price: 76000, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'] },
+            { id: 'GAME-GI-WM', category: 'game', provider: 'Genshin Impact', name: 'Blessing of the Welkin Moon', desc: '300 Genesis Crystals + 90 Primogems/Hari', price: 76000, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'] },
+
+            // TOKEN LISTRIK PLN
+            { id: 'PLN-20', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 20.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 21500, status: 'active' },
+            { id: 'PLN-50', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 50.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 51500, status: 'active' },
+            { id: 'PLN-100', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 100.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 101500, status: 'active' },
+            { id: 'PLN-200', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 200.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 201500, status: 'active' }
+        ];
+
+        // Default Payment Methods (Admin Editable)
+        const DEFAULT_PAYMENT_METHODS = [
+            { id: 'PAY-DANA', type: 'E-Wallet', name: 'DANA HADI PONSEL', number: '081277889900', holder: 'HADI PONSEL', image: '' },
+            { id: 'PAY-BRI', type: 'Transfer Bank', name: 'Bank BRI', number: '108901004567532', holder: 'HADI PONSEL', image: '' },
+            { id: 'PAY-QRIS', type: 'QRIS', name: 'QRIS All Payment', number: 'ID102030405060', holder: 'HADI PONSEL', image: 'https://placehold.co/300x300/4f46e5/ffffff?text=QRIS+HADI+PONSEL' }
+        ];
+
+        // Application State
+        let state = {
+            products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+            paymentMethods: JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS)),
+            orders: [],
+            selectedCategory: 'pulsa',
+            selectedProvider: '',
+            targetValue: '',
+            selectedProduct: null,
+            uploadedProofBase64: '',
+            tempPaymentImageBase64: '',
+            editingOrderId: null,
+            adminAuthenticated: false,
+            githubUrl: '',
+            db: null,
+            user: null
+        };
+
+        // Secret 10x Logo Click Handler (Silent below 10 clicks)
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+
+        window.handleLogoTap = function() {
+            logoTapCount += 1;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => {
+                logoTapCount = 0;
+            }, 3000);
+
+            if (logoTapCount >= 10) {
+                logoTapCount = 0;
+                clearTimeout(logoTapTimer);
+                window.openAdminGate();
+            } else {
+                window.switchView('store');
+            }
+        };
+
+        // Initialize Firebase Cloud Storage if available
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+                state.db = db;
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (!user) return;
+                    state.user = user;
+                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'hadi-ponsel-default';
+                    const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'main');
+
+                    onSnapshot(storeDocRef, (snap) => {
+                        if (snap.exists()) {
+                            const data = snap.data();
+                            if (Array.isArray(data.products) && data.products.length > 0) {
+                                state.products = data.products;
+                            }
+                            if (Array.isArray(data.paymentMethods) && data.paymentMethods.length > 0) {
+                                state.paymentMethods = data.paymentMethods;
+                            }
+                            if (Array.isArray(data.orders)) {
+                                state.orders = data.orders;
+                            }
+                            if (data.githubUrl) {
+                                state.githubUrl = data.githubUrl;
+                                const urlInput = document.getElementById('githubJsonUrlInput');
+                                if (urlInput) urlInput.value = data.githubUrl;
+                            }
+                            refreshAllUI();
+                        }
+                    }, (err) => {
+                        console.warn('Cloud snapshot fallback to local:', err);
+                    });
+                });
+            } catch (err) {
+                console.warn('Running in local storage mode:', err);
+            }
+        }
+
+        // Load & Save Local/Cloud Persistence
+        function loadLocalState() {
+            try {
+                const savedProducts = localStorage.getItem('hp_products');
+                const savedPayments = localStorage.getItem('hp_payments');
+                const savedOrders = localStorage.getItem('hp_orders');
+                const savedGithub = localStorage.getItem('hp_github_url');
+
+                if (savedProducts) {
+                    const parsed = JSON.parse(savedProducts);
+                    if (Array.isArray(parsed) && parsed.length > 0) state.products = parsed;
+                }
+                if (savedPayments) {
+                    const parsedPay = JSON.parse(savedPayments);
+                    if (Array.isArray(parsedPay) && parsedPay.length > 0) state.paymentMethods = parsedPay;
+                }
+                if (savedOrders) {
+                    const parsedOrd = JSON.parse(savedOrders);
+                    if (Array.isArray(parsedOrd)) state.orders = parsedOrd;
+                }
+                if (savedGithub) {
+                    state.githubUrl = savedGithub;
+                    const urlInput = document.getElementById('githubJsonUrlInput');
+                    if (urlInput) urlInput.value = savedGithub;
+                }
+            } catch (e) {
+                console.error('Error loading local state:', e);
+            }
+        }
+
+        async function persistState() {
+            try {
+                localStorage.setItem('hp_products', JSON.stringify(state.products));
+                localStorage.setItem('hp_payments', JSON.stringify(state.paymentMethods));
+                localStorage.setItem('hp_orders', JSON.stringify(state.orders));
+                localStorage.setItem('hp_github_url', state.githubUrl || '');
+
+                if (state.db && state.user) {
+                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'hadi-ponsel-default';
+                    const storeDocRef = doc(state.db, 'artifacts', appId, 'public', 'data', 'store_config', 'main');
+                    await setDoc(storeDocRef, {
+                        products: state.products,
+                        paymentMethods: state.paymentMethods,
+                        orders: state.orders,
+                        githubUrl: state.githubUrl || '',
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                }
+            } catch (e) {
+                console.warn('Persist warning:', e);
+            }
+        }
+
+        // Formatting Utilities
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-500',
+                error: 'bg-rose-600 text-white border-rose-500',
+                warning: 'bg-amber-500 text-slate-950 border-amber-400',
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span class="flex-1">${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        };
+
+        // Dark Mode Toggle
+        window.toggleDarkMode = function() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('hp_theme', isDark ? 'dark' : 'light');
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+            }
+        };
+
+        // View Navigation
+        window.switchView = function(viewName) {
+            const views = ['storeView', 'historyView', 'adminView'];
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            const navStoreBtn = document.getElementById('navStoreBtn');
+            const navHistoryBtn = document.getElementById('navHistoryBtn');
+
+            if (viewName === 'store') {
+                document.getElementById('storeView')?.classList.remove('hidden');
+                if (navStoreBtn) navStoreBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-primary-50 text-primary-600 dark:bg-primary-950/70 dark:text-primary-400 transition-all';
+                if (navHistoryBtn) navHistoryBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all relative';
+            } else if (viewName === 'history') {
+                document.getElementById('historyView')?.classList.remove('hidden');
+                if (navHistoryBtn) navHistoryBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-primary-50 text-primary-600 dark:bg-primary-950/70 dark:text-primary-400 transition-all relative';
+                if (navStoreBtn) navStoreBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+                renderHistoryView();
+            } else if (viewName === 'admin') {
+                if (!state.adminAuthenticated) {
+                    window.openAdminGate();
+                    return;
+                }
+                document.getElementById('adminView')?.classList.remove('hidden');
+                renderAdminOrders();
+                renderAdminPayments();
+                renderAdminTable();
+            }
+        };
+
+        // Secret Admin Gate & Authentication
+        window.openAdminGate = function() {
+            const pinInput = document.getElementById('adminPinInput');
+            if (pinInput) pinInput.value = '';
+            document.getElementById('adminPinModal')?.classList.remove('hidden');
+            setTimeout(() => pinInput?.focus(), 100);
+        };
+
+        window.verifyAdminPin = function() {
+            const pin = document.getElementById('adminPinInput')?.value || '';
+            if (pin === '1234') {
+                state.adminAuthenticated = true;
+                closeModal('adminPinModal');
+                window.switchView('admin');
+                showToast('Selamat datang di Database Admin HADI PONSEL!', 'success');
+            } else {
+                showToast('PIN Admin salah! Coba lagi.', 'error');
+            }
+        };
+
+        window.switchAdminTab = function(tabName) {
+            ['orders', 'payments', 'products'].forEach(tab => {
+                const sec = document.getElementById(`adminSection-${tab}`);
+                const btn = document.getElementById(`adminTab-${tab}`);
+                if (sec) sec.classList.toggle('hidden', tab !== tabName);
+                if (btn) {
+                    if (tab === tabName) {
+                        btn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all flex items-center gap-2';
+                    } else {
+                        btn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all flex items-center gap-2';
+                    }
+                }
+            });
+
+            if (tabName === 'orders') renderAdminOrders();
+            if (tabName === 'payments') renderAdminPayments();
+            if (tabName === 'products') renderAdminTable();
+        };
+
+        // Operator Auto-Detection for Indonesian Phone Prefixes
+        function detectIndonesianOperator(rawInput) {
+            let digits = String(rawInput || '').replace(/\D/g, '');
+            if (digits.startsWith('62')) {
+                digits = '0' + digits.slice(2);
+            }
+            if (digits.length < 4) return null;
+
+            const p5 = digits.slice(0, 5);
+            const p4 = digits.slice(0, 4);
+
+            // Check by.U first (08515, 08516, 08517, 08518)
+            if (['08515', '08516', '08517', '08518'].includes(p5)) {
+                return 'by.U';
+            }
+            // Telkomsel
+            if (['0811', '0812', '0813', '0821', '0822', '0823', '0851', '0852', '0853'].includes(p4)) {
+                return 'Telkomsel';
+            }
+            // Indosat Ooredoo
+            if (['0814', '0815', '0816', '0855', '0856', '0857', '0858'].includes(p4)) {
+                return 'Indosat';
+            }
+            // XL Axiata
+            if (['0817', '0818', '0819', '0859', '0877', '0878'].includes(p4)) {
+                return 'XL';
+            }
+            // Axis
+            if (['0831', '0832', '0833', '0838'].includes(p4)) {
+                return 'Axis';
+            }
+            // Tri (3)
+            if (['0895', '0896', '0897', '0898', '0899'].includes(p4)) {
+                return 'Tri (3)';
+            }
+            // Smartfren
+            if (['0881', '0882', '0883', '0884', '0885', '0886', '0887', '0888', '0889'].includes(p4)) {
+                return 'Smartfren';
+            }
+            return null;
+        }
+
+        // Category Selection
+        window.selectCategory = function(cat) {
+            state.selectedCategory = cat;
+            state.selectedProvider = '';
+
+            ['pulsa', 'data', 'game', 'pln'].forEach(c => {
+                const btn = document.getElementById(`cat-${c}`);
+                if (!btn) return;
+                if (c === cat) {
+                    btn.className = 'category-btn active group p-4 rounded-2xl border-2 border-primary-600 bg-primary-50/70 dark:bg-primary-950/40 text-left transition-all shadow-sm';
+                } else {
+                    btn.className = 'category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all';
+                }
+            });
+
+            const targetStepTitle = document.getElementById('targetStepTitle');
+            const targetInputLabel = document.getElementById('targetInputLabel');
+            const targetInput = document.getElementById('targetInput');
+            const detectedBadge = document.getElementById('detectedOperatorBadge');
+            const autoHint = document.getElementById('autoDetectHint');
+
+            if (detectedBadge) detectedBadge.classList.add('hidden');
+            if (autoHint) autoHint.classList.add('hidden');
+            updateGameDynamicInputs();
+
+            if (cat === 'pulsa' || cat === 'data') {
+                if (targetStepTitle) targetStepTitle.textContent = 'Masukkan Nomor HP Tujuan';
+                if (targetInputLabel) targetInputLabel.textContent = 'Nomor Handphone (Otomatis Deteksi Kartu)';
+                if (targetInput) targetInput.placeholder = 'Contoh: 081234567890';
+                // Re-check existing phone number if already typed
+                if (targetInput && targetInput.value.trim().length >= 4) {
+                    window.handleTargetInput(targetInput.value);
+                }
+            } else if (cat === 'game') {
+                if (targetStepTitle) targetStepTitle.textContent = 'Masukkan User ID / UID Akun Game';
+                if (targetInputLabel) targetInputLabel.textContent = 'User ID / Player ID / UID';
+                if (targetInput) targetInput.placeholder = 'Masukkan ID Akun Game Anda';
+            } else if (cat === 'pln') {
+                if (targetStepTitle) targetStepTitle.textContent = 'Masukkan Nomor Meter / ID Pelanggan PLN';
+                if (targetInputLabel) targetInputLabel.textContent = 'Nomor Meter / IDPEL PLN (11-12 Digit)';
+                if (targetInput) targetInput.placeholder = 'Contoh: 538712345678';
+            }
+
+            populateProviderControls();
+            renderCatalogGrid();
+        };
+
+        // Handle Target Number / ID Typing
+        window.handleTargetInput = function(val) {
+            state.targetValue = val.trim();
+            const detectedBadge = document.getElementById('detectedOperatorBadge');
+            const detectedText = document.getElementById('detectedOperatorText');
+            const autoHint = document.getElementById('autoDetectHint');
+            const autoHintText = document.getElementById('autoDetectHintText');
+
+            if (state.selectedCategory === 'pulsa' || state.selectedCategory === 'data') {
+                const operator = detectIndonesianOperator(val);
+                if (operator) {
+                    if (detectedBadge) detectedBadge.classList.remove('hidden');
+                    if (detectedText) detectedText.textContent = operator;
+                    if (autoHint) autoHint.classList.remove('hidden');
+                    if (autoHintText) autoHintText.textContent = `Kartu ${operator} terdeteksi! Daftar produk ${operator} otomatis ditampilkan.`;
+
+                    if (state.selectedProvider !== operator) {
+                        state.selectedProvider = operator;
+                        const selectEl = document.getElementById('providerFilterSelect');
+                        if (selectEl) selectEl.value = operator;
+                        populateProviderControls();
+                        renderCatalogGrid();
+                    }
+                } else {
+                    if (detectedBadge) detectedBadge.classList.add('hidden');
+                    if (autoHint) autoHint.classList.add('hidden');
+                }
+            }
+        };
+
+        // Update Game Zone ID / Server Dropdown based on selected game product
+        function updateGameDynamicInputs() {
+            const zoneContainer = document.getElementById('zoneIdContainer');
+            const zoneLabel = document.getElementById('zoneInputLabel');
+            const zoneInput = document.getElementById('zoneInput');
+            const serverSelect = document.getElementById('serverSelectInput');
+            const targetMainCol = document.getElementById('targetMainCol');
+            const providerWrapper = document.getElementById('providerFilterWrapper');
+
+            if (!zoneContainer || !targetMainCol || !providerWrapper) return;
+
+            if (state.selectedCategory !== 'game' || !state.selectedProvider) {
+                zoneContainer.classList.add('hidden');
+                targetMainCol.className = 'md:col-span-7';
+                providerWrapper.className = 'md:col-span-5';
+                return;
+            }
+
+            const sampleProd = state.products.find(
+                p => p.category === 'game' && p.provider.toLowerCase() === state.selectedProvider.toLowerCase()
+            );
+            const mode = sampleProd?.inputMode || 'id_only';
+
+            if (mode === 'id_only') {
+                zoneContainer.classList.add('hidden');
+                targetMainCol.className = 'md:col-span-7';
+                providerWrapper.className = 'md:col-span-5';
+            } else if (mode === 'id_zone') {
+                zoneContainer.classList.remove('hidden');
+                targetMainCol.className = 'md:col-span-4';
+                zoneContainer.className = 'md:col-span-4';
+                providerWrapper.className = 'md:col-span-4';
+                if (zoneLabel) zoneLabel.textContent = 'Zone ID / Server ID';
+                if (zoneInput) {
+                    zoneInput.classList.remove('hidden');
+                    zoneInput.placeholder = 'Contoh: 2145';
+                }
+                if (serverSelect) serverSelect.classList.add('hidden');
+            } else if (mode === 'id_server') {
+                zoneContainer.classList.remove('hidden');
+                targetMainCol.className = 'md:col-span-4';
+                zoneContainer.className = 'md:col-span-4';
+                providerWrapper.className = 'md:col-span-4';
+                if (zoneLabel) zoneLabel.textContent = 'Pilih Server Game';
+                if (zoneInput) zoneInput.classList.add('hidden');
+                if (serverSelect) {
+                    serverSelect.classList.remove('hidden');
+                    const servers = Array.isArray(sampleProd?.serverOptions) && sampleProd.serverOptions.length > 0
+                        ? sampleProd.serverOptions
+                        : ['Asia', 'America', 'Europe', 'TW, HK, MO'];
+                    serverSelect.innerHTML = servers.map(s => `<option value="${escapeHtml(s)}">Server ${escapeHtml(s)}</option>`).join('');
+                }
+            }
+        }
+
+        // Populate Provider Dropdown & Quick Pills
+        function populateProviderControls() {
+            const catProducts = state.products.filter(p => p.category === state.selectedCategory);
+            const providers = [...new Set(catProducts.map(p => p.provider))];
+
+            const selectEl = document.getElementById('providerFilterSelect');
+            if (selectEl) {
+                selectEl.innerHTML = `<option value="">-- Pilih Provider / Produk (${providers.length} Tersedia) --</option>` +
+                    providers.map(prov => `<option value="${escapeHtml(prov)}" ${state.selectedProvider === prov ? 'selected' : ''}>${escapeHtml(prov)}</option>`).join('');
+            }
+
+            const pillsContainer = document.getElementById('providerPillsContainer');
+            if (pillsContainer) {
+                pillsContainer.innerHTML = providers.map(prov => {
+                    const isSelected = state.selectedProvider === prov;
+                    return `
+                        <button type="button" onclick="filterByProvider('${escapeHtml(prov)}')"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
+                                isSelected
+                                    ? 'bg-primary-600 text-white border-primary-600 shadow-md shadow-primary-600/25'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-primary-500'
+                            }">
+                            ${escapeHtml(prov)}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const countBadge = document.getElementById('productCountBadge');
+            if (countBadge) countBadge.textContent = `${state.products.length} Produk Tersedia`;
+        }
+
+        window.filterByProvider = function(provider) {
+            state.selectedProvider = provider;
+            const selectEl = document.getElementById('providerFilterSelect');
+            if (selectEl) selectEl.value = provider;
+            updateGameDynamicInputs();
+            populateProviderControls();
+            renderCatalogGrid();
+        };
+
+        // Render Catalog Grid (Hidden until a provider is selected)
+        function renderCatalogGrid() {
+            const promptEl = document.getElementById('selectProviderPromptState');
+            const gridEl = document.getElementById('productsGrid');
+            const emptyEl = document.getElementById('emptyProductState');
+            const summaryEl = document.getElementById('activeFilterSummary');
+
+            if (!promptEl || !gridEl || !emptyEl) return;
+
+            if (!state.selectedProvider) {
+                promptEl.classList.remove('hidden');
+                gridEl.classList.add('hidden');
+                emptyEl.classList.add('hidden');
+                if (summaryEl) summaryEl.textContent = 'Pilih provider di atas atau ketik nomor HP tujuan';
+                return;
+            }
+
+            promptEl.classList.add('hidden');
+            const filtered = state.products.filter(
+                p => p.category === state.selectedCategory && p.provider.toLowerCase() === state.selectedProvider.toLowerCase()
+            );
+
+            if (summaryEl) {
+                summaryEl.textContent = `Menampilkan ${filtered.length} paket untuk ${state.selectedProvider}`;
+            }
+
+            if (filtered.length === 0) {
+                gridEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            gridEl.classList.remove('hidden');
+
+            gridEl.innerHTML = filtered.map(prod => {
+                const isAvailable = prod.status === 'active';
+                return `
+                    <div class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between ${!isAvailable ? 'opacity-60' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-primary-50 text-primary-600 dark:bg-primary-950/80 dark:text-primary-400">
+                                    ${escapeHtml(prod.provider)}
+                                </span>
+                                <span class="text-[11px] font-semibold ${isAvailable ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
+                                    ${isAvailable ? '● Tersedia' : '● Gangguan'}
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                ${escapeHtml(prod.name)}
+                            </h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                ${escapeHtml(prod.desc)}
+                            </p>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[11px] text-slate-400">Harga</div>
+                                <div class="font-display font-extrabold text-base text-primary-600 dark:text-primary-400">
+                                    ${formatRupiah(prod.price)}
+                                </div>
+                            </div>
+                            <button type="button" ${!isAvailable ? 'disabled' : `onclick="openCheckoutModal('${escapeHtml(prod.id)}')"`}
+                                class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                                    isAvailable
+                                        ? 'bg-primary-600 hover:bg-primary-700 text-white shadow-md shadow-primary-600/20'
+                                        : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+                                }">
+                                ${isAvailable ? 'Beli Sekarang' : 'Kosong'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Open Checkout Modal & Validate Target Input
+        window.openCheckoutModal = function(prodId) {
+            const prod = state.products.find(p => p.id === prodId);
+            if (!prod) return;
+
+            const rawTarget = document.getElementById('targetInput')?.value.trim() || '';
+            if (!rawTarget) {
+                showToast('Harap masukkan Nomor HP / ID Tujuan terlebih dahulu!', 'warning');
+                document.getElementById('targetInput')?.focus();
+                return;
+            }
+
+            let formattedTarget = rawTarget;
+            if (prod.category === 'game') {
+                const mode = prod.inputMode || 'id_only';
+                if (mode === 'id_zone') {
+                    const zoneVal = document.getElementById('zoneInput')?.value.trim() || '';
+                    if (!zoneVal) {
+                        showToast('Harap masukkan Zone ID / Server ID game Anda!', 'warning');
+                        document.getElementById('zoneInput')?.focus();
+                        return;
+                    }
+                    formattedTarget = `${rawTarget} (${zoneVal})`;
+                } else if (mode === 'id_server') {
+                    const serverVal = document.getElementById('serverSelectInput')?.value || 'Asia';
+                    formattedTarget = `${rawTarget} [Server: ${serverVal}]`;
+                }
+            }
+
+            state.selectedProduct = prod;
+            state.targetValue = formattedTarget;
+            state.uploadedProofBase64 = '';
+
+            document.getElementById('modalProdName').textContent = prod.name;
+            document.getElementById('modalProdProvider').textContent = prod.provider;
+            document.getElementById('modalTarget').textContent = formattedTarget;
+            document.getElementById('modalPrice').textContent = formatRupiah(prod.price);
+
+            // Reset Proof Upload UI & Disable Checkout Button until proof is uploaded
+            const proofInput = document.getElementById('proofFileInput');
+            const proofImg = document.getElementById('proofPreviewImg');
+            const proofPlaceholder = document.getElementById('proofUploadPlaceholder');
+            const confirmBtn = document.getElementById('confirmPayBtn');
+
+            if (proofInput) proofInput.value = '';
+            if (proofImg) {
+                proofImg.src = '';
+                proofImg.classList.add('hidden');
+            }
+            if (proofPlaceholder) proofPlaceholder.classList.remove('hidden');
+            if (confirmBtn) {
+                confirmBtn.disabled = true;
+                confirmBtn.className = 'flex-1 py-3 rounded-xl bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed font-bold text-sm transition-all';
+                confirmBtn.textContent = 'Upload Bukti Dulu';
+            }
+
+            // Populate Payment Methods
+            const paySelect = document.getElementById('paymentMethodSelect');
+            if (paySelect) {
+                paySelect.innerHTML = state.paymentMethods.map(pm =>
+                    `<option value="${escapeHtml(pm.id)}">${escapeHtml(pm.type)} — ${escapeHtml(pm.name)}</option>`
+                ).join('');
+            }
+            renderSelectedPaymentDetails();
+            document.getElementById('checkoutModal')?.classList.remove('hidden');
+        };
+
+        window.renderSelectedPaymentDetails = function() {
+            const paySelect = document.getElementById('paymentMethodSelect');
+            const box = document.getElementById('paymentDestinationBox');
+            if (!paySelect || !box) return;
+
+            const pm = state.paymentMethods.find(m => m.id === paySelect.value) || state.paymentMethods[0];
+            if (!pm) {
+                box.innerHTML = '<div class="text-xs text-rose-500">Belum ada rekening/QRIS terdaftar di Admin.</div>';
+                return;
+            }
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase text-primary-600 dark:text-primary-400">${escapeHtml(pm.type)} • ${escapeHtml(pm.name)}</div>
+                        <div class="font-mono font-extrabold text-base text-slate-900 dark:text-white mt-0.5">${escapeHtml(pm.number)}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">A/N: <strong>${escapeHtml(pm.holder)}</strong></div>
+                    </div>
+                    <button type="button" onclick="copyTextValue('${escapeHtml(pm.number)}', 'Nomor rekening/tujuan disalin!')" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-primary-500 transition-all shrink-0">
+                        <i class="fa-regular fa-copy mr-1"></i>Salin
+                    </button>
+                </div>
+                ${pm.image ? `
+                    <div class="pt-2 border-t border-primary-200/70 dark:border-primary-800/60 text-center">
+                        <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Scan Gambar QRIS / Pembayaran:</div>
+                        <img src="${escapeHtml(pm.image)}" alt="QRIS ${escapeHtml(pm.name)}" class="max-h-48 mx-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-1.5 object-contain">
+                    </div>
+                ` : ''}
+            `;
+        };
+
+        // Handle Mandatory Proof of Payment Image Upload
+        window.handleProofFileUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                state.uploadedProofBase64 = e.target.result;
+                const proofImg = document.getElementById('proofPreviewImg');
+                const proofPlaceholder = document.getElementById('proofUploadPlaceholder');
+                const confirmBtn = document.getElementById('confirmPayBtn');
+
+                if (proofImg) {
+                    proofImg.src = state.uploadedProofBase64;
+                    proofImg.classList.remove('hidden');
+                }
+                if (proofPlaceholder) proofPlaceholder.classList.add('hidden');
+
+                if (confirmBtn) {
+                    confirmBtn.disabled = false;
+                    confirmBtn.className = 'flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition-all';
+                    confirmBtn.textContent = 'Kirim Bukti & Checkout';
+                }
+                showToast('Bukti transaksi berhasil dilampirkan!', 'success');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // Process Member Order Checkout
+        window.processCheckout = async function() {
+            if (!state.selectedProduct) return;
+            if (!state.uploadedProofBase64) {
+                showToast('Wajib mengunggah gambar bukti transfer terlebih dahulu!', 'error');
+                return;
+            }
+
+            const paySelect = document.getElementById('paymentMethodSelect');
+            const pm = state.paymentMethods.find(m => m.id === paySelect?.value) || state.paymentMethods[0];
+            const buyerContact = document.getElementById('buyerContactInput')?.value.trim() || 'Member HADI PONSEL';
+
+            const newOrder = {
+                orderId: 'HP-' + Date.now().toString().slice(-6),
+                date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+                productName: state.selectedProduct.name,
+                provider: state.selectedProduct.provider,
+                category: state.selectedProduct.category,
+                target: state.targetValue,
+                price: state.selectedProduct.price,
+                paymentMethod: pm ? `${pm.type} (${pm.name})` : 'Transfer',
+                buyerContact: buyerContact,
+                proofImage: state.uploadedProofBase64,
+                status: 'PENDING', // PENDING | SUCCESS | FAILED
+                sn: ''
+            };
+
+            state.orders.unshift(newOrder);
+            await persistState();
+
+            closeModal('checkoutModal');
+            updateHistoryBadge();
+            showToast(`Pesanan ${newOrder.orderId} berhasil dikirim! Status: PENDING.`, 'success');
+            window.switchView('history');
+        };
+
+        // Render Member Order History
+        function updateHistoryBadge() {
+            const badge = document.getElementById('historyBadge');
+            if (!badge) return;
+            if (state.orders.length > 0) {
+                badge.textContent = state.orders.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderHistoryView() {
+            const listEl = document.getElementById('historyList');
+            if (!listEl) return;
+
+            if (state.orders.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg">Belum Ada Transaksi</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pesanan pulsa, paket data, game, atau token listrik Anda akan muncul di sini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = state.orders.map(ord => {
+                const statusBadge = ord.status === 'SUCCESS'
+                    ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Terkirim / Sukses</span>'
+                    : ord.status === 'FAILED'
+                        ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400"><i class="fa-solid fa-circle-xmark mr-1"></i>Gagal</span>'
+                        : '<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400"><i class="fa-solid fa-clock mr-1"></i>Pending (Diproses Admin)</span>';
+
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                            <div>
+                                <span class="font-mono font-bold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(ord.orderId)}</span>
+                                <span class="text-xs text-slate-400 ml-2">${escapeHtml(ord.date)}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <div>
+                                <div class="text-xs text-slate-400">Produk & Provider</div>
+                                <div class="font-bold">${escapeHtml(ord.productName)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(ord.provider)})</span></div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Nomor / ID Tujuan</div>
+                                <div class="font-mono font-bold text-slate-800 dark:text-slate-200">${escapeHtml(ord.target)}</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Metode Pembayaran</div>
+                                <div class="font-semibold text-xs">${escapeHtml(ord.paymentMethod)}</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Total Bayar</div>
+                                <div class="font-display font-extrabold text-primary-600 dark:text-primary-400">${formatRupiah(ord.price)}</div>
+                            </div>
+                        </div>
+
+                        ${ord.sn ? `
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase text-slate-400">Serial Number (SN) / Token / Catatan:</div>
+                                    <div class="font-mono font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">${escapeHtml(ord.sn)}</div>
+                                </div>
+                                <button type="button" onclick="copyTextValue('${escapeHtml(ord.sn)}', 'SN / Token disalin!')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0">
+                                    Salin
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== ADMIN: ORDERS MANAGEMENT ====================
+        window.renderAdminOrders = function() {
+            const container = document.getElementById('adminOrdersContainer');
+            const filter = document.getElementById('adminOrderStatusFilter')?.value || 'ALL';
+            const pendingBadge = document.getElementById('pendingOrderCountBadge');
+
+            const pendingCount = state.orders.filter(o => o.status === 'PENDING').length;
+            if (pendingBadge) pendingBadge.textContent = `${pendingCount} Pending`;
+
+            if (!container) return;
+
+            const filteredOrders = filter === 'ALL'
+                ? state.orders
+                : state.orders.filter(o => o.status === filter);
+
+            if (filteredOrders.length === 0) {
+                container.innerHTML = `<div class="p-10 text-center text-sm text-slate-500">Belum ada data orderan pada filter ini.</div>`;
+                return;
+            }
+
+            container.innerHTML = filteredOrders.map(ord => {
+                const statusPill = ord.status === 'SUCCESS'
+                    ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">Terkirim / Sukses</span>'
+                    : ord.status === 'FAILED'
+                        ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400">Gagal</span>'
+                        : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400">Pending</span>';
+
+                return `
+                    <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/60 dark:hover:bg-slate-950/40 transition-all">
+                        <div class="flex items-start gap-4">
+                            ${ord.proofImage ? `
+                                <img src="${escapeHtml(ord.proofImage)}" alt="Bukti" onclick="openOrderActionModal('${escapeHtml(ord.orderId)}')" class="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 cursor-pointer shrink-0">
+                            ` : ''}
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono font-bold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(ord.orderId)}</span>
+                                    ${statusPill}
+                                    <span class="text-xs text-slate-400">${escapeHtml(ord.date)}</span>
+                                </div>
+                                <div class="font-display font-bold text-base">${escapeHtml(ord.productName)} — <span class="text-primary-600 dark:text-primary-400">${formatRupiah(ord.price)}</span></div>
+                                <div class="text-xs text-slate-600 dark:text-slate-300">
+                                    Tujuan: <strong class="font-mono">${escapeHtml(ord.target)}</strong> • Pembeli: <strong>${escapeHtml(ord.buyerContact)}</strong> • Via: ${escapeHtml(ord.paymentMethod)}
+                                </div>
+                                ${ord.sn ? `<div class="text-xs font-mono text-emerald-600 dark:text-emerald-400">SN/Catatan: ${escapeHtml(ord.sn)}</div>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="openOrderActionModal('${escapeHtml(ord.orderId)}')" class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold shadow-sm transition-all">
+                                <i class="fa-solid fa-sliders mr-1.5"></i>Proses / Cek Bukti
+                            </button>
+                            <button type="button" onclick="deleteOrder('${escapeHtml(ord.orderId)}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-600 text-xs font-bold transition-all" title="Hapus Order">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.openOrderActionModal = function(orderId) {
+            const ord = state.orders.find(o => o.orderId === orderId);
+            if (!ord) return;
+            state.editingOrderId = orderId;
+
+            const detailsEl = document.getElementById('orderActionDetails');
+            const snInput = document.getElementById('adminSnInput');
+            if (snInput) snInput.value = ord.sn || '';
+
+            if (detailsEl) {
+                detailsEl.innerHTML = `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+                        <div class="flex justify-between"><span class="text-slate-400">ID Order:</span><strong class="font-mono">${escapeHtml(ord.orderId)}</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Produk:</span><strong>${escapeHtml(ord.productName)} (${escapeHtml(ord.provider)})</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Tujuan:</span><strong class="font-mono text-primary-600">${escapeHtml(ord.target)}</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Nominal Transfer:</span><strong>${formatRupiah(ord.price)} (${escapeHtml(ord.paymentMethod)})</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Kontak Pembeli:</span><strong>${escapeHtml(ord.buyerContact)}</strong></div>
+                    </div>
+                    ${ord.proofImage ? `
+                        <div class="text-center">
+                            <div class="text-xs font-bold text-slate-500 mb-1.5">Bukti Transaksi Member:</div>
+                            <img src="${escapeHtml(ord.proofImage)}" alt="Bukti Transfer" class="max-h-60 mx-auto rounded-2xl border border-slate-200 dark:border-slate-700 object-contain">
+                        </div>
+                    ` : '<div class="text-xs text-rose-500">Tidak ada gambar bukti.</div>'}
+                `;
+            }
+
+            document.getElementById('orderActionModal')?.classList.remove('hidden');
+        };
+
+        window.updateOrderStatus = async function(newStatus) {
+            if (!state.editingOrderId) return;
+            const ord = state.orders.find(o => o.orderId === state.editingOrderId);
+            if (!ord) return;
+
+            const snVal = document.getElementById('adminSnInput')?.value.trim() || '';
+            ord.status = newStatus;
+            ord.sn = snVal;
+
+            await persistState();
+            closeModal('orderActionModal');
+            renderAdminOrders();
+            updateHistoryBadge();
+            showToast(`Status order ${ord.orderId} diperbarui menjadi ${newStatus}!`, 'success');
+        };
+
+        window.deleteOrder = async function(orderId) {
+            state.orders = state.orders.filter(o => o.orderId !== orderId);
+            await persistState();
+            renderAdminOrders();
+            updateHistoryBadge();
+            showToast('Data orderan berhasil dihapus.', 'info');
+        };
+
+        // ==================== ADMIN: PAYMENT METHODS (EWALLET / BANK / QRIS) ====================
+        window.renderAdminPayments = function() {
+            const grid = document.getElementById('adminPaymentsGrid');
+            if (!grid) return;
+
+            if (state.paymentMethods.length === 0) {
+                grid.innerHTML = `<div class="col-span-full p-8 text-center text-sm text-slate-500 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">Belum ada rekening bank, e-wallet, atau QRIS.</div>`;
+                return;
+            }
+
+            grid.innerHTML = state.paymentMethods.map(pm => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-primary-50 text-primary-600 dark:bg-primary-950 dark:text-primary-400">
+                                ${escapeHtml(pm.type)}
+                            </span>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="openPaymentMethodModal('${escapeHtml(pm.id)}')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" onclick="deletePaymentMethod('${escapeHtml(pm.id)}')" class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-600 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-lg">${escapeHtml(pm.name)}</h3>
+                        <div class="font-mono font-bold text-sm text-slate-700 dark:text-slate-200">${escapeHtml(pm.number)}</div>
+                        <div class="text-xs text-slate-500">Atas Nama: <strong>${escapeHtml(pm.holder)}</strong></div>
+                        ${pm.image ? `<img src="${escapeHtml(pm.image)}" alt="QRIS" class="mt-2 max-h-32 rounded-xl border border-slate-200 dark:border-slate-700 object-contain bg-white p-1">` : ''}
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.openPaymentMethodModal = function(payId = '') {
+            state.tempPaymentImageBase64 = '';
+            const preview = document.getElementById('payFormImagePreview');
+            const fileInput = document.getElementById('payFormImageFile');
+            if (fileInput) fileInput.value = '';
+            if (preview) {
+                preview.src = '';
+                preview.classList.add('hidden');
+            }
+
+            if (payId) {
+                const pm = state.paymentMethods.find(m => m.id === payId);
+                if (!pm) return;
+                document.getElementById('paymentModalTitle').textContent = 'Edit Rekening / E-Wallet / QRIS';
+                document.getElementById('payFormId').value = pm.id;
+                document.getElementById('payFormType').value = pm.type;
+                document.getElementById('payFormName').value = pm.name;
+                document.getElementById('payFormNumber').value = pm.number;
+                document.getElementById('payFormHolder').value = pm.holder;
+                if (pm.image) {
+                    state.tempPaymentImageBase64 = pm.image;
+                    if (preview) {
+                        preview.src = pm.image;
+                        preview.classList.remove('hidden');
+                    }
+                }
+            } else {
+                document.getElementById('paymentModalTitle').textContent = 'Tambah E-Wallet / Bank / QRIS';
+                document.getElementById('payFormId').value = '';
+                document.getElementById('payFormType').value = 'E-Wallet';
+                document.getElementById('payFormName').value = '';
+                document.getElementById('payFormNumber').value = '';
+                document.getElementById('payFormHolder').value = 'HADI PONSEL';
+            }
+
+            document.getElementById('paymentMethodModal')?.classList.remove('hidden');
+        };
+
+        window.handlePaymentImageUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                state.tempPaymentImageBase64 = e.target.result;
+                const preview = document.getElementById('payFormImagePreview');
+                if (preview) {
+                    preview.src = state.tempPaymentImageBase64;
+                    preview.classList.remove('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.savePaymentMethodFromForm = async function(event) {
+            event.preventDefault();
+            const id = document.getElementById('payFormId').value || ('PAY-' + Date.now());
+            const type = document.getElementById('payFormType').value;
+            const name = document.getElementById('payFormName').value.trim();
+            const number = document.getElementById('payFormNumber').value.trim();
+            const holder = document.getElementById('payFormHolder').value.trim();
+
+            const existingIdx = state.paymentMethods.findIndex(m => m.id === id);
+            const payload = {
+                id,
+                type,
+                name,
+                number,
+                holder,
+                image: state.tempPaymentImageBase64
+            };
+
+            if (existingIdx >= 0) {
+                state.paymentMethods[existingIdx] = payload;
+            } else {
+                state.paymentMethods.push(payload);
+            }
+
+            await persistState();
+            closeModal('paymentMethodModal');
+            renderAdminPayments();
+            showToast('Metode pembayaran berhasil disimpan!', 'success');
+        };
+
+        window.deletePaymentMethod = async function(payId) {
+            state.paymentMethods = state.paymentMethods.filter(m => m.id !== payId);
+            await persistState();
+            renderAdminPayments();
+            showToast('Metode pembayaran dihapus.', 'info');
+        };
+
+        // ==================== ADMIN: PRODUCTS & GITHUB SYNC ====================
+        window.renderAdminTable = function() {
+            const tbody = document.getElementById('adminProductsTableBody');
+            const totalSpan = document.getElementById('adminTotalCount');
+            const query = (document.getElementById('adminSearchInput')?.value || '').toLowerCase().trim();
+
+            if (totalSpan) totalSpan.textContent = state.products.length;
+            if (!tbody) return;
+
+            const filtered = state.products.filter(p =>
+                p.name.toLowerCase().includes(query) ||
+                p.provider.toLowerCase().includes(query) ||
+                p.id.toLowerCase().includes(query)
+            );
+
+            tbody.innerHTML = filtered.map(prod => {
+                const modeLabel = prod.category === 'game'
+                    ? (prod.inputMode === 'id_zone' ? 'ID + Zone ID' : prod.inputMode === 'id_server' ? 'UID + Server' : 'ID Saja')
+                    : '-';
+
+                return `
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-950/50 transition-colors">
+                        <td class="py-3.5 px-5">
+                            <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(prod.name)}</div>
+                            <div class="text-[11px] font-mono text-slate-400">${escapeHtml(prod.id)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 uppercase text-xs font-bold text-slate-500">${escapeHtml(prod.category)}</td>
+                        <td class="py-3.5 px-4 font-semibold">${escapeHtml(prod.provider)}</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(modeLabel)}</td>
+                        <td class="py-3.5 px-4 font-display font-bold text-primary-600 dark:text-primary-400">${formatRupiah(prod.price)}</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                                prod.status === 'active'
+                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
+                                    : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400'
+                            }">
+                                ${prod.status === 'active' ? 'Aktif' : 'Gangguan'}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-5 text-right space-x-1.5">
+                            <button type="button" onclick="openProductFormModal('${escapeHtml(prod.id)}')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 text-xs font-bold">
+                                Edit
+                            </button>
+                            <button type="button" onclick="deleteProduct('${escapeHtml(prod.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+                                Hapus
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        window.toggleServerOptionsField = function() {
+            const mode = document.getElementById('formInputMode')?.value;
+            const wrapper = document.getElementById('formServerListWrapper');
+            if (wrapper) {
+                wrapper.classList.toggle('hidden', mode !== 'id_server');
+            }
+        };
+
+        window.openProductFormModal = function(prodId = '') {
+            if (prodId) {
+                const prod = state.products.find(p => p.id === prodId);
+                if (!prod) return;
+                document.getElementById('productFormTitle').textContent = 'Edit Produk Digital';
+                document.getElementById('formProdId').value = prod.id;
+                document.getElementById('formCategory').value = prod.category;
+                document.getElementById('formProvider').value = prod.provider;
+                document.getElementById('formName').value = prod.name;
+                document.getElementById('formDesc').value = prod.desc;
+                document.getElementById('formPrice').value = prod.price;
+                document.getElementById('formStatus').value = prod.status;
+                document.getElementById('formInputMode').value = prod.inputMode || 'id_only';
+                document.getElementById('formServerOptions').value = Array.isArray(prod.serverOptions)
+                    ? prod.serverOptions.join(', ')
+                    : 'Asia, America, Europe, TW/HK/MO';
+            } else {
+                document.getElementById('productFormTitle').textContent = 'Tambah Produk Digital';
+                document.getElementById('formProdId').value = '';
+                document.getElementById('formCategory').value = 'pulsa';
+                document.getElementById('formProvider').value = '';
+                document.getElementById('formName').value = '';
+                document.getElementById('formDesc').value = '';
+                document.getElementById('formPrice').value = '';
+                document.getElementById('formStatus').value = 'active';
+                document.getElementById('formInputMode').value = 'id_only';
+                document.getElementById('formServerOptions').value = 'Asia, America, Europe, TW/HK/MO';
+            }
+            toggleServerOptionsField();
+            document.getElementById('productFormModal')?.classList.remove('hidden');
+        };
+
+        window.saveProductFromForm = async function(event) {
+            event.preventDefault();
+            const id = document.getElementById('formProdId').value || ('PRD-' + Date.now());
+            const category = document.getElementById('formCategory').value;
+            const provider = document.getElementById('formProvider').value.trim();
+            const name = document.getElementById('formName').value.trim();
+            const desc = document.getElementById('formDesc').value.trim();
+            const price = Number(document.getElementById('formPrice').value);
+            const status = document.getElementById('formStatus').value;
+            const inputMode = document.getElementById('formInputMode').value;
+            const serverOptions = document.getElementById('formServerOptions').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const payload = { id, category, provider, name, desc, price, status, inputMode, serverOptions };
+            const idx = state.products.findIndex(p => p.id === id);
+
+            if (idx >= 0) {
+                state.products[idx] = payload;
+            } else {
+                state.products.unshift(payload);
+            }
+
+            await persistState();
+            closeModal('productFormModal');
+            refreshAllUI();
+            showToast('Produk berhasil disimpan ke database!', 'success');
+        };
+
+        window.deleteProduct = async function(prodId) {
+            state.products = state.products.filter(p => p.id !== prodId);
+            await persistState();
+            refreshAllUI();
+            showToast('Produk dihapus.', 'info');
+        };
+
+        window.syncFromGitHub = async function() {
+            const url = document.getElementById('githubJsonUrlInput')?.value.trim();
+            if (!url) {
+                showToast('Masukkan URL Raw JSON GitHub terlebih dahulu!', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('syncGithubBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengambil Data...';
+            }
+
+            try {
+                const res = await fetch(url, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                const items = Array.isArray(data) ? data : data.products;
+
+                if (!Array.isArray(items) || items.length === 0) {
+                    throw new Error('Format JSON tidak valid atau kosong.');
+                }
+
+                state.products = items;
+                state.githubUrl = url;
+                await persistState();
+                refreshAllUI();
+
+                const label = document.getElementById('catalogSourceLabel');
+                if (label) label.textContent = 'GitHub Sync Active';
+                showToast(`Berhasil memuat ${items.length} produk dari GitHub!`, 'success');
+            } catch (err) {
+                showToast(`Gagal sinkronisasi GitHub: ${err.message}`, 'error');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data GitHub';
+                }
+            }
+        };
+
+        window.exportCatalogJSON = function() {
+            const jsonStr = JSON.stringify(state.products, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'products.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File products.json berhasil diunduh! Siap di-upload ke GitHub.', 'success');
+        };
+
+        window.resetDefaultCatalog = async function() {
+            state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            await persistState();
+            refreshAllUI();
+            showToast('Katalog dikembalikan ke pengaturan awal HADI PONSEL.', 'info');
+        };
+
+        // Clipboard & Modal Helpers
+        window.copyTextValue = function(text, msg = 'Berhasil disalin!') {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            temp.remove();
+            showToast(msg, 'success');
+        };
+
+        window.copyStoreAddress = function() {
+            window.copyTextValue(
+                'HADI PONSEL - Jl. Sudirman No. 128, Kel. Tangkerang Tengah, Kec. Marpoyan Damai, Kota Pekanbaru, Riau 28125',
+                'Alamat toko HADI PONSEL berhasil disalin!'
+            );
+        };
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId)?.classList.add('hidden');
+        };
+
+        function refreshAllUI() {
+            populateProviderControls();
+            renderCatalogGrid();
+            updateHistoryBadge();
+            if (state.adminAuthenticated) {
+                renderAdminOrders();
+                renderAdminPayments();
+                renderAdminTable();
+            }
+        }
+
+        // Boot Application
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (localStorage.getItem('hp_theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                const icon = document.getElementById('themeIcon');
+                if (icon) icon.className = 'fa-solid fa-sun text-amber-400';
+            }
+
+            loadLocalState();
+            refreshAllUI();
+            await initCloudSync();
+        });
+    </script>
+</body>
+</html>
