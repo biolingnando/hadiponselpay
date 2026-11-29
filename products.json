@@ -1,0 +1,315 @@
+[
+  {
+    "id": "PLS-TSEL-10",
+    "category": "pulsa",
+    "provider": "Telkomsel",
+    "name": "Pulsa Telkomsel 10.000",
+    "desc": "Menambah masa aktif +15 hari",
+    "price": 11500,
+    "status": "active"
+  },
+  {
+    "id": "PLS-TSEL-25",
+    "category": "pulsa",
+    "provider": "Telkomsel",
+    "name": "Pulsa Telkomsel 25.000",
+    "desc": "Menambah masa aktif +30 hari",
+    "price": 26500,
+    "status": "active"
+  },
+  {
+    "id": "PLS-TSEL-50",
+    "category": "pulsa",
+    "provider": "Telkomsel",
+    "name": "Pulsa Telkomsel 50.000",
+    "desc": "Menambah masa aktif +45 hari",
+    "price": 51000,
+    "status": "active"
+  },
+  {
+    "id": "PLS-BYU-10",
+    "category": "pulsa",
+    "provider": "by.U",
+    "name": "Pulsa by.U 10.000",
+    "desc": "Pulsa reguler by.U tanpa masa tenggang",
+    "price": 11200,
+    "status": "active"
+  },
+  {
+    "id": "PLS-BYU-25",
+    "category": "pulsa",
+    "provider": "by.U",
+    "name": "Pulsa by.U 25.000",
+    "desc": "Pulsa reguler by.U instan",
+    "price": 26000,
+    "status": "active"
+  },
+  {
+    "id": "PLS-ISAT-10",
+    "category": "pulsa",
+    "provider": "Indosat",
+    "name": "Pulsa Indosat 10.000",
+    "desc": "IM3 & Mentari tambah masa aktif",
+    "price": 11400,
+    "status": "active"
+  },
+  {
+    "id": "PLS-ISAT-25",
+    "category": "pulsa",
+    "provider": "Indosat",
+    "name": "Pulsa Indosat 25.000",
+    "desc": "IM3 & Mentari proses otomatis",
+    "price": 26200,
+    "status": "active"
+  },
+  {
+    "id": "PLS-XL-10",
+    "category": "pulsa",
+    "provider": "XL",
+    "name": "Pulsa XL 10.000",
+    "desc": "Pulsa reguler XL Axiata",
+    "price": 11400,
+    "status": "active"
+  },
+  {
+    "id": "PLS-XL-25",
+    "category": "pulsa",
+    "provider": "XL",
+    "name": "Pulsa XL 25.000",
+    "desc": "Pulsa reguler XL Axiata",
+    "price": 26200,
+    "status": "active"
+  },
+  {
+    "id": "PLS-AXIS-10",
+    "category": "pulsa",
+    "provider": "Axis",
+    "name": "Pulsa Axis 10.000",
+    "desc": "Pulsa reguler kartu Axis",
+    "price": 11300,
+    "status": "active"
+  },
+  {
+    "id": "PLS-TRI-10",
+    "category": "pulsa",
+    "provider": "Tri (3)",
+    "name": "Pulsa Tri 10.000",
+    "desc": "Menambah masa aktif kartu 3",
+    "price": 11200,
+    "status": "active"
+  },
+  {
+    "id": "PLS-SF-10",
+    "category": "pulsa",
+    "provider": "Smartfren",
+    "name": "Pulsa Smartfren 10.000",
+    "desc": "Pulsa reguler Smartfren 4G",
+    "price": 11200,
+    "status": "active"
+  },
+  {
+    "id": "DATA-TSEL-5",
+    "category": "data",
+    "provider": "Telkomsel",
+    "name": "Telkomsel Combo Sakti 5GB",
+    "desc": "Kuota Utama 5GB + Nelpon 30 Hari",
+    "price": 28000,
+    "status": "active"
+  },
+  {
+    "id": "DATA-TSEL-15",
+    "category": "data",
+    "provider": "Telkomsel",
+    "name": "Telkomsel InternetMAX 15GB",
+    "desc": "Full 24 Jam Nasional 30 Hari",
+    "price": 54000,
+    "status": "active"
+  },
+  {
+    "id": "DATA-BYU-10",
+    "category": "data",
+    "provider": "by.U",
+    "name": "by.U Yang Bikin Nagih 10GB",
+    "desc": "Kuota Utama 10GB 30 Hari Full 24 Jam",
+    "price": 32000,
+    "status": "active"
+  },
+  {
+    "id": "DATA-BYU-23",
+    "category": "data",
+    "provider": "by.U",
+    "name": "by.U Yang Bikin Jaya 23GB",
+    "desc": "Kuota Utama 23GB 30 Hari Full 24 Jam",
+    "price": 56000,
+    "status": "active"
+  },
+  {
+    "id": "DATA-ISAT-12",
+    "category": "data",
+    "provider": "Indosat",
+    "name": "Freedom Internet 12GB",
+    "desc": "Kuota Utama 24 Jam tanpa pembagian",
+    "price": 38500,
+    "status": "active"
+  },
+  {
+    "id": "DATA-XL-15",
+    "category": "data",
+    "provider": "XL",
+    "name": "XL Xtra Combo Flex 15GB",
+    "desc": "Kuota 24 Jam + Bonus Akses Aplikasi",
+    "price": 42000,
+    "status": "active"
+  },
+  {
+    "id": "DATA-AXIS-8",
+    "category": "data",
+    "provider": "Axis",
+    "name": "Axis Bronet 24 Jam 8GB",
+    "desc": "Kuota Nasional 30 Hari",
+    "price": 27500,
+    "status": "active"
+  },
+  {
+    "id": "DATA-TRI-14",
+    "category": "data",
+    "provider": "Tri (3)",
+    "name": "Tri Happy 14GB 30 Hari",
+    "desc": "Full 24 Jam Semua Jaringan",
+    "price": 34000,
+    "status": "active"
+  },
+  {
+    "id": "DATA-SF-16",
+    "category": "data",
+    "provider": "Smartfren",
+    "name": "Smartfren Kuota Nonstop 16GB",
+    "desc": "24 Jam + Akses Nonstop 30 Hari",
+    "price": 36000,
+    "status": "active"
+  },
+  {
+    "id": "GAME-FF-70",
+    "category": "game",
+    "provider": "Free Fire",
+    "name": "70 Diamonds Free Fire",
+    "desc": "Top Up Direct via Player ID (Cukup 1 ID)",
+    "price": 10500,
+    "status": "active",
+    "inputMode": "id_only"
+  },
+  {
+    "id": "GAME-FF-140",
+    "category": "game",
+    "provider": "Free Fire",
+    "name": "140 Diamonds Free Fire",
+    "desc": "Top Up Direct via Player ID (Cukup 1 ID)",
+    "price": 19800,
+    "status": "active",
+    "inputMode": "id_only"
+  },
+  {
+    "id": "GAME-ML-86",
+    "category": "game",
+    "provider": "Mobile Legends",
+    "name": "86 Diamonds (78 + 8 Bonus)",
+    "desc": "Proses 1 Detik via User ID + Zone ID",
+    "price": 21500,
+    "status": "active",
+    "inputMode": "id_zone"
+  },
+  {
+    "id": "GAME-ML-WDP",
+    "category": "game",
+    "provider": "Mobile Legends",
+    "name": "Weekly Diamond Pass (WDP)",
+    "desc": "Total 220 Diamonds + Starlight Point",
+    "price": 28500,
+    "status": "active",
+    "inputMode": "id_zone"
+  },
+  {
+    "id": "GAME-GI-60",
+    "category": "game",
+    "provider": "Genshin Impact",
+    "name": "60 Genesis Crystals",
+    "desc": "Top Up Resmi via UID & Pilihan Server",
+    "price": 15500,
+    "status": "active",
+    "inputMode": "id_server",
+    "serverOptions": [
+      "Asia",
+      "America",
+      "Europe",
+      "TW, HK, MO"
+    ]
+  },
+  {
+    "id": "GAME-GI-330",
+    "category": "game",
+    "provider": "Genshin Impact",
+    "name": "300 + 30 Genesis Crystals",
+    "desc": "Top Up Resmi via UID & Pilihan Server",
+    "price": 76000,
+    "status": "active",
+    "inputMode": "id_server",
+    "serverOptions": [
+      "Asia",
+      "America",
+      "Europe",
+      "TW, HK, MO"
+    ]
+  },
+  {
+    "id": "GAME-GI-WM",
+    "category": "game",
+    "provider": "Genshin Impact",
+    "name": "Blessing of the Welkin Moon",
+    "desc": "300 Genesis Crystals + 90 Primogems/Hari",
+    "price": 76000,
+    "status": "active",
+    "inputMode": "id_server",
+    "serverOptions": [
+      "Asia",
+      "America",
+      "Europe",
+      "TW, HK, MO"
+    ]
+  },
+  {
+    "id": "PLN-20",
+    "category": "pln",
+    "provider": "PLN Prabayar",
+    "name": "Token Listrik PLN 20.000",
+    "desc": "20 Digit Kode Stroom Listrik Prabayar",
+    "price": 21500,
+    "status": "active"
+  },
+  {
+    "id": "PLN-50",
+    "category": "pln",
+    "provider": "PLN Prabayar",
+    "name": "Token Listrik PLN 50.000",
+    "desc": "20 Digit Kode Stroom Listrik Prabayar",
+    "price": 51500,
+    "status": "active"
+  },
+  {
+    "id": "PLN-100",
+    "category": "pln",
+    "provider": "PLN Prabayar",
+    "name": "Token Listrik PLN 100.000",
+    "desc": "20 Digit Kode Stroom Listrik Prabayar",
+    "price": 101500,
+    "status": "active"
+  },
+  {
+    "id": "PLN-200",
+    "category": "pln",
+    "provider": "PLN Prabayar",
+    "name": "Token Listrik PLN 200.000",
+    "desc": "20 Digit Kode Stroom Listrik Prabayar",
+    "price": 201500,
+    "status": "active"
+  }
+]
