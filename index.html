@@ -99,7 +99,7 @@
                 </div>
                 <h1 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">Portal Member HADI PONSEL</h1>
                 <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                    Silakan <strong>Login</strong> jika sudah punya akun, atau <strong>Daftar Member</strong> terlebih dahulu untuk masuk ke layanan.
+                    Silakan <strong>Login menggunakan Nomor HP</strong> jika sudah punya akun, atau <strong>Daftar Member</strong> terlebih dahulu.
                 </p>
             </div>
 
@@ -113,11 +113,27 @@
                 </button>
             </div>
 
-            <!-- LOGIN FORM (/login) -->
+            <!-- Blocked Account Alert Banner (When Member is Blocked by Admin) -->
+            <div id="blockedMemberBanner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs space-y-2">
+                <div class="font-bold flex items-center gap-1.5 text-sm">
+                    <i class="fa-solid fa-ban"></i> Akun Member Diblokir Sementara
+                </div>
+                <p id="blockedMemberMessage">Akun Anda diblokir oleh Admin. Data Anda tetap aman, silakan ajukan persetujuan buka blokir kepada Admin HADI PONSEL.</p>
+                <button type="button" onclick="requestAdminUnblock()" class="w-full py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-sm transition-all">
+                    <i class="fa-solid fa-paper-plane mr-1"></i>Ajukan Persetujuan Buka Blokir ke Admin
+                </button>
+            </div>
+
+            <!-- LOGIN FORM (/login - PHONE NUMBER LOGIN) -->
             <form id="memberLoginForm" onsubmit="handleMemberLogin(event)" class="space-y-4 text-sm">
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Email Terdaftar <span class="text-rose-500">*</span></label>
-                    <input type="email" id="loginEmailInput" required placeholder="nama@email.com" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500">
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Nomor HP / WhatsApp Terdaftar <span class="text-rose-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+                        <input type="tel" id="loginPhoneInput" required placeholder="Contoh: 081234567890" class="w-full pl-9 pr-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono font-semibold outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
                 </div>
 
                 <div>
@@ -131,7 +147,7 @@
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary-600 to-cyan-500 hover:from-primary-500 hover:to-cyan-400 text-white font-extrabold shadow-lg shadow-primary-600/25 transition-all">
-                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i>Masuk ke Halaman Member
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i>Masuk dengan Nomor HP
                 </button>
 
                 <p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
@@ -142,7 +158,7 @@
                 </p>
             </form>
 
-            <!-- REGISTER FORM (/daftar) -->
+            <!-- REGISTER FORM (/daftar - PHONE + EMAIL + NAME + PASSWORDS) -->
             <form id="memberRegisterForm" onsubmit="handleMemberRegister(event)" class="hidden space-y-3.5 text-sm">
                 <div class="p-3 rounded-2xl bg-primary-50/70 dark:bg-primary-950/50 border border-primary-200/70 dark:border-primary-800/70 text-xs text-primary-700 dark:text-primary-300 text-center">
                     <i class="fa-solid fa-id-badge mr-1"></i> Otomatis mendapat ID Member unik <strong>DPM + 6 Digit Angka</strong>
@@ -153,9 +169,15 @@
                     <input type="text" id="regNameInput" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500">
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Email Aktif <span class="text-rose-500">*</span></label>
-                    <input type="email" id="regEmailInput" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Nomor HP / WhatsApp <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="regPhoneInput" required placeholder="081234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono font-semibold outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Email Aktif <span class="text-rose-500">*</span></label>
+                        <input type="email" id="regEmailInput" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
                 </div>
 
                 <div>
@@ -499,18 +521,18 @@
                     <i class="fa-solid fa-link"></i> hadiponsel.id/riwayattransaksi
                 </div>
                 <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Riwayat & Status Transaksi</h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Pantau progres pesanan, isi saldo, transfer QR sesama member, dan salin SN / Token Listrik.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Klik kartu transaksi mana saja untuk melihat detail lengkap status Pending, Proses, Sukses, atau Gagal.</p>
             </div>
             <button type="button" onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-bold hover:bg-primary-700 shadow-md shadow-primary-600/20 transition-all shrink-0 self-start sm:self-auto">
                 <i class="fa-solid fa-plus mr-1.5"></i>Transaksi Baru
             </button>
         </div>
 
-        <!-- Transaction Summary Stats Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <!-- Transaction Summary Stats Cards (All Statuses) -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
             <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <i class="fa-solid fa-receipt text-primary-500"></i> Total Order
+                    <i class="fa-solid fa-receipt text-primary-500"></i> Total
                 </div>
                 <div id="statTotalOrders" class="font-display font-extrabold text-xl mt-1">0</div>
             </div>
@@ -522,15 +544,21 @@
             </div>
             <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-check text-emerald-500"></i> Terkirim
+                    <i class="fa-solid fa-spinner text-sky-500"></i> Proses
                 </div>
-                <div id="statSuccessOrders" class="font-display font-extrabold text-xl text-emerald-500 mt-1">0</div>
+                <div id="statProcessingOrders" class="font-display font-extrabold text-xl text-sky-500 mt-1">0</div>
             </div>
             <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <i class="fa-solid fa-wallet text-cyan-500"></i> Total Belanja
+                    <i class="fa-solid fa-circle-check text-emerald-500"></i> Sukses
                 </div>
-                <div id="statTotalSpent" class="font-display font-extrabold text-base sm:text-lg text-primary-600 dark:text-primary-400 mt-1 truncate">Rp 0</div>
+                <div id="statSuccessOrders" class="font-display font-extrabold text-xl text-emerald-500 mt-1">0</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-xmark text-rose-500"></i> Gagal
+                </div>
+                <div id="statFailedOrders" class="font-display font-extrabold text-xl text-rose-500 mt-1">0</div>
             </div>
         </div>
 
@@ -543,7 +571,8 @@
             <div class="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0">
                 <button type="button" onclick="setHistoryFilter('ALL')" id="histFilter-ALL" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-primary-600 text-white shrink-0">Semua</button>
                 <button type="button" onclick="setHistoryFilter('PENDING')" id="histFilter-PENDING" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Pending</button>
-                <button type="button" onclick="setHistoryFilter('SUCCESS')" id="histFilter-SUCCESS" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Terkirim</button>
+                <button type="button" onclick="setHistoryFilter('PROCESSING')" id="histFilter-PROCESSING" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Proses</button>
+                <button type="button" onclick="setHistoryFilter('SUCCESS')" id="histFilter-SUCCESS" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Sukses</button>
                 <button type="button" onclick="setHistoryFilter('FAILED')" id="histFilter-FAILED" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Gagal</button>
             </div>
         </div>
@@ -696,30 +725,60 @@
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 font-mono text-[11px] font-bold mb-1.5">
                     <i class="fa-solid fa-link"></i> hadiponsel.id/profile
                 </div>
-                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Akun Member & Dompet QR</h1>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Profil Member & Dompet QR</h1>
             </div>
         </div>
 
         <!-- LOGGED-IN MEMBER DASHBOARD -->
         <div id="memberDashboardContainer" class="space-y-6">
-            <!-- Profile Identity & Wallet Card -->
+            <!-- Enhanced Profile Identity Card with Member Photo Upload -->
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-white/10">
                 <div class="absolute -right-14 -top-14 w-56 h-56 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                    <div class="space-y-2">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span id="profMemberIdBadge" class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 font-mono font-extrabold text-xs">
-                                DPM000000
-                            </span>
-                            <button type="button" onclick="copyMemberReferralId()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-all">
-                                <i class="fa-regular fa-copy mr-1"></i>Salin ID
-                            </button>
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+                        <!-- Member Avatar Photo + Upload Button -->
+                        <div class="relative group shrink-0">
+                            <div class="w-24 h-24 rounded-3xl overflow-hidden bg-gradient-to-br from-primary-500 to-cyan-400 flex items-center justify-center text-white font-display font-extrabold text-3xl shadow-xl ring-4 ring-white/15">
+                                <img id="profMemberAvatarImg" src="" alt="Foto Member" class="hidden w-full h-full object-cover">
+                                <span id="profMemberAvatarInitials">HP</span>
+                            </div>
+                            <label for="memberAvatarInput" title="Ganti Foto Profil" class="absolute -bottom-2 -right-2 w-9 h-9 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:scale-105">
+                                <i class="fa-solid fa-camera text-sm"></i>
+                            </label>
+                            <input type="file" id="memberAvatarInput" accept="image/*" onchange="handleMemberAvatarUpload(event)" class="hidden">
                         </div>
-                        <h2 id="profMemberName" class="font-display font-extrabold text-2xl sm:text-3xl">Nama Member</h2>
-                        <p id="profMemberEmail" class="text-xs sm:text-sm text-slate-300">email@member.com</p>
+
+                        <!-- Member Details: Name, ID DPM, Phone/WA, Email -->
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                <span id="profMemberIdBadge" class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 font-mono font-extrabold text-xs">
+                                    DPM000000
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                                    <i class="fa-solid fa-circle-check mr-1"></i>Member Aktif
+                                </span>
+                                <button type="button" onclick="copyMemberReferralId()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-regular fa-copy mr-1"></i>Salin ID
+                                </button>
+                            </div>
+                            <h2 id="profMemberName" class="font-display font-extrabold text-2xl sm:text-3xl">Nama Member</h2>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-slate-300 pt-0.5">
+                                <span class="inline-flex items-center justify-center sm:justify-start gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                                    <strong id="profMemberPhone" class="font-mono text-white">081200000000</strong>
+                                </span>
+                                <span class="hidden sm:inline text-slate-600">•</span>
+                                <span class="inline-flex items-center justify-center sm:justify-start gap-1.5">
+                                    <i class="fa-solid fa-envelope text-cyan-400"></i>
+                                    <span id="profMemberEmail">email@member.com</span>
+                                </span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:min-w-[230px]">
+                    <!-- Active Balance Box -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:min-w-[235px]">
                         <div class="text-xs text-slate-300">Saldo Aktif Anda</div>
                         <div id="profMemberBalance" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-300 mt-0.5">Rp 0</div>
                         <div class="grid grid-cols-3 gap-1.5 mt-3">
@@ -739,7 +798,7 @@
 
             <!-- Personal QR Code & Referral Program Section -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                <!-- Personal QR Card (Send Balance & Referral) -->
+                <!-- Personal QR Card -->
                 <div class="md:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm text-center flex flex-col items-center justify-between">
                     <div>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 text-xs font-bold mb-2">
@@ -894,12 +953,13 @@
                 <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h2 class="font-display font-bold text-lg">Daftar Orderan Produk, Isi Saldo & Penarikan Member</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Setujui <strong>Isi Saldo</strong> member (otomatis menambah saldo member) atau proses order produk & penarikan dana.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Ubah status <strong>Pending, Proses, Sukses, atau Gagal</strong> dan kirim notifikasi langsung ke WhatsApp atau Email member.</p>
                     </div>
                     <select id="adminOrderStatusFilter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-semibold outline-none">
                         <option value="ALL">Semua Status Order</option>
-                        <option value="PENDING">Pending (Menunggu Proses)</option>
-                        <option value="SUCCESS">Terkirim / Sukses</option>
+                        <option value="PENDING">Pending (Menunggu)</option>
+                        <option value="PROCESSING">Proses (Sedang Dikerjakan)</option>
+                        <option value="SUCCESS">Sukses / Terkirim</option>
                         <option value="FAILED">Gagal / Ditolak</option>
                     </select>
                 </div>
@@ -908,27 +968,34 @@
             </div>
         </section>
 
-        <!-- TAB 2: REGISTERED MEMBERS DATABASE -->
+        <!-- TAB 2: REGISTERED MEMBERS DATABASE (COMPLETE MANAGEMENT: EDIT, BLOCK/UNBLOCK, DELETE) -->
         <section id="adminSection-members" class="hidden space-y-4">
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-                <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
                         <h2 class="font-display font-bold text-lg">Database Member Terdaftar (<span id="adminMemberTotalCount">0</span>)</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Semua akun member dengan ID <strong>DPM + 6 Digit Acak</strong>, saldo dompet, dan data referral.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Edit data member, blokir / setujui buka blokir akun (data tetap aman), atau hapus member.</p>
                     </div>
-                    <input type="text" id="adminMemberSearchInput" oninput="renderAdminMembers()" placeholder="Cari ID DPM / Nama / Email..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-primary-500 w-full sm:w-64">
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="adminMemberStatusFilter" onchange="renderAdminMembers()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-bold outline-none">
+                            <option value="ALL">Semua Status Akun</option>
+                            <option value="ACTIVE">Akun Aktif</option>
+                            <option value="BLOCKED">Akun Diblokir</option>
+                            <option value="UNBLOCK_REQUEST">Minta Persetujuan Login</option>
+                        </select>
+                        <input type="text" id="adminMemberSearchInput" oninput="renderAdminMembers()" placeholder="Cari ID DPM / Nama / No HP / Email..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-primary-500 w-full sm:w-64">
+                    </div>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
                             <tr class="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
-                                <th class="py-3.5 px-5 font-semibold">ID Member</th>
-                                <th class="py-3.5 px-4 font-semibold">Nama & Email</th>
-                                <th class="py-3.5 px-4 font-semibold">Saldo Member</th>
-                                <th class="py-3.5 px-4 font-semibold">Pengundang / Teman</th>
-                                <th class="py-3.5 px-4 font-semibold">Tgl Daftar</th>
-                                <th class="py-3.5 px-5 font-semibold text-right">Aksi Saldo</th>
+                                <th class="py-3.5 px-5 font-semibold">Member & ID</th>
+                                <th class="py-3.5 px-4 font-semibold">Nomor HP & Email</th>
+                                <th class="py-3.5 px-4 font-semibold">Saldo & Referral</th>
+                                <th class="py-3.5 px-4 font-semibold">Status Akun</th>
+                                <th class="py-3.5 px-5 font-semibold text-right">Kelola Member</th>
                             </tr>
                         </thead>
                         <tbody id="adminMembersTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
@@ -1012,6 +1079,87 @@
             </div>
         </section>
     </main>
+
+    <!-- ==================== MEMBER TRANSACTION DETAIL MODAL (CLICKABLE HISTORY ITEM) ==================== -->
+    <div id="transactionDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <h3 class="font-display font-bold text-lg">Rincian Status Transaksi</h3>
+                    <p id="txDetailOrderId" class="text-xs font-mono text-primary-600 dark:text-primary-400 font-bold">HP-000000</p>
+                </div>
+                <button type="button" onclick="closeModal('transactionDetailModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="txDetailContent" class="space-y-3 text-sm"></div>
+
+            <div class="pt-2">
+                <button type="button" onclick="closeModal('transactionDetailModal')" class="w-full py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm transition-all">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN EDIT MEMBER MODAL ==================== -->
+    <div id="editMemberModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+                <div>
+                    <h3 class="font-display font-bold text-lg">Edit Data Member</h3>
+                    <p id="editMemberIdSubtitle" class="text-xs font-mono text-primary-600 font-bold">DPM000000</p>
+                </div>
+                <button type="button" onclick="closeModal('editMemberModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveEditedMember(event)" class="space-y-3.5 text-sm">
+                <input type="hidden" id="editMemOriginalId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Nama Member</label>
+                    <input type="text" id="editMemName" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Nomor HP / WhatsApp</label>
+                        <input type="tel" id="editMemPhone" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Email Member</label>
+                        <input type="email" id="editMemEmail" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Saldo Dompet (Rp)</label>
+                        <input type="number" id="editMemBalance" required min="0" step="500" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Status Akses Akun</label>
+                        <select id="editMemBlocked" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-semibold outline-none">
+                            <option value="false">Aktif (Bisa Login)</option>
+                            <option value="true">Diblokir (Wajib Persetujuan Admin)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Reset Password Member (Opsional)</label>
+                    <input type="text" id="editMemPassword" placeholder="Kosongkan jika tidak diubah" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeModal('editMemberModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- ==================== PRODUCT CHECKOUT MODAL (PAY WITH MEMBER BALANCE) ==================== -->
     <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1333,11 +1481,11 @@
         </div>
     </div>
 
-    <!-- ==================== ADMIN ORDER PROCESS MODAL ==================== -->
+    <!-- ==================== ADMIN ORDER PROCESS & WHATSAPP/EMAIL NOTIF MODAL ==================== -->
     <div id="orderActionModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
-                <h3 class="font-display font-bold text-lg">Proses Orderan & Saldo Member</h3>
+                <h3 class="font-display font-bold text-lg">Proses Orderan & Kirim Notif Member</h3>
                 <button type="button" onclick="closeModal('orderActionModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -1345,22 +1493,42 @@
 
             <div id="orderActionDetails" class="space-y-3 text-sm mb-4"></div>
 
-            <div class="space-y-3 text-sm">
+            <div class="space-y-3.5 text-sm">
                 <div>
                     <label class="block text-xs font-bold text-slate-500 mb-1">Serial Number (SN) / 20 Digit Token Listrik / Catatan Admin</label>
-                    <input type="text" id="adminSnInput" placeholder="Masukkan SN / Kode Token / Catatan..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs outline-none focus:ring-2 focus:ring-primary-500">
+                    <input type="text" id="adminSnInput" placeholder="Masukkan SN / Kode Token / Alasan Gagal..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs outline-none focus:ring-2 focus:ring-primary-500">
                 </div>
 
-                <div class="grid grid-cols-3 gap-2.5 pt-2">
-                    <button type="button" onclick="updateOrderStatus('PENDING')" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs transition-all">
-                        <i class="fa-solid fa-clock mr-1"></i>Pending
-                    </button>
-                    <button type="button" onclick="updateOrderStatus('SUCCESS')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all">
-                        <i class="fa-solid fa-paper-plane mr-1"></i>Kirim / Sukses
-                    </button>
-                    <button type="button" onclick="updateOrderStatus('FAILED')" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-all">
-                        <i class="fa-solid fa-circle-xmark mr-1"></i>Gagal
-                    </button>
+                <!-- 4 Status Buttons: Pending, Proses, Sukses, Gagal -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">1. Ubah Status Transaksi</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="updateOrderStatus('PENDING')" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs transition-all">
+                            <i class="fa-solid fa-clock mr-1"></i>Pending
+                        </button>
+                        <button type="button" onclick="updateOrderStatus('PROCESSING')" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition-all">
+                            <i class="fa-solid fa-spinner mr-1"></i>Proses
+                        </button>
+                        <button type="button" onclick="updateOrderStatus('SUCCESS')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all">
+                            <i class="fa-solid fa-circle-check mr-1"></i>Sukses
+                        </button>
+                        <button type="button" onclick="updateOrderStatus('FAILED')" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-all">
+                            <i class="fa-solid fa-circle-xmark mr-1"></i>Gagal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Direct WhatsApp & Email Notification Sender -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+                    <div class="text-xs font-bold text-slate-600 dark:text-slate-300">2. Kirim Notifikasi Status ke Member</div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="notifyMemberViaWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Kirim ke WhatsApp
+                        </button>
+                        <button type="button" onclick="notifyMemberViaEmail()" class="py-2.5 px-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                            <i class="fa-solid fa-envelope text-sm"></i> Kirim ke Email
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1534,6 +1702,7 @@
             reviews: JSON.parse(JSON.stringify(DEFAULT_REVIEWS)),
             members: [],
             currentMemberId: '',
+            blockedCandidateId: '',
             selectedReviewStars: 5,
             deferredPwaPrompt: null,
             orders: [],
@@ -1552,6 +1721,23 @@
             user: null
         };
 
+        // Normalize Phone Number to standard 08xxxxxxxx format
+        function normalizePhone(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (digits.startsWith('62')) {
+                digits = '0' + digits.slice(2);
+            }
+            return digits;
+        }
+
+        // Convert 08xxxx to 628xxxx for WhatsApp link
+        function toWhatsAppDigits(raw) {
+            const norm = normalizePhone(raw);
+            if (!norm) return '';
+            if (norm.startsWith('0')) return '62' + norm.slice(1);
+            return norm;
+        }
+
         // Generate Unique Member ID ("DPM" + 6 Random Digits)
         function generateUniqueMemberId() {
             let candidate = '';
@@ -1564,7 +1750,13 @@
 
         function getCurrentMember() {
             if (!state.currentMemberId) return null;
-            return state.members.find(m => m.memberId === state.currentMemberId) || null;
+            const m = state.members.find(x => x.memberId === state.currentMemberId) || null;
+            if (m && m.blocked) {
+                state.currentMemberId = '';
+                localStorage.removeItem('hp_current_member_id');
+                return null;
+            }
+            return m;
         }
 
         // Secret 10x Logo Click Handler
@@ -1588,7 +1780,6 @@
             }
         };
 
-        // Clean URL Path Routing (/login, /daftar, /home, /riwayattransaksi, /info, /profile, /AdminLogin)
         function syncBrowserPath(routePath) {
             try {
                 const hostLabel = window.location.hostname || 'hadiponsel.id';
@@ -1625,7 +1816,6 @@
             if (bottomInfo) bottomInfo.className = inactiveBottomClass;
             if (bottomProfile) bottomProfile.className = inactiveBottomClass;
 
-            // Admin Dashboard Route
             if (viewName === 'admin') {
                 if (!state.adminAuthenticated) {
                     window.openAdminGate();
@@ -1645,7 +1835,6 @@
 
             const member = getCurrentMember();
 
-            // Explicit /login or /daftar or unauthenticated access -> Force Auth Gate (/login or /daftar)
             if (viewName === 'login' || viewName === 'daftar' || !member) {
                 publicBottomNav?.classList.add('hidden');
                 document.getElementById('authGateView')?.classList.remove('hidden');
@@ -1659,6 +1848,7 @@
                 if (mode === 'daftar') {
                     loginForm?.classList.add('hidden');
                     regForm?.classList.remove('hidden');
+                    document.getElementById('blockedMemberBanner')?.classList.add('hidden');
                     if (tabDaftar) tabDaftar.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-primary-600 text-white shadow-sm transition-all';
                     if (tabLogin) tabLogin.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 transition-all';
                     syncBrowserPath('/daftar');
@@ -1673,7 +1863,6 @@
                 return;
             }
 
-            // Authenticated Member Views (/home, /riwayattransaksi, /info, /profile)
             publicBottomNav?.classList.remove('hidden');
 
             if (viewName === 'store' || viewName === 'home') {
@@ -1703,7 +1892,7 @@
             }
         };
 
-        // ==================== MEMBER AUTHENTICATION (/daftar & /login) ====================
+        // ==================== MEMBER AUTHENTICATION (/daftar & /login WITH PHONE NUMBER) ====================
         window.togglePasswordField = function(inputId, iconId) {
             const input = document.getElementById(inputId);
             const icon = document.getElementById(iconId);
@@ -1718,21 +1907,32 @@
         window.handleMemberRegister = async function(event) {
             event.preventDefault();
             const name = document.getElementById('regNameInput')?.value.trim();
+            const phone = normalizePhone(document.getElementById('regPhoneInput')?.value || '');
             const email = document.getElementById('regEmailInput')?.value.trim().toLowerCase();
             const pass = document.getElementById('regPassInput')?.value || '';
             const passConfirm = document.getElementById('regPassConfirmInput')?.value || '';
             const refInput = (document.getElementById('regReferralInput')?.value || '').trim().toUpperCase();
 
-            if (!name || !email || !pass) return;
+            if (!name || !phone || !email || !pass) return;
+
+            if (phone.length < 9) {
+                showToast('Nomor HP minimal 9 digit angka!', 'warning');
+                return;
+            }
 
             if (pass !== passConfirm) {
                 showToast('Password dan Ulangi Password tidak cocok!', 'error');
                 return;
             }
 
-            if (state.members.some(m => m.email.toLowerCase() === email)) {
-                showToast('Email ini sudah terdaftar! Silakan login di /login.', 'warning');
+            if (state.members.some(m => normalizePhone(m.phone) === phone)) {
+                showToast('Nomor HP ini sudah terdaftar! Silakan login di /login.', 'warning');
                 window.switchView('login');
+                return;
+            }
+
+            if (state.members.some(m => m.email.toLowerCase() === email)) {
+                showToast('Email ini sudah terdaftar! Gunakan email lain atau login.', 'warning');
                 return;
             }
 
@@ -1750,9 +1950,13 @@
             const newMember = {
                 memberId: newMemberId,
                 name,
+                phone,
                 email,
+                avatar: '',
                 password: pass,
                 balance: 0,
+                blocked: false,
+                unblockRequested: false,
                 referredBy: validReferrerId,
                 referralBonusPaid: false,
                 referralEarnings: 0,
@@ -1772,18 +1976,34 @@
 
         window.handleMemberLogin = function(event) {
             event.preventDefault();
-            const email = document.getElementById('loginEmailInput')?.value.trim().toLowerCase();
+            const phone = normalizePhone(document.getElementById('loginPhoneInput')?.value || '');
             const pass = document.getElementById('loginPassInput')?.value || '';
+            const blockedBanner = document.getElementById('blockedMemberBanner');
+            const blockedMsg = document.getElementById('blockedMemberMessage');
 
-            const member = state.members.find(m => m.email.toLowerCase() === email);
+            blockedBanner?.classList.add('hidden');
+
+            const member = state.members.find(m => normalizePhone(m.phone) === phone);
             if (!member) {
-                showToast('Akun belum terdaftar! Wajib daftar member di /daftar terlebih dahulu.', 'error');
+                showToast('Nomor HP belum terdaftar! Wajib daftar member di /daftar terlebih dahulu.', 'error');
                 window.switchView('daftar');
                 return;
             }
 
             if (member.password !== pass) {
                 showToast('Password salah! Silakan periksa kembali.', 'error');
+                return;
+            }
+
+            if (member.blocked) {
+                state.blockedCandidateId = member.memberId;
+                if (blockedMsg) {
+                    blockedMsg.textContent = member.unblockRequested
+                        ? `Akun ${member.name} (${member.memberId}) sedang menunggu persetujuan buka blokir dari Admin HADI PONSEL.`
+                        : `Akun ${member.name} (${member.memberId}) saat ini diblokir oleh Admin. Data Anda tetap aman, klik tombol di bawah untuk meminta persetujuan login.`;
+                }
+                blockedBanner?.classList.remove('hidden');
+                showToast('Akun Anda sedang diblokir! Butuh persetujuan Admin untuk login.', 'error');
                 return;
             }
 
@@ -1795,12 +2015,42 @@
             window.switchView('store');
         };
 
+        window.requestAdminUnblock = async function() {
+            if (!state.blockedCandidateId) return;
+            const member = state.members.find(m => m.memberId === state.blockedCandidateId);
+            if (!member) return;
+
+            member.unblockRequested = true;
+            await persistState();
+            const blockedMsg = document.getElementById('blockedMemberMessage');
+            if (blockedMsg) {
+                blockedMsg.textContent = `Permintaan persetujuan login untuk ${member.name} (${member.memberId}) telah dikirim ke Database Admin!`;
+            }
+            showToast('Permintaan persetujuan login berhasil dikirim ke Admin!', 'success');
+        };
+
         window.handleMemberLogout = function() {
             state.currentMemberId = '';
             localStorage.removeItem('hp_current_member_id');
             refreshAllUI();
             showToast('Anda telah keluar dari akun member.', 'info');
             window.switchView('login');
+        };
+
+        // Upload Member Profile Photo
+        window.handleMemberAvatarUpload = async function(event) {
+            const member = getCurrentMember();
+            const file = event.target.files?.[0];
+            if (!member || !file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                member.avatar = e.target.result;
+                await persistState();
+                renderProfileView();
+                showToast('Foto profil member berhasil diperbarui!', 'success');
+            };
+            reader.readAsDataURL(file);
         };
 
         function renderMemberWalletBar() {
@@ -1815,7 +2065,7 @@
                 if (headerPill) headerPill.classList.remove('hidden');
                 if (idBadge) idBadge.textContent = `${member.memberId} • ${member.name}`;
                 if (balEl) balEl.textContent = formatRupiah(member.balance);
-                if (subEl) subEl.textContent = 'Saldo siap digunakan untuk transaksi pulsa, data, game, & token PLN.';
+                if (subEl) subEl.textContent = `HP: ${member.phone || '-'} • Saldo siap digunakan untuk semua transaksi.`;
                 if (headerLabel) headerLabel.textContent = `${member.memberId} (${formatRupiah(member.balance)})`;
             } else {
                 if (headerPill) headerPill.classList.add('hidden');
@@ -1828,10 +2078,25 @@
 
             document.getElementById('profMemberIdBadge').textContent = member.memberId;
             document.getElementById('profMemberName').textContent = member.name;
+            document.getElementById('profMemberPhone').textContent = member.phone || '-';
             document.getElementById('profMemberEmail').textContent = member.email;
             document.getElementById('profMemberBalance').textContent = formatRupiah(member.balance);
             document.getElementById('qrCodeCaption').textContent = member.memberId;
             document.getElementById('refInlineCode').textContent = member.memberId;
+
+            const avatarImg = document.getElementById('profMemberAvatarImg');
+            const avatarInit = document.getElementById('profMemberAvatarInitials');
+            if (member.avatar && avatarImg) {
+                avatarImg.src = member.avatar;
+                avatarImg.classList.remove('hidden');
+                avatarInit?.classList.add('hidden');
+            } else {
+                avatarImg?.classList.add('hidden');
+                if (avatarInit) {
+                    avatarInit.classList.remove('hidden');
+                    avatarInit.textContent = (member.name || 'HP').slice(0, 2).toUpperCase();
+                }
+            }
 
             const qrImg = document.getElementById('personalMemberQrImg');
             if (qrImg) {
@@ -2004,6 +2269,8 @@
                 orderId: 'TOP-' + Date.now().toString().slice(-6),
                 orderType: 'TOPUP',
                 memberId: member.memberId,
+                memberPhone: member.phone || '',
+                memberEmail: member.email || '',
                 date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
                 productName: `Isi Saldo Member (${formatRupiah(amount)})`,
                 provider: 'Dompet HADI PONSEL',
@@ -2063,6 +2330,8 @@
                 orderId: 'TRF-' + Date.now().toString().slice(-6),
                 orderType: 'TRANSFER',
                 memberId: sender.memberId,
+                memberPhone: sender.phone || '',
+                memberEmail: sender.email || '',
                 date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
                 productName: `Kirim Saldo ke ${receiver.name} (${receiver.memberId})`,
                 provider: 'Transfer QR Member',
@@ -2111,6 +2380,8 @@
                 orderId: 'WD-' + Date.now().toString().slice(-6),
                 orderType: 'WITHDRAW',
                 memberId: member.memberId,
+                memberPhone: member.phone || '',
+                memberEmail: member.email || '',
                 date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
                 productName: `Penarikan Saldo (${channel})`,
                 provider: channel,
@@ -2149,6 +2420,8 @@
                 orderId: 'REF-' + Date.now().toString().slice(-6),
                 orderType: 'REFERRAL_BONUS',
                 memberId: inviter.memberId,
+                memberPhone: inviter.phone || '',
+                memberEmail: inviter.email || '',
                 date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
                 productName: `Bonus Undang Teman (${buyerMember.name})`,
                 provider: 'Referral HADI PONSEL',
@@ -2531,6 +2804,26 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function getOrderStatusBadgeHtml(status) {
+            if (status === 'SUCCESS') {
+                return '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Sukses / Terkirim</span>';
+            }
+            if (status === 'PROCESSING') {
+                return '<span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-400"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Sedang Diproses</span>';
+            }
+            if (status === 'FAILED') {
+                return '<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400"><i class="fa-solid fa-circle-xmark mr-1"></i>Gagal</span>';
+            }
+            return '<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400"><i class="fa-solid fa-clock mr-1"></i>Pending</span>';
+        }
+
+        function getOrderStatusLabel(status) {
+            if (status === 'SUCCESS') return 'SUKSES / TERKIRIM';
+            if (status === 'PROCESSING') return 'SEDANG DIPROSES';
+            if (status === 'FAILED') return 'GAGAL';
+            return 'PENDING (MENUNGGU)';
         }
 
         window.showToast = function(message, type = 'info') {
@@ -3048,6 +3341,8 @@
                 orderId: 'HP-' + Date.now().toString().slice(-6),
                 orderType: 'PRODUCT',
                 memberId: member.memberId,
+                memberPhone: member.phone || '',
+                memberEmail: member.email || '',
                 date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
                 productName: state.selectedProduct.name,
                 provider: state.selectedProduct.provider,
@@ -3071,7 +3366,7 @@
             window.switchView('history');
         };
 
-        // Render Member Order History
+        // ==================== MEMBER HISTORY & CLICKABLE DETAIL MODAL ====================
         function updateHistoryBadge() {
             const badge = document.getElementById('historyBadge');
             if (!badge) return;
@@ -3092,7 +3387,7 @@
 
         window.setHistoryFilter = function(statusFilter) {
             state.historyFilter = statusFilter;
-            ['ALL', 'PENDING', 'SUCCESS', 'FAILED'].forEach(f => {
+            ['ALL', 'PENDING', 'PROCESSING', 'SUCCESS', 'FAILED'].forEach(f => {
                 const btn = document.getElementById(`histFilter-${f}`);
                 if (!btn) return;
                 if (f === statusFilter) {
@@ -3104,6 +3399,76 @@
             renderHistoryView();
         };
 
+        window.openTransactionDetailModal = function(orderId) {
+            const ord = state.orders.find(o => o.orderId === orderId);
+            if (!ord) return;
+
+            document.getElementById('txDetailOrderId').textContent = `${ord.orderId} • ${ord.date}`;
+            const contentEl = document.getElementById('txDetailContent');
+            if (!contentEl) return;
+
+            // Build Timeline Progress Bar based on status
+            const isFailed = ord.status === 'FAILED';
+            const stepPendingDone = true;
+            const stepProcessDone = ['PROCESSING', 'SUCCESS', 'FAILED'].includes(ord.status);
+            const stepFinalDone = ['SUCCESS', 'FAILED'].includes(ord.status);
+
+            contentEl.innerHTML = `
+                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <span class="text-xs font-bold text-slate-500">Status Saat Ini</span>
+                    ${getOrderStatusBadgeHtml(ord.status)}
+                </div>
+
+                <!-- Visual Status Stepper (Pending -> Proses -> Sukses / Gagal) -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div class="text-[11px] font-bold uppercase text-slate-400 mb-2.5">Alur Proses Transaksi</div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+                        <div class="p-2 rounded-xl ${stepPendingDone ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30' : 'bg-slate-100 dark:bg-slate-900 text-slate-400'}">
+                            <i class="fa-solid fa-clock block mb-1"></i>1. Pending
+                        </div>
+                        <div class="p-2 rounded-xl ${stepProcessDone ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30' : 'bg-slate-100 dark:bg-slate-900 text-slate-400'}">
+                            <i class="fa-solid fa-spinner block mb-1"></i>2. Proses
+                        </div>
+                        <div class="p-2 rounded-xl ${
+                            !stepFinalDone
+                                ? 'bg-slate-100 dark:bg-slate-900 text-slate-400'
+                                : isFailed
+                                    ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30'
+                                    : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                        }">
+                            <i class="fa-solid ${isFailed ? 'fa-circle-xmark' : 'fa-circle-check'} block mb-1"></i>
+                            ${isFailed ? '3. Gagal' : '3. Sukses'}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">Produk / Layanan:</span><strong class="text-right">${escapeHtml(ord.productName)}</strong></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">Provider:</span><strong>${escapeHtml(ord.provider)}</strong></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">Nomor / ID Tujuan:</span><strong class="font-mono text-primary-600 dark:text-primary-400">${escapeHtml(ord.target)}</strong></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">Metode Bayar:</span><strong>${escapeHtml(ord.paymentMethod)}</strong></div>
+                    <div class="flex justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-500 font-bold">Total Nominal:</span>
+                        <strong class="font-display font-extrabold text-sm text-primary-600 dark:text-primary-400">${formatRupiah(ord.price)}</strong>
+                    </div>
+                </div>
+
+                ${ord.sn ? `
+                    <div class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Serial Number (SN) / Token / Catatan Admin:</div>
+                            <div class="font-mono font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white mt-0.5">${escapeHtml(ord.sn)}</div>
+                        </div>
+                        <button type="button" onclick="copyTextValue('${escapeHtml(ord.sn)}', 'SN / Token berhasil disalin!')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">
+                            Salin
+                        </button>
+                    </div>
+                ` : '<div class="text-[11px] text-slate-400 text-center">SN / Token Listrik akan muncul di sini setelah pesanan diproses Admin.</div>'}
+            `;
+
+            document.getElementById('transactionDetailModal')?.classList.remove('hidden');
+        };
+
         window.renderHistoryView = function() {
             const listEl = document.getElementById('historyList');
             if (!listEl) return;
@@ -3111,19 +3476,15 @@
             const userOrders = getVisibleMemberOrders();
             const totalOrders = userOrders.length;
             const pendingOrders = userOrders.filter(o => o.status === 'PENDING').length;
+            const processingOrders = userOrders.filter(o => o.status === 'PROCESSING').length;
             const successOrders = userOrders.filter(o => o.status === 'SUCCESS').length;
-            const totalSpent = userOrders
-                .filter(o => o.status !== 'FAILED' && o.orderType !== 'TOPUP' && o.orderType !== 'REFERRAL_BONUS')
-                .reduce((sum, o) => sum + Number(o.price || 0), 0);
+            const failedOrders = userOrders.filter(o => o.status === 'FAILED').length;
 
-            const elTotal = document.getElementById('statTotalOrders');
-            const elPending = document.getElementById('statPendingOrders');
-            const elSuccess = document.getElementById('statSuccessOrders');
-            const elSpent = document.getElementById('statTotalSpent');
-            if (elTotal) elTotal.textContent = totalOrders;
-            if (elPending) elPending.textContent = pendingOrders;
-            if (elSuccess) elSuccess.textContent = successOrders;
-            if (elSpent) elSpent.textContent = formatRupiah(totalSpent);
+            document.getElementById('statTotalOrders').textContent = totalOrders;
+            document.getElementById('statPendingOrders').textContent = pendingOrders;
+            document.getElementById('statProcessingOrders').textContent = processingOrders;
+            document.getElementById('statSuccessOrders').textContent = successOrders;
+            document.getElementById('statFailedOrders').textContent = failedOrders;
 
             const searchQuery = (document.getElementById('historySearchInput')?.value || '').toLowerCase().trim();
             const filteredOrders = userOrders.filter(ord => {
@@ -3149,101 +3510,133 @@
                 return;
             }
 
-            listEl.innerHTML = filteredOrders.map(ord => {
-                const statusBadge = ord.status === 'SUCCESS'
-                    ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Terkirim / Sukses</span>'
-                    : ord.status === 'FAILED'
-                        ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400"><i class="fa-solid fa-circle-xmark mr-1"></i>Gagal</span>'
-                        : '<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400"><i class="fa-solid fa-clock mr-1"></i>Pending (Diproses Admin)</span>';
-
-                return `
-                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                            <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/70 font-mono font-bold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(ord.orderId)}</span>
-                                <span class="text-xs text-slate-400">${escapeHtml(ord.date)}</span>
-                            </div>
-                            ${statusBadge}
+            listEl.innerHTML = filteredOrders.map(ord => `
+                <div onclick="openTransactionDetailModal('${escapeHtml(ord.orderId)}')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 shadow-sm hover:shadow-md transition-all space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/70 font-mono font-bold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(ord.orderId)}</span>
+                            <span class="text-xs text-slate-400">${escapeHtml(ord.date)}</span>
                         </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                            <div>
-                                <div class="text-xs text-slate-400">Keterangan Transaksi</div>
-                                <div class="font-bold">${escapeHtml(ord.productName)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(ord.provider)})</span></div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-400">Tujuan / ID Member</div>
-                                <div class="font-mono font-bold text-slate-800 dark:text-slate-200">${escapeHtml(ord.target)}</div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-400">Metode</div>
-                                <div class="font-semibold text-xs">${escapeHtml(ord.paymentMethod)}</div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-400">Nominal</div>
-                                <div class="font-display font-extrabold text-primary-600 dark:text-primary-400">${formatRupiah(ord.price)}</div>
-                            </div>
+                        <div class="flex items-center gap-2">
+                            ${getOrderStatusBadgeHtml(ord.status)}
+                            <span class="text-xs text-slate-400 group-hover:text-primary-500 transition-colors" title="Lihat Detail">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </span>
                         </div>
-
-                        ${ord.sn ? `
-                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-                                <div>
-                                    <div class="text-[11px] font-bold uppercase text-slate-400">Serial Number (SN) / Token / Catatan:</div>
-                                    <div class="font-mono font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">${escapeHtml(ord.sn)}</div>
-                                </div>
-                                <button type="button" onclick="copyTextValue('${escapeHtml(ord.sn)}', 'SN / Token disalin!')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0">
-                                    Salin
-                                </button>
-                            </div>
-                        ` : ''}
                     </div>
-                `;
-            }).join('');
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div>
+                            <div class="text-xs text-slate-400">Keterangan Transaksi</div>
+                            <div class="font-bold group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">${escapeHtml(ord.productName)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(ord.provider)})</span></div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">Tujuan / ID Member</div>
+                            <div class="font-mono font-bold text-slate-800 dark:text-slate-200">${escapeHtml(ord.target)}</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">Metode</div>
+                            <div class="font-semibold text-xs">${escapeHtml(ord.paymentMethod)}</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">Nominal</div>
+                            <div class="font-display font-extrabold text-primary-600 dark:text-primary-400">${formatRupiah(ord.price)}</div>
+                        </div>
+                    </div>
+
+                    ${ord.sn ? `
+                        <div onclick="event.stopPropagation()" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[11px] font-bold uppercase text-slate-400">Serial Number (SN) / Token / Catatan:</div>
+                                <div class="font-mono font-bold text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">${escapeHtml(ord.sn)}</div>
+                            </div>
+                            <button type="button" onclick="copyTextValue('${escapeHtml(ord.sn)}', 'SN / Token disalin!')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0">
+                                Salin
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
         };
 
-        // ==================== ADMIN: REGISTERED MEMBERS DATABASE ====================
+        // ==================== ADMIN: REGISTERED MEMBERS DATABASE (EDIT, BLOCK/APPROVE, DELETE) ====================
         window.renderAdminMembers = function() {
             const tbody = document.getElementById('adminMembersTableBody');
             const countEl = document.getElementById('adminMemberTotalCount');
             const drawerCountEl = document.getElementById('drawerMemberCountBadge');
             const query = (document.getElementById('adminMemberSearchInput')?.value || '').toLowerCase().trim();
+            const statusFilter = document.getElementById('adminMemberStatusFilter')?.value || 'ALL';
 
             if (countEl) countEl.textContent = state.members.length;
             if (drawerCountEl) drawerCountEl.textContent = state.members.length;
             if (!tbody) return;
 
-            const filtered = state.members.filter(m =>
-                m.memberId.toLowerCase().includes(query) ||
-                m.name.toLowerCase().includes(query) ||
-                m.email.toLowerCase().includes(query)
-            );
+            const filtered = state.members.filter(m => {
+                const matchText = m.memberId.toLowerCase().includes(query) ||
+                    m.name.toLowerCase().includes(query) ||
+                    (m.phone || '').toLowerCase().includes(query) ||
+                    m.email.toLowerCase().includes(query);
+
+                const matchStatus = statusFilter === 'ALL'
+                    ? true
+                    : statusFilter === 'BLOCKED'
+                        ? Boolean(m.blocked)
+                        : statusFilter === 'UNBLOCK_REQUEST'
+                            ? Boolean(m.blocked && m.unblockRequested)
+                            : !m.blocked;
+
+                return matchText && matchStatus;
+            });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-sm text-slate-500">Belum ada member terdaftar.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-sm text-slate-500">Tidak ada data member yang sesuai filter.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = filtered.map(m => {
                 const invitedTotal = state.members.filter(x => x.referredBy === m.memberId).length;
+                const statusBadge = m.blocked
+                    ? (m.unblockRequested
+                        ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"><i class="fa-solid fa-bell mr-1"></i>Minta Persetujuan Login</span>'
+                        : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400"><i class="fa-solid fa-ban mr-1"></i>Diblokir</span>')
+                    : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Aktif</span>';
+
                 return `
                     <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-950/50 transition-colors">
-                        <td class="py-3.5 px-5 font-mono font-extrabold text-primary-600 dark:text-primary-400">${escapeHtml(m.memberId)}</td>
-                        <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(m.name)}</div>
-                            <div class="text-xs text-slate-400">${escapeHtml(m.email)}</div>
+                        <td class="py-3.5 px-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-br from-primary-600 to-cyan-500 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                                    ${m.avatar ? `<img src="${escapeHtml(m.avatar)}" alt="Avatar" class="w-full h-full object-cover">` : escapeHtml((m.name || 'HP').slice(0, 2).toUpperCase())}
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(m.name)}</div>
+                                    <div class="font-mono font-extrabold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(m.memberId)}</div>
+                                </div>
+                            </div>
                         </td>
-                        <td class="py-3.5 px-4 font-display font-extrabold text-emerald-600 dark:text-emerald-400">${formatRupiah(m.balance)}</td>
                         <td class="py-3.5 px-4 text-xs">
-                            <div>Diundang: <strong>${m.referredBy ? escapeHtml(m.referredBy) : '-'}</strong></div>
-                            <div class="text-slate-400">Mengundang: <strong>${invitedTotal} Orang</strong></div>
+                            <div class="font-mono font-bold text-slate-800 dark:text-slate-200"><i class="fa-brands fa-whatsapp text-emerald-500 mr-1"></i>${escapeHtml(m.phone || '-')}</div>
+                            <div class="text-slate-400 mt-0.5">${escapeHtml(m.email)}</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Daftar: ${escapeHtml(m.joinedAt)}</div>
                         </td>
-                        <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(m.joinedAt)}</td>
-                        <td class="py-3.5 px-5 text-right space-x-1">
-                            <button type="button" onclick="adminAdjustMemberBalance('${escapeHtml(m.memberId)}', 10000)" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-600 text-xs font-bold">
-                                +10rb
+                        <td class="py-3.5 px-4">
+                            <div class="font-display font-extrabold text-emerald-600 dark:text-emerald-400">${formatRupiah(m.balance)}</div>
+                            <div class="text-[11px] text-slate-400">Ref: ${m.referredBy ? escapeHtml(m.referredBy) : '-'} • Undang: ${invitedTotal}</div>
+                        </td>
+                        <td class="py-3.5 px-4">${statusBadge}</td>
+                        <td class="py-3.5 px-5 text-right space-x-1 whitespace-nowrap">
+                            <button type="button" onclick="openEditMemberModal('${escapeHtml(m.memberId)}')" class="px-2.5 py-1.5 rounded-lg bg-primary-50 dark:bg-primary-950/60 hover:bg-primary-100 text-primary-600 dark:text-primary-400 text-xs font-bold" title="Edit Data & Saldo Member">
+                                <i class="fa-solid fa-pen mr-1"></i>Edit
                             </button>
-                            <button type="button" onclick="adminAdjustMemberBalance('${escapeHtml(m.memberId)}', 50000)" class="px-2.5 py-1.5 rounded-lg bg-primary-50 dark:bg-primary-950/60 hover:bg-primary-100 text-primary-600 text-xs font-bold">
-                                +50rb
+                            <button type="button" onclick="toggleMemberBlockStatus('${escapeHtml(m.memberId)}')" class="px-2.5 py-1.5 rounded-lg ${
+                                m.blocked
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-600 dark:text-emerald-400'
+                                    : 'bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-700 dark:text-amber-400'
+                            } text-xs font-bold" title="${m.blocked ? 'Setujui & Buka Blokir Akun' : 'Blokir Akun (Data Tetap Aman)'}">
+                                <i class="fa-solid ${m.blocked ? 'fa-lock-open' : 'fa-ban'} mr-1"></i>${m.blocked ? 'Setujui Login' : 'Blokir'}
+                            </button>
+                            <button type="button" onclick="deleteMemberAccount('${escapeHtml(m.memberId)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-600 text-xs font-bold" title="Hapus Permanen Member">
+                                <i class="fa-solid fa-trash"></i>
                             </button>
                         </td>
                     </tr>
@@ -3251,22 +3644,86 @@
             }).join('');
         };
 
-        window.adminAdjustMemberBalance = async function(memberId, delta) {
-            const member = state.members.find(m => m.memberId === memberId);
-            if (!member) return;
-            member.balance = Math.max(0, Number(member.balance || 0) + delta);
-            await persistState();
-            refreshAllUI();
-            showToast(`Saldo ${member.name} (${member.memberId}) ditambah ${formatRupiah(delta)}!`, 'success');
+        window.openEditMemberModal = function(memberId) {
+            const m = state.members.find(x => x.memberId === memberId);
+            if (!m) return;
+
+            document.getElementById('editMemOriginalId').value = m.memberId;
+            document.getElementById('editMemberIdSubtitle').textContent = `${m.memberId} • Terdaftar ${m.joinedAt}`;
+            document.getElementById('editMemName').value = m.name;
+            document.getElementById('editMemPhone').value = m.phone || '';
+            document.getElementById('editMemEmail').value = m.email;
+            document.getElementById('editMemBalance').value = Number(m.balance || 0);
+            document.getElementById('editMemBlocked').value = m.blocked ? 'true' : 'false';
+            document.getElementById('editMemPassword').value = '';
+
+            document.getElementById('editMemberModal')?.classList.remove('hidden');
         };
 
-        // ==================== ADMIN: ORDERS MANAGEMENT ====================
+        window.saveEditedMember = async function(event) {
+            event.preventDefault();
+            const memberId = document.getElementById('editMemOriginalId').value;
+            const m = state.members.find(x => x.memberId === memberId);
+            if (!m) return;
+
+            m.name = document.getElementById('editMemName').value.trim();
+            m.phone = normalizePhone(document.getElementById('editMemPhone').value);
+            m.email = document.getElementById('editMemEmail').value.trim().toLowerCase();
+            m.balance = Math.max(0, Number(document.getElementById('editMemBalance').value || 0));
+            m.blocked = document.getElementById('editMemBlocked').value === 'true';
+            if (!m.blocked) {
+                m.unblockRequested = false;
+            }
+            const newPass = document.getElementById('editMemPassword').value.trim();
+            if (newPass) {
+                m.password = newPass;
+            }
+
+            await persistState();
+            closeModal('editMemberModal');
+            refreshAllUI();
+            showToast(`Data member ${m.name} (${m.memberId}) berhasil diperbarui!`, 'success');
+        };
+
+        window.toggleMemberBlockStatus = async function(memberId) {
+            const m = state.members.find(x => x.memberId === memberId);
+            if (!m) return;
+
+            m.blocked = !m.blocked;
+            if (!m.blocked) {
+                m.unblockRequested = false;
+            }
+
+            await persistState();
+            refreshAllUI();
+            showToast(
+                m.blocked
+                    ? `Akun ${m.name} (${m.memberId}) diblokir sementara. Data tetap aman & butuh persetujuan Admin untuk login kembali.`
+                    : `Persetujuan diberikan! Akun ${m.name} (${m.memberId}) kini aktif dan dapat login kembali.`,
+                m.blocked ? 'warning' : 'success'
+            );
+        };
+
+        window.deleteMemberAccount = async function(memberId) {
+            const m = state.members.find(x => x.memberId === memberId);
+            if (!m) return;
+            state.members = state.members.filter(x => x.memberId !== memberId);
+            if (state.currentMemberId === memberId) {
+                state.currentMemberId = '';
+                localStorage.removeItem('hp_current_member_id');
+            }
+            await persistState();
+            refreshAllUI();
+            showToast(`Akun member ${m.name} (${memberId}) telah dihapus dari database.`, 'info');
+        };
+
+        // ==================== ADMIN: ORDERS MANAGEMENT & WHATSAPP/EMAIL NOTIFICATIONS ====================
         window.renderAdminOrders = function() {
             const container = document.getElementById('adminOrdersContainer');
             const filter = document.getElementById('adminOrderStatusFilter')?.value || 'ALL';
             const drawerBadge = document.getElementById('drawerPendingBadge');
 
-            const pendingCount = state.orders.filter(o => o.status === 'PENDING').length;
+            const pendingCount = state.orders.filter(o => o.status === 'PENDING' || o.status === 'PROCESSING').length;
             if (drawerBadge) drawerBadge.textContent = `${pendingCount}`;
 
             if (!container) return;
@@ -3280,50 +3737,46 @@
                 return;
             }
 
-            container.innerHTML = filteredOrders.map(ord => {
-                const statusPill = ord.status === 'SUCCESS'
-                    ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">Terkirim / Sukses</span>'
-                    : ord.status === 'FAILED'
-                        ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-400">Gagal</span>'
-                        : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400">Pending</span>';
-
-                return `
-                    <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/60 dark:hover:bg-slate-950/40 transition-all">
-                        <div class="flex items-start gap-4">
-                            ${ord.proofImage ? `
-                                <img src="${escapeHtml(ord.proofImage)}" alt="Bukti" onclick="openOrderActionModal('${escapeHtml(ord.orderId)}')" class="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 cursor-pointer shrink-0">
-                            ` : ''}
-                            <div class="space-y-1">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-mono font-bold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(ord.orderId)}</span>
-                                    ${statusPill}
-                                    <span class="text-xs text-slate-400">${escapeHtml(ord.date)}</span>
-                                </div>
-                                <div class="font-display font-bold text-base">${escapeHtml(ord.productName)} — <span class="text-primary-600 dark:text-primary-400">${formatRupiah(ord.price)}</span></div>
-                                <div class="text-xs text-slate-600 dark:text-slate-300">
-                                    Tujuan: <strong class="font-mono">${escapeHtml(ord.target)}</strong> • Member: <strong>${escapeHtml(ord.buyerContact)}</strong> • Via: ${escapeHtml(ord.paymentMethod)}
-                                </div>
-                                ${ord.sn ? `<div class="text-xs font-mono text-emerald-600 dark:text-emerald-400">SN/Catatan: ${escapeHtml(ord.sn)}</div>` : ''}
+            container.innerHTML = filteredOrders.map(ord => `
+                <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/60 dark:hover:bg-slate-950/40 transition-all">
+                    <div class="flex items-start gap-4">
+                        ${ord.proofImage ? `
+                            <img src="${escapeHtml(ord.proofImage)}" alt="Bukti" onclick="openOrderActionModal('${escapeHtml(ord.orderId)}')" class="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 cursor-pointer shrink-0">
+                        ` : ''}
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono font-bold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(ord.orderId)}</span>
+                                ${getOrderStatusBadgeHtml(ord.status)}
+                                <span class="text-xs text-slate-400">${escapeHtml(ord.date)}</span>
                             </div>
-                        </div>
-
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="openOrderActionModal('${escapeHtml(ord.orderId)}')" class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold shadow-sm transition-all">
-                                <i class="fa-solid fa-sliders mr-1.5"></i>Proses / Cek Bukti
-                            </button>
-                            <button type="button" onclick="deleteOrder('${escapeHtml(ord.orderId)}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-600 text-xs font-bold transition-all" title="Hapus Order">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
+                            <div class="font-display font-bold text-base">${escapeHtml(ord.productName)} — <span class="text-primary-600 dark:text-primary-400">${formatRupiah(ord.price)}</span></div>
+                            <div class="text-xs text-slate-600 dark:text-slate-300">
+                                Tujuan: <strong class="font-mono">${escapeHtml(ord.target)}</strong> • Member: <strong>${escapeHtml(ord.buyerContact)}</strong> • Via: ${escapeHtml(ord.paymentMethod)}
+                            </div>
+                            ${ord.sn ? `<div class="text-xs font-mono text-emerald-600 dark:text-emerald-400">SN/Catatan: ${escapeHtml(ord.sn)}</div>` : ''}
                         </div>
                     </div>
-                `;
-            }).join('');
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="openOrderActionModal('${escapeHtml(ord.orderId)}')" class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold shadow-sm transition-all">
+                            <i class="fa-solid fa-sliders mr-1.5"></i>Proses / Kirim Notif
+                        </button>
+                        <button type="button" onclick="deleteOrder('${escapeHtml(ord.orderId)}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-600 text-xs font-bold transition-all" title="Hapus Order">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         };
 
         window.openOrderActionModal = function(orderId) {
             const ord = state.orders.find(o => o.orderId === orderId);
             if (!ord) return;
             state.editingOrderId = orderId;
+
+            const member = state.members.find(m => m.memberId === ord.memberId);
+            const phoneDisplay = ord.memberPhone || member?.phone || '-';
+            const emailDisplay = ord.memberEmail || member?.email || '-';
 
             const detailsEl = document.getElementById('orderActionDetails');
             const snInput = document.getElementById('adminSnInput');
@@ -3333,10 +3786,12 @@
                 detailsEl.innerHTML = `
                     <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
                         <div class="flex justify-between"><span class="text-slate-400">ID Order:</span><strong class="font-mono">${escapeHtml(ord.orderId)}</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Status Saat Ini:</span>${getOrderStatusBadgeHtml(ord.status)}</div>
                         <div class="flex justify-between"><span class="text-slate-400">Keterangan:</span><strong>${escapeHtml(ord.productName)} (${escapeHtml(ord.provider)})</strong></div>
                         <div class="flex justify-between"><span class="text-slate-400">Tujuan:</span><strong class="font-mono text-primary-600">${escapeHtml(ord.target)}</strong></div>
                         <div class="flex justify-between"><span class="text-slate-400">Nominal:</span><strong>${formatRupiah(ord.price)} (${escapeHtml(ord.paymentMethod)})</strong></div>
                         <div class="flex justify-between"><span class="text-slate-400">Member:</span><strong>${escapeHtml(ord.buyerContact)}</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Kontak Member:</span><span class="font-mono">${escapeHtml(phoneDisplay)} • ${escapeHtml(emailDisplay)}</span></div>
                     </div>
                     ${ord.proofImage ? `
                         <div class="text-center">
@@ -3377,9 +3832,59 @@
             }
 
             await persistState();
-            closeModal('orderActionModal');
             refreshAllUI();
-            showToast(`Status order ${ord.orderId} diperbarui menjadi ${newStatus}!`, 'success');
+            window.openOrderActionModal(ord.orderId);
+            showToast(`Status order ${ord.orderId} diperbarui menjadi ${getOrderStatusLabel(newStatus)}!`, 'success');
+        };
+
+        function buildOrderNotificationText(ord) {
+            const snText = document.getElementById('adminSnInput')?.value.trim() || ord.sn || '-';
+            return `Halo Kak, berikut update status transaksi Anda di *HADI PONSEL*:\n\n` +
+                `• *ID Transaksi:* ${ord.orderId}\n` +
+                `• *Layanan:* ${ord.productName} (${ord.provider})\n` +
+                `• *Tujuan:* ${ord.target}\n` +
+                `• *Nominal:* ${formatRupiah(ord.price)}\n` +
+                `• *Status:* *${getOrderStatusLabel(ord.status)}*\n` +
+                `• *SN / Token / Catatan:* ${snText}\n\n` +
+                `Terima kasih telah bertransaksi di *HADI PONSEL*!`;
+        }
+
+        window.notifyMemberViaWhatsApp = function() {
+            if (!state.editingOrderId) return;
+            const ord = state.orders.find(o => o.orderId === state.editingOrderId);
+            if (!ord) return;
+
+            const member = state.members.find(m => m.memberId === ord.memberId);
+            const rawPhone = ord.memberPhone || member?.phone || '';
+            const waNumber = toWhatsAppDigits(rawPhone);
+
+            if (!waNumber) {
+                showToast('Nomor WhatsApp member tidak ditemukan!', 'error');
+                return;
+            }
+
+            const msg = encodeURIComponent(buildOrderNotificationText(ord));
+            window.open(`https://wa.me/${waNumber}?text=${msg}`, '_blank', 'noopener,noreferrer');
+            showToast(`Membuka WhatsApp ke ${rawPhone}...`, 'success');
+        };
+
+        window.notifyMemberViaEmail = function() {
+            if (!state.editingOrderId) return;
+            const ord = state.orders.find(o => o.orderId === state.editingOrderId);
+            if (!ord) return;
+
+            const member = state.members.find(m => m.memberId === ord.memberId);
+            const emailAddr = ord.memberEmail || member?.email || '';
+
+            if (!emailAddr) {
+                showToast('Alamat Email member tidak ditemukan!', 'error');
+                return;
+            }
+
+            const subject = encodeURIComponent(`[HADI PONSEL] Update Transaksi ${ord.orderId} - ${getOrderStatusLabel(ord.status)}`);
+            const body = encodeURIComponent(buildOrderNotificationText(ord).replace(/\*/g, ''));
+            window.open(`mailto:${emailAddr}?subject=${subject}&body=${body}`, '_blank');
+            showToast(`Membuka aplikasi Email ke ${emailAddr}...`, 'success');
         };
 
         window.deleteOrder = async function(orderId) {
@@ -3767,14 +4272,12 @@
             if (initialPath.includes('adminlogin') || routeParam === 'adminlogin') {
                 window.openAdminGate();
             } else if (!member) {
-                // Unauthenticated visitors ALWAYS land on /daftar or /login first (never /home directly)
                 if (initialPath.includes('daftar') || routeParam === 'daftar' || refCodeParam) {
                     window.switchView('daftar');
                 } else {
                     window.switchView('login');
                 }
             } else {
-                // Authenticated member routing
                 if (initialPath.includes('riwayattransaksi') || routeParam === 'riwayattransaksi') {
                     window.switchView('history');
                 } else if (initialPath.includes('info') || routeParam === 'info') {
