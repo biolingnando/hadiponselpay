@@ -1,9 +1,19 @@
 {
-  "name": "hadiponselpay",
-  "compatibility_date": "2026-11-28",
-  "assets": 
-{
+"name": "hadiponselpay",
+"account_id": "8d238e6d2536d4f7ab1f2e3ee753a245",
+"compatibility_date": "2026-11-28",
+"assets": {
 "directory": ".",
 "not_found_handling": "single-page-application"
+},
+"routes": [
+{
+"pattern": "hadiponsel.my.id/",
+"zone_id": "76ba64d7c2c25686d4cb9b3124e54878"
+},
+{
+"pattern": "www.hadiponsel.my.id/",
+"zone_id": "76ba64d7c2c25686d4cb9b3124e54878"
 }
+]
 }
