@@ -1,8 +1,9 @@
 {
   "name": "hadiponselpay",
   "compatibility_date": "2026-11-28",
-  "assets": {
-    "directory": "./",
-    "not_found_handling": "404-page"
-  }
+  "assets": 
+{
+"directory": ".",
+"not_found_handling": "single-page-application"
+}
 }
