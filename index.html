@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HADI PONSEL — Top Up Pulsa, Paket Data, Game & Token Listrik</title>
+    <!-- PWA Metadata & Dynamic Manifest Support -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HADI PONSEL">
+    <link id="pwaManifestLink" rel="manifest" href="">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -43,27 +48,31 @@
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <!-- Brand Logo (Secret 10x Click Trigger for Admin) -->
-            <button type="button" onclick="handleLogoTap()" class="flex items-center gap-2.5 group text-left select-none focus:outline-none">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-primary-500/25 group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-bolt text-lg"></i>
-                </div>
-                <div>
-                    <span class="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-primary-600 to-cyan-500 bg-clip-text text-transparent">HADI PONSEL</span>
-                    <span class="hidden sm:inline-block ml-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-50 text-primary-600 dark:bg-primary-950 dark:text-primary-400">24/7 Instan</span>
-                </div>
-            </button>
+            <div class="flex items-center gap-2.5">
+                <!-- Admin Hamburger Button (Visible Only in Admin Mode) -->
+                <button type="button" id="adminDrawerToggleBtn" onclick="toggleAdminDrawer()" aria-label="Menu Database Admin" class="hidden w-10 h-10 rounded-xl bg-primary-600 hover:bg-primary-700 text-white flex items-center justify-center shadow-md shadow-primary-600/25 transition-all">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
 
-            <!-- Navigation Actions (Admin button completely hidden from public navbar) -->
+                <!-- Brand Logo (Secret 10x Click Trigger for Admin) -->
+                <button type="button" onclick="handleLogoTap()" class="flex items-center gap-2.5 group text-left select-none focus:outline-none">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-primary-500/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-primary-600 to-cyan-500 bg-clip-text text-transparent">HADI PONSEL</span>
+                        <span class="hidden sm:inline-block ml-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-50 text-primary-600 dark:bg-primary-950 dark:text-primary-400">24/7 Instan</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Route Indicator & Dark Mode Toggle -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="switchView('store')" id="navStoreBtn" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-primary-50 text-primary-600 dark:bg-primary-950/70 dark:text-primary-400 transition-all">
-                    <i class="fa-solid fa-store mr-1.5"></i><span class="hidden sm:inline">Toko</span>
-                </button>
-                <button onclick="switchView('history')" id="navHistoryBtn" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all relative">
-                    <i class="fa-solid fa-receipt mr-1.5"></i><span>Riwayat & Status</span>
-                    <span id="historyBadge" class="hidden ml-1 px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-emerald-500 text-white">0</span>
-                </button>
-                <button onclick="toggleDarkMode()" aria-label="Ganti Tema" class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                <span id="currentRouteBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] sm:text-xs font-mono font-semibold text-slate-600 dark:text-slate-300">
+                    <i class="fa-solid fa-globe text-primary-500"></i>
+                    <span id="currentRouteText">hadiponsel.id/home</span>
+                </span>
+                <button type="button" onclick="toggleDarkMode()" aria-label="Ganti Tema" class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
                     <i id="themeIcon" class="fa-solid fa-moon"></i>
                 </button>
             </div>
@@ -71,10 +80,10 @@
     </header>
 
     <!-- Toast Notification Banner -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toastContainer" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- ==================== STORE VIEW ==================== -->
-    <main id="storeView" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- ==================== STORE VIEW (/home) ==================== -->
+    <main id="storeView" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-28">
 
         <!-- Hero Banner -->
         <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 text-white p-6 sm:p-10 mb-8 shadow-xl border border-white/10">
@@ -119,7 +128,7 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <button onclick="selectCategory('pulsa')" id="cat-pulsa" class="category-btn active group p-4 rounded-2xl border-2 border-primary-600 bg-primary-50/70 dark:bg-primary-950/40 text-left transition-all shadow-sm">
+                <button type="button" onclick="selectCategory('pulsa')" id="cat-pulsa" class="category-btn active group p-4 rounded-2xl border-2 border-primary-600 bg-primary-50/70 dark:bg-primary-950/40 text-left transition-all shadow-sm">
                     <div class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-mobile-screen-button"></i>
                     </div>
@@ -127,7 +136,7 @@
                     <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Semua Operator</div>
                 </button>
 
-                <button onclick="selectCategory('data')" id="cat-data" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
+                <button type="button" onclick="selectCategory('data')" id="cat-data" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
                     <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-wifi"></i>
                     </div>
@@ -135,7 +144,7 @@
                     <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kuota Internet</div>
                 </button>
 
-                <button onclick="selectCategory('game')" id="cat-game" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
+                <button type="button" onclick="selectCategory('game')" id="cat-game" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
                     <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-gamepad"></i>
                     </div>
@@ -143,7 +152,7 @@
                     <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">FF, MLBB, Genshin</div>
                 </button>
 
-                <button onclick="selectCategory('pln')" id="cat-pln" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
+                <button type="button" onclick="selectCategory('pln')" id="cat-pln" class="category-btn group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary-400 text-left transition-all">
                     <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-bolt-lightning"></i>
                     </div>
@@ -249,7 +258,7 @@
         </div>
 
         <!-- Store Location & Offline Outlet Section -->
-        <footer class="mt-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <footer id="storeLocationSection" class="mt-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-5 space-y-4">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 text-xs font-bold">
@@ -319,16 +328,61 @@
         </footer>
     </main>
 
-    <!-- ==================== HISTORY VIEW ==================== -->
-    <main id="historyView" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
-        <div class="flex items-center justify-between mb-6">
+    <!-- ==================== HISTORY VIEW (/riwayattransaksi) ==================== -->
+    <main id="historyView" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-8 pb-28">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-                <h1 class="font-display font-extrabold text-2xl">Riwayat & Status Pesanan</h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400">Pantau status Pending, Terkirim, atau Gagal serta SN / Token Listrik Anda.</p>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 font-mono text-[11px] font-bold mb-1.5">
+                    <i class="fa-solid fa-link"></i> hadiponsel.id/riwayattransaksi
+                </div>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Riwayat & Status Transaksi</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Pantau progres pesanan secara real-time, cek bukti transfer, dan salin SN / 20 digit Token Listrik.</p>
             </div>
-            <button onclick="switchView('store')" class="px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition-all">
+            <button type="button" onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-bold hover:bg-primary-700 shadow-md shadow-primary-600/20 transition-all shrink-0 self-start sm:self-auto">
                 <i class="fa-solid fa-plus mr-1.5"></i>Transaksi Baru
             </button>
+        </div>
+
+        <!-- Transaction Summary Stats Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-receipt text-primary-500"></i> Total Order
+                </div>
+                <div id="statTotalOrders" class="font-display font-extrabold text-xl mt-1">0</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock text-amber-500"></i> Pending
+                </div>
+                <div id="statPendingOrders" class="font-display font-extrabold text-xl text-amber-500 mt-1">0</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check text-emerald-500"></i> Terkirim
+                </div>
+                <div id="statSuccessOrders" class="font-display font-extrabold text-xl text-emerald-500 mt-1">0</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-wallet text-cyan-500"></i> Total Belanja
+                </div>
+                <div id="statTotalSpent" class="font-display font-extrabold text-base sm:text-lg text-primary-600 dark:text-primary-400 mt-1 truncate">Rp 0</div>
+            </div>
+        </div>
+
+        <!-- Filter & Search Bar for Member Transactions -->
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm mb-5 flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="historySearchInput" oninput="renderHistoryView()" placeholder="Cari ID Order, Nomor HP, atau Produk..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-primary-500">
+            </div>
+            <div class="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                <button type="button" onclick="setHistoryFilter('ALL')" id="histFilter-ALL" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-primary-600 text-white shrink-0">Semua</button>
+                <button type="button" onclick="setHistoryFilter('PENDING')" id="histFilter-PENDING" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Pending</button>
+                <button type="button" onclick="setHistoryFilter('SUCCESS')" id="histFilter-SUCCESS" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Terkirim</button>
+                <button type="button" onclick="setHistoryFilter('FAILED')" id="histFilter-FAILED" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Gagal</button>
+            </div>
         </div>
 
         <div id="historyList" class="space-y-4">
@@ -336,38 +390,225 @@
         </div>
     </main>
 
-    <!-- ==================== ADMIN & GITHUB SYNC VIEW ==================== -->
-    <main id="adminView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
-        <!-- Admin Header -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <!-- ==================== INFO, RATING & PWA DOWNLOAD VIEW (/info) ==================== -->
+    <main id="infoView" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-8 pb-28 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-1">
-                    <i class="fa-solid fa-shield-halved"></i> Database Admin Rahasia • HADI PONSEL
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 font-mono text-[11px] font-bold mb-1.5">
+                    <i class="fa-solid fa-link"></i> hadiponsel.id/info
                 </div>
-                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Pusat Kontrol Admin & Orderan</h1>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Rating Pembeli & Aplikasi Resmi</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Ulasan asli dari pelanggan HADI PONSEL serta unduh aplikasi langsung ke HP & PC Anda.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-                <button onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-all">
-                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Keluar Mode Admin
+        </div>
+
+        <!-- PWA Download App Banner (Google Play Store & App Store Direct Install) -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-white/10">
+            <div class="absolute -right-12 -top-12 w-56 h-56 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2.5 max-w-lg">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+                        <i class="fa-solid fa-mobile-screen"></i> Aplikasi Resmi HADI PONSEL (PWA Instan)
+                    </div>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl leading-snug">
+                        Install Aplikasi HADI PONSEL di Layar Utama HP & PC
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Akses lebih cepat tanpa membuka browser, hemat kuota, ringan, dan tampil seperti aplikasi native pada umumnya. Pilih platform perangkat Anda di bawah untuk langsung mengunduh & memasang:
+                    </p>
+                </div>
+
+                <!-- Store Style Direct Download Buttons -->
+                <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+                    <button type="button" onclick="triggerPwaInstall('android')" class="group flex items-center gap-3.5 px-5 py-3 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 shadow-lg transition-all text-left">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-google-play"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Download Langsung</div>
+                            <div class="font-display font-extrabold text-sm text-slate-900">Google Play Store</div>
+                        </div>
+                        <i class="fa-solid fa-download text-xs text-primary-600 ml-2"></i>
+                    </button>
+
+                    <button type="button" onclick="triggerPwaInstall('ios')" class="group flex items-center gap-3.5 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white backdrop-blur-md shadow-lg transition-all text-left">
+                        <div class="w-9 h-9 rounded-xl bg-white/15 text-white flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-apple"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Download Langsung</div>
+                            <div class="font-display font-extrabold text-sm text-white">App Store (iOS / Mac)</div>
+                        </div>
+                        <i class="fa-solid fa-download text-xs text-cyan-300 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overall Rating Summary & Add Review Card -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <div class="md:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Kepuasan Pelanggan</div>
+                    <div class="flex items-baseline gap-3 mt-2">
+                        <span id="avgRatingScore" class="font-display font-extrabold text-5xl text-slate-900 dark:text-white">4.9</span>
+                        <span class="text-sm font-bold text-slate-400">/ 5.0</span>
+                    </div>
+                    <div class="flex items-center gap-1 text-amber-400 text-lg mt-2">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                        Berdasarkan <strong id="totalReviewsCount" class="text-slate-800 dark:text-slate-200">0</strong> ulasan pembeli terverifikasi di HADI PONSEL.
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500">Kecepatan Proses</span>
+                        <span class="font-bold text-emerald-600 dark:text-emerald-400">99.4% Instan</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500">Layanan CS & Toko</span>
+                        <span class="font-bold text-primary-600 dark:text-primary-400">Sangat Ramah</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h3 class="font-display font-bold text-lg mb-1">Tulis Ulasan & Rating Anda</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Sudah pernah belanja di HADI PONSEL? Bagikan pengalaman Anda di sini.</p>
+
+                <form onsubmit="submitBuyerReview(event)" class="space-y-3 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">Nama Anda</label>
+                            <input type="text" id="reviewNameInput" required placeholder="Contoh: Rina Marlina" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500 text-xs sm:text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">Produk yang Dibeli</label>
+                            <input type="text" id="reviewProductInput" required placeholder="Contoh: Pulsa Telkomsel / MLBB" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500 text-xs sm:text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Pilih Bintang Rating</label>
+                        <div class="flex items-center gap-2" id="starSelectorGroup">
+                            <button type="button" onclick="setReviewStars(1)" class="star-pick-btn text-xl text-amber-400 transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewStars(2)" class="star-pick-btn text-xl text-amber-400 transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewStars(3)" class="star-pick-btn text-xl text-amber-400 transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewStars(4)" class="star-pick-btn text-xl text-amber-400 transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewStars(5)" class="star-pick-btn text-xl text-amber-400 transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                            <span id="selectedStarsLabel" class="text-xs font-bold text-slate-500 ml-2">5.0 (Sangat Puas)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Komentar / Testimoni</label>
+                        <textarea id="reviewCommentInput" rows="2" required placeholder="Tulis pengalaman transaksi Anda di HADI PONSEL..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500 text-xs sm:text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-primary-600/20 transition-all">
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i>Kirim Rating & Ulasan
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Feed -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg">Testimoni Pembeli HADI PONSEL</h2>
+                <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-shield-check mr-1"></i>Terverifikasi</span>
+            </div>
+            <div id="reviewsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ADMIN SIDEBAR DRAWER (3-LINE HAMBURGER MENU) ==================== -->
+    <div id="adminDrawerBackdrop" onclick="closeAdminDrawer()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+    <aside id="adminSidebarDrawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col justify-between p-5">
+        <div class="space-y-6">
+            <!-- Drawer Brand Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-600 to-cyan-500 text-white flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-sm tracking-tight">HADI PONSEL</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Admin Database</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminDrawer()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Navigation Links -->
+            <div class="space-y-2">
+                <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Menu Utama Admin</div>
+
+                <button type="button" onclick="selectAdminMenuFromDrawer('orders')" id="drawerMenu-orders" class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-cart-flatbed w-4 text-center"></i>
+                        <span>Data Orderan Member</span>
+                    </span>
+                    <span id="drawerPendingBadge" class="px-2 py-0.5 rounded-full text-[10px] bg-amber-400 text-slate-950 font-extrabold">0</span>
+                </button>
+
+                <button type="button" onclick="selectAdminMenuFromDrawer('payments')" id="drawerMenu-payments" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-left">
+                    <i class="fa-solid fa-wallet w-4 text-center text-cyan-500"></i>
+                    <span>Rekening Admin</span>
+                </button>
+
+                <button type="button" onclick="selectAdminMenuFromDrawer('products')" id="drawerMenu-products" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-left">
+                    <i class="fa-solid fa-boxes-stacked w-4 text-center text-emerald-500"></i>
+                    <span>Produk & GitHub</span>
                 </button>
             </div>
         </div>
 
-        <!-- Admin Navigation Tabs -->
-        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4">
-            <button onclick="switchAdminTab('orders')" id="adminTab-orders" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all flex items-center gap-2">
-                <i class="fa-solid fa-cart-flatbed"></i>
-                <span>Data Orderan Member</span>
-                <span id="pendingOrderCountBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-amber-400 text-slate-950 font-extrabold">0 Pending</span>
+        <!-- Drawer Bottom Exit -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 text-[11px] font-mono text-slate-500">
+                <i class="fa-solid fa-link text-primary-500 mr-1"></i>/AdminLogin Active
+            </div>
+            <button type="button" onclick="exitAdminMode()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md shadow-rose-600/20 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-right-from-bracket"></i> Keluar Mode Admin
             </button>
-            <button onclick="switchAdminTab('payments')" id="adminTab-payments" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all flex items-center gap-2">
-                <i class="fa-solid fa-wallet"></i>
-                <span>Rekening Bank, E-Wallet & QRIS</span>
-            </button>
-            <button onclick="switchAdminTab('products')" id="adminTab-products" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all flex items-center gap-2">
-                <i class="fa-solid fa-boxes-stacked"></i>
-                <span>Produk & Sinkronisasi GitHub</span>
-            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== ADMIN & GITHUB SYNC VIEW (/AdminLogin) ==================== -->
+    <main id="adminView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-28">
+        <!-- Admin Top Banner -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <button type="button" onclick="toggleAdminDrawer()" class="w-11 h-11 rounded-2xl bg-primary-50 dark:bg-primary-950/80 text-primary-600 dark:text-primary-400 hover:bg-primary-100 flex items-center justify-center text-lg shrink-0 transition-all" title="Buka Menu Garis 3">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+                        <i class="fa-solid fa-shield-halved"></i> Database Admin • HADI PONSEL
+                    </div>
+                    <h1 id="adminActiveSectionTitle" class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">Data Orderan Member</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="toggleAdminDrawer()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition-all">
+                    <i class="fa-solid fa-bars mr-1.5"></i>Menu Admin
+                </button>
+                <button type="button" onclick="exitAdminMode()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition-all">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Keluar
+                </button>
+            </div>
         </div>
 
         <!-- TAB 1: MEMBER ORDERS MANAGEMENT (PENDING / SENT / FAILED) -->
@@ -396,11 +637,11 @@
         <section id="adminSection-payments" class="hidden space-y-6">
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="font-display font-bold text-lg">Pengaturan E-Wallet, Bank & Gambar QRIS</h2>
+                    <h2 class="font-display font-bold text-lg">Rekening Admin (E-Wallet, Bank & Gambar QRIS)</h2>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tambahkan rekening transfer bank, nomor DANA/OVO/GoPay/ShopeePay, atau unggah gambar QRIS toko Anda.</p>
                 </div>
-                <button onclick="openPaymentMethodModal()" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-md shadow-primary-600/20 transition-all shrink-0">
-                    <i class="fa-solid fa-plus mr-1.5"></i>Tambah Metode Bayar
+                <button type="button" onclick="openPaymentMethodModal()" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-md shadow-primary-600/20 transition-all shrink-0">
+                    <i class="fa-solid fa-plus mr-1.5"></i>Tambah Rekening / QRIS
                 </button>
             </div>
 
@@ -412,13 +653,13 @@
         <!-- TAB 3: PRODUCTS & GITHUB SYNC -->
         <section id="adminSection-products" class="hidden space-y-6">
             <div class="flex flex-wrap items-center justify-end gap-2.5">
-                <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-lg shadow-primary-600/25 transition-all">
+                <button type="button" onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-lg shadow-primary-600/25 transition-all">
                     <i class="fa-solid fa-plus mr-1.5"></i>Tambah Produk
                 </button>
-                <button onclick="exportCatalogJSON()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition-all">
+                <button type="button" onclick="exportCatalogJSON()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition-all">
                     <i class="fa-solid fa-download mr-1.5"></i>Export JSON (Untuk GitHub)
                 </button>
-                <button onclick="resetDefaultCatalog()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-all">
+                <button type="button" onclick="resetDefaultCatalog()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-all">
                     <i class="fa-solid fa-rotate-left mr-1"></i>Reset Default
                 </button>
             </div>
@@ -439,7 +680,7 @@
 
                 <div class="flex flex-col sm:flex-row gap-3">
                     <input type="url" id="githubJsonUrlInput" placeholder="https://raw.githubusercontent.com/user/repo/main/products.json" class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:ring-2 focus:ring-primary-500 outline-none">
-                    <button onclick="syncFromGitHub()" id="syncGithubBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 shrink-0">
+                    <button type="button" onclick="syncFromGitHub()" id="syncGithubBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 shrink-0">
                         <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data GitHub
                     </button>
                 </div>
@@ -474,6 +715,36 @@
         </section>
     </main>
 
+    <!-- ==================== PWA INSTALL GUIDE MODAL ==================== -->
+    <div id="pwaInstallGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div id="pwaModalIconBox" class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h3 id="pwaModalTitle" class="font-display font-bold text-base">Install Aplikasi HADI PONSEL</h3>
+                        <p id="pwaModalSubtitle" class="text-[11px] text-slate-500">Pasang langsung di layar utama perangkat</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('pwaInstallGuideModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="pwaModalSteps" class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                <!-- Rendered dynamically -->
+            </div>
+
+            <div class="pt-2 flex gap-2.5">
+                <button type="button" onclick="closeModal('pwaInstallGuideModal')" class="w-full py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm transition-all">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== CHECKOUT MODAL (WITH MANDATORY PAYMENT PROOF UPLOAD) ==================== -->
     <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto">
@@ -482,7 +753,7 @@
                     <h3 class="font-display font-bold text-lg">Pembayaran & Upload Bukti</h3>
                     <p class="text-xs text-slate-500">HADI PONSEL • Wajib unggah bukti transfer sebelum checkout</p>
                 </div>
-                <button onclick="closeModal('checkoutModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white">
+                <button type="button" onclick="closeModal('checkoutModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -544,28 +815,31 @@
             </div>
 
             <div class="flex gap-3 pt-2">
-                <button onclick="closeModal('checkoutModal')" class="flex-1 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <button type="button" onclick="closeModal('checkoutModal')" class="flex-1 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
                     Batal
                 </button>
-                <button onclick="processCheckout()" id="confirmPayBtn" disabled class="flex-1 py-3 rounded-xl bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed font-bold text-sm transition-all">
+                <button type="button" onclick="processCheckout()" id="confirmPayBtn" disabled class="flex-1 py-3 rounded-xl bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed font-bold text-sm transition-all">
                     Upload Bukti Dulu
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== ADMIN PIN GATE MODAL ==================== -->
-    <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <!-- ==================== ADMIN PIN GATE MODAL (/AdminLogin) ==================== -->
+    <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl text-center">
-            <div class="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center text-2xl mx-auto mb-3">
-                <i class="fa-solid fa-lock"></i>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/80 text-primary-600 dark:text-primary-400 font-mono text-[11px] font-bold mb-3">
+                <i class="fa-solid fa-lock"></i> /AdminLogin
             </div>
-            <h3 class="font-display font-bold text-xl">Verifikasi Owner HADI PONSEL</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Masukkan PIN Database Admin (Default PIN: <strong>1234</strong>)</p>
-            <input type="password" id="adminPinInput" maxlength="8" onkeydown="if(event.key==='Enter') verifyAdminPin()" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl">Login Database Admin</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Masukkan PIN 4 Angka Owner HADI PONSEL (Default: <strong>1234</strong>)</p>
+            <input type="password" id="adminPinInput" inputmode="numeric" maxlength="4" onkeydown="if(event.key==='Enter') verifyAdminPin()" placeholder="••••" class="w-full text-center tracking-[0.6em] text-2xl font-extrabold py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500 mb-4">
             <div class="flex gap-2.5">
-                <button onclick="closeModal('adminPinModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">Batal</button>
-                <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-bold hover:bg-primary-700">Masuk</button>
+                <button type="button" onclick="cancelAdminLogin()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">Batal</button>
+                <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-bold hover:bg-primary-700 shadow-md shadow-primary-600/20">Masuk</button>
             </div>
         </div>
     </div>
@@ -575,7 +849,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
                 <h3 id="paymentModalTitle" class="font-display font-bold text-lg">Tambah E-Wallet / Bank / QRIS</h3>
-                <button onclick="closeModal('paymentMethodModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                <button type="button" onclick="closeModal('paymentMethodModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -626,7 +900,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
                 <h3 class="font-display font-bold text-lg">Proses Orderan Member</h3>
-                <button onclick="closeModal('orderActionModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                <button type="button" onclick="closeModal('orderActionModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -659,7 +933,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
                 <h3 id="productFormTitle" class="font-display font-bold text-lg">Tambah Produk Digital</h3>
-                <button onclick="closeModal('productFormModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                <button type="button" onclick="closeModal('productFormModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -730,6 +1004,33 @@
         </div>
     </div>
 
+    <!-- ==================== FLOATING BOTTOM NAVIGATION BAR ==================== -->
+    <nav id="publicBottomNav" aria-label="Navigasi Utama" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md">
+        <div class="backdrop-blur-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-slate-900/15 dark:shadow-black/50 rounded-3xl p-1.5 grid grid-cols-3 gap-1">
+            <!-- /home (Toko) -->
+            <button type="button" onclick="switchView('store')" id="bottomNavStore" class="flex flex-col items-center justify-center py-2 px-2 rounded-2xl bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all">
+                <i class="fa-solid fa-store text-base mb-0.5"></i>
+                <span class="text-[11px] font-bold tracking-tight">Toko</span>
+                <span class="text-[9px] font-mono opacity-80">/home</span>
+            </button>
+
+            <!-- /riwayattransaksi (Riwayat & Status) -->
+            <button type="button" onclick="switchView('history')" id="bottomNavHistory" class="relative flex flex-col items-center justify-center py-2 px-2 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <span id="historyBadge" class="hidden absolute top-1.5 right-4 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-extrabold rounded-full bg-emerald-500 text-white shadow-sm">0</span>
+                <i class="fa-solid fa-clock-rotate-left text-base mb-0.5"></i>
+                <span class="text-[11px] font-bold tracking-tight">Riwayat & Status</span>
+                <span class="text-[9px] font-mono opacity-70">/riwayattransaksi</span>
+            </button>
+
+            <!-- /info (Rating Pembeli & Download PWA App) -->
+            <button type="button" onclick="switchView('info')" id="bottomNavInfo" class="flex flex-col items-center justify-center py-2 px-2 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                <i class="fa-solid fa-star text-base mb-0.5 text-amber-500"></i>
+                <span class="text-[11px] font-bold tracking-tight">Rating & App</span>
+                <span class="text-[9px] font-mono opacity-70">/info</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- ==================== APPLICATION LOGIC (FIREBASE + ADMIN + GITHUB SYNC) ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -786,11 +1087,23 @@
             { id: 'PAY-QRIS', type: 'QRIS', name: 'QRIS All Payment', number: 'ID102030405060', holder: 'HADI PONSEL', image: 'https://placehold.co/300x300/4f46e5/ffffff?text=QRIS+HADI+PONSEL' }
         ];
 
+        // Default Buyer Ratings & Testimonials
+        const DEFAULT_REVIEWS = [
+            { id: 'REV-1', name: 'Ahmad Fauzi', product: 'Pulsa Telkomsel 50.000', rating: 5, comment: 'Deteksi nomornya otomatis banget, baru ketik 0812 langsung muncul pilihan pulsanya. Proses masuk hitungan detik!', date: '2 hari lalu' },
+            { id: 'REV-2', name: 'Siti Nurhaliza', product: 'Token Listrik PLN 100.000', rating: 5, comment: 'Langganan beli token listrik di HADI PONSEL, harga lebih murah dari minimarket dan SN token langsung muncul.', date: '4 hari lalu' },
+            { id: 'REV-3', name: 'Dimas Pratama', product: 'Weekly Diamond Pass MLBB', rating: 5, comment: 'Top up MLBB dan Free Fire di sini amanah banget, tampilannya juga enak dipakai kayak aplikasi beneran.', date: '1 minggu lalu' },
+            { id: 'REV-4', name: 'Nadia Putri', product: 'by.U Yang Bikin Nagih 10GB', rating: 5, comment: 'Jarang ada web yang otomatis deteksi kartu by.U, di HADI PONSEL langsung kedeteksi. Mantap!', date: '1 minggu lalu' }
+        ];
+
         // Application State
         let state = {
             products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
             paymentMethods: JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS)),
+            reviews: JSON.parse(JSON.stringify(DEFAULT_REVIEWS)),
+            selectedReviewStars: 5,
+            deferredPwaPrompt: null,
             orders: [],
+            historyFilter: 'ALL',
             selectedCategory: 'pulsa',
             selectedProvider: '',
             targetValue: '',
@@ -799,6 +1112,7 @@
             tempPaymentImageBase64: '',
             editingOrderId: null,
             adminAuthenticated: false,
+            activeAdminTab: 'orders',
             githubUrl: '',
             db: null,
             user: null
@@ -819,10 +1133,317 @@
                 logoTapCount = 0;
                 clearTimeout(logoTapTimer);
                 window.openAdminGate();
-            } else {
+            } else if (!state.adminAuthenticated) {
                 window.switchView('store');
             }
         };
+
+        // Clean URL Path Routing (/home, /riwayattransaksi, /info & /AdminLogin)
+        function syncBrowserPath(routePath) {
+            try {
+                const hostLabel = window.location.hostname || 'hadiponsel.id';
+                const routeText = document.getElementById('currentRouteText');
+                if (routeText) {
+                    routeText.textContent = `${hostLabel}${routePath}`;
+                }
+                if (window.history && window.location.protocol.startsWith('http')) {
+                    window.history.replaceState({ path: routePath }, '', routePath);
+                }
+            } catch (e) {
+                // Safe fallback inside sandboxed iframe
+            }
+        }
+
+        // View Navigation
+        window.switchView = function(viewName) {
+            const views = ['storeView', 'historyView', 'infoView', 'adminView'];
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            const bottomStore = document.getElementById('bottomNavStore');
+            const bottomHistory = document.getElementById('bottomNavHistory');
+            const bottomInfo = document.getElementById('bottomNavInfo');
+            const publicBottomNav = document.getElementById('publicBottomNav');
+            const adminDrawerToggleBtn = document.getElementById('adminDrawerToggleBtn');
+
+            const activeBottomClass = 'relative flex flex-col items-center justify-center py-2 px-2 rounded-2xl bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all';
+            const inactiveBottomClass = 'relative flex flex-col items-center justify-center py-2 px-2 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+
+            if (bottomStore) bottomStore.className = inactiveBottomClass;
+            if (bottomHistory) bottomHistory.className = inactiveBottomClass;
+            if (bottomInfo) bottomInfo.className = inactiveBottomClass;
+
+            if (viewName === 'admin') {
+                if (!state.adminAuthenticated) {
+                    window.openAdminGate();
+                    return;
+                }
+                document.getElementById('adminView')?.classList.remove('hidden');
+                publicBottomNav?.classList.add('hidden');
+                adminDrawerToggleBtn?.classList.remove('hidden');
+                syncBrowserPath('/AdminLogin');
+                window.switchAdminTab(state.activeAdminTab || 'orders');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            // Public Views
+            publicBottomNav?.classList.remove('hidden');
+            adminDrawerToggleBtn?.classList.add('hidden');
+            closeAdminDrawer();
+
+            if (viewName === 'store') {
+                document.getElementById('storeView')?.classList.remove('hidden');
+                if (bottomStore) bottomStore.className = activeBottomClass;
+                syncBrowserPath('/home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (viewName === 'history') {
+                document.getElementById('historyView')?.classList.remove('hidden');
+                if (bottomHistory) bottomHistory.className = activeBottomClass;
+                syncBrowserPath('/riwayattransaksi');
+                renderHistoryView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (viewName === 'info') {
+                document.getElementById('infoView')?.classList.remove('hidden');
+                if (bottomInfo) bottomInfo.className = activeBottomClass;
+                syncBrowserPath('/info');
+                renderReviewsView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        // ==================== ADMIN SIDEBAR DRAWER CONTROLS ====================
+        window.toggleAdminDrawer = function() {
+            const drawer = document.getElementById('adminSidebarDrawer');
+            const backdrop = document.getElementById('adminDrawerBackdrop');
+            if (!drawer || !backdrop) return;
+            const isClosed = drawer.classList.contains('-translate-x-full');
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                closeAdminDrawer();
+            }
+        };
+
+        window.closeAdminDrawer = function() {
+            const drawer = document.getElementById('adminSidebarDrawer');
+            const backdrop = document.getElementById('adminDrawerBackdrop');
+            drawer?.classList.add('-translate-x-full');
+            backdrop?.classList.add('hidden');
+        };
+
+        window.selectAdminMenuFromDrawer = function(tabName) {
+            window.switchAdminTab(tabName);
+            closeAdminDrawer();
+        };
+
+        window.exitAdminMode = function() {
+            state.adminAuthenticated = false;
+            closeAdminDrawer();
+            window.switchView('store');
+            showToast('Anda telah keluar dari Database Admin.', 'info');
+        };
+
+        // ==================== PWA SETUP & DIRECT INSTALL HANDLER ====================
+        function setupDynamicPwaManifest() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4f46e5"/><path d="M288 80L144 288h112l-32 144 144-208H256l32-144z" fill="#ffffff"/></svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+                const manifest = {
+                    name: 'HADI PONSEL — Top Up Pulsa, Data & Game',
+                    short_name: 'HADI PONSEL',
+                    description: 'Aplikasi Top Up Pulsa, Paket Data, Voucher Game & Token Listrik Instan 24 Jam',
+                    start_url: window.location.origin + '/home',
+                    display: 'standalone',
+                    background_color: '#0f172a',
+                    theme_color: '#4f46e5',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(blob);
+                const linkEl = document.getElementById('pwaManifestLink');
+                if (linkEl) linkEl.href = manifestUrl;
+
+                if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                    const swCode = `self.addEventListener('fetch', function(event) {});`;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {
+                console.warn('PWA manifest init info:', e);
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            state.deferredPwaPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            state.deferredPwaPrompt = null;
+            showToast('Aplikasi HADI PONSEL berhasil terpasang di perangkat Anda!', 'success');
+        });
+
+        window.triggerPwaInstall = async function(platform) {
+            if (state.deferredPwaPrompt) {
+                state.deferredPwaPrompt.prompt();
+                const choice = await state.deferredPwaPrompt.userChoice;
+                if (choice.outcome === 'accepted') {
+                    showToast('Mengunduh & memasang aplikasi HADI PONSEL...', 'success');
+                }
+                state.deferredPwaPrompt = null;
+                return;
+            }
+
+            const modal = document.getElementById('pwaInstallGuideModal');
+            const title = document.getElementById('pwaModalTitle');
+            const subtitle = document.getElementById('pwaModalSubtitle');
+            const iconBox = document.getElementById('pwaModalIconBox');
+            const steps = document.getElementById('pwaModalSteps');
+
+            if (platform === 'ios') {
+                if (title) title.textContent = 'Install HADI PONSEL (iOS / App Store)';
+                if (subtitle) subtitle.textContent = 'Pasang langsung ke Home Screen iPhone / iPad';
+                if (iconBox) iconBox.innerHTML = '<i class="fa-brands fa-apple text-xl"></i>';
+                if (steps) {
+                    steps.innerHTML = `
+                        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-primary-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Ketuk tombol <strong>Bagikan (Share)</strong> <i class="fa-solid fa-arrow-up-from-bracket text-primary-500"></i> di bilah bawah browser Safari Anda.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-primary-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Gulir ke bawah dan pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong>.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-primary-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Ketuk <strong>Tambah (Add)</strong> di pojok kanan atas. Ikon aplikasi <strong>HADI PONSEL</strong> akan langsung muncul!</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            } else {
+                if (title) title.textContent = 'Install HADI PONSEL (Android / PC)';
+                if (subtitle) subtitle.textContent = 'Pasang langsung seperti aplikasi Google Play Store';
+                if (iconBox) iconBox.innerHTML = '<i class="fa-brands fa-google-play text-lg"></i>';
+                if (steps) {
+                    steps.innerHTML = `
+                        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Ketuk ikon menu <strong>Titik Tiga (⋮)</strong> di pojok kanan atas browser Chrome / Edge Anda.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Pilih menu <strong>"Install Aplikasi"</strong> atau <strong>"Tambahkan ke Layar Utama"</strong>.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Konfirmasi <strong>Install</strong> — aplikasi <strong>HADI PONSEL</strong> akan langsung terpasang di HP/PC Anda!</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            modal?.classList.remove('hidden');
+        };
+
+        // ==================== BUYER RATINGS & REVIEWS LOGIC ====================
+        window.setReviewStars = function(count) {
+            state.selectedReviewStars = count;
+            const buttons = document.querySelectorAll('.star-pick-btn');
+            buttons.forEach((btn, idx) => {
+                btn.className = idx < count
+                    ? 'star-pick-btn text-xl text-amber-400 transition-transform hover:scale-110'
+                    : 'star-pick-btn text-xl text-slate-300 dark:text-slate-700 transition-transform hover:scale-110';
+            });
+            const labels = {
+                1: '1.0 (Kurang)',
+                2: '2.0 (Cukup)',
+                3: '3.0 (Bagus)',
+                4: '4.0 (Puas)',
+                5: '5.0 (Sangat Puas)'
+            };
+            const labelEl = document.getElementById('selectedStarsLabel');
+            if (labelEl) labelEl.textContent = labels[count] || '5.0 (Sangat Puas)';
+        };
+
+        window.submitBuyerReview = async function(event) {
+            event.preventDefault();
+            const name = document.getElementById('reviewNameInput')?.value.trim();
+            const product = document.getElementById('reviewProductInput')?.value.trim();
+            const comment = document.getElementById('reviewCommentInput')?.value.trim();
+            if (!name || !product || !comment) return;
+
+            const newReview = {
+                id: 'REV-' + Date.now(),
+                name,
+                product,
+                rating: state.selectedReviewStars || 5,
+                comment,
+                date: 'Baru saja'
+            };
+
+            state.reviews.unshift(newReview);
+            await persistState();
+
+            document.getElementById('reviewNameInput').value = '';
+            document.getElementById('reviewProductInput').value = '';
+            document.getElementById('reviewCommentInput').value = '';
+            window.setReviewStars(5);
+
+            renderReviewsView();
+            showToast('Terima kasih! Rating & ulasan Anda berhasil dipublikasikan.', 'success');
+        };
+
+        function renderReviewsView() {
+            const container = document.getElementById('reviewsListContainer');
+            const avgEl = document.getElementById('avgRatingScore');
+            const totalEl = document.getElementById('totalReviewsCount');
+
+            if (totalEl) totalEl.textContent = state.reviews.length;
+            if (avgEl && state.reviews.length > 0) {
+                const avg = state.reviews.reduce((acc, r) => acc + Number(r.rating || 5), 0) / state.reviews.length;
+                avgEl.textContent = avg.toFixed(1);
+            }
+
+            if (!container) return;
+            container.innerHTML = state.reviews.map(rev => {
+                const starsHtml = Array.from({ length: 5 }, (_, i) =>
+                    `<i class="fa-solid fa-star ${i < rev.rating ? 'text-amber-400' : 'text-slate-300 dark:text-slate-700'}"></i>`
+                ).join('');
+
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-600 to-cyan-500 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                                    ${escapeHtml(rev.name.slice(0, 2).toUpperCase())}
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(rev.name)}</div>
+                                    <div class="text-[11px] text-primary-600 dark:text-primary-400 font-semibold">${escapeHtml(rev.product)}</div>
+                                </div>
+                            </div>
+                            <span class="text-[11px] text-slate-400">${escapeHtml(rev.date)}</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-xs">${starsHtml}</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">"${escapeHtml(rev.comment)}"</p>
+                    </div>
+                `;
+            }).join('');
+        }
 
         // Initialize Firebase Cloud Storage if available
         async function initCloudSync() {
@@ -858,6 +1479,9 @@
                             if (Array.isArray(data.orders)) {
                                 state.orders = data.orders;
                             }
+                            if (Array.isArray(data.reviews) && data.reviews.length > 0) {
+                                state.reviews = data.reviews;
+                            }
                             if (data.githubUrl) {
                                 state.githubUrl = data.githubUrl;
                                 const urlInput = document.getElementById('githubJsonUrlInput');
@@ -880,6 +1504,7 @@
                 const savedProducts = localStorage.getItem('hp_products');
                 const savedPayments = localStorage.getItem('hp_payments');
                 const savedOrders = localStorage.getItem('hp_orders');
+                const savedReviews = localStorage.getItem('hp_reviews');
                 const savedGithub = localStorage.getItem('hp_github_url');
 
                 if (savedProducts) {
@@ -893,6 +1518,10 @@
                 if (savedOrders) {
                     const parsedOrd = JSON.parse(savedOrders);
                     if (Array.isArray(parsedOrd)) state.orders = parsedOrd;
+                }
+                if (savedReviews) {
+                    const parsedRev = JSON.parse(savedReviews);
+                    if (Array.isArray(parsedRev) && parsedRev.length > 0) state.reviews = parsedRev;
                 }
                 if (savedGithub) {
                     state.githubUrl = savedGithub;
@@ -909,6 +1538,7 @@
                 localStorage.setItem('hp_products', JSON.stringify(state.products));
                 localStorage.setItem('hp_payments', JSON.stringify(state.paymentMethods));
                 localStorage.setItem('hp_orders', JSON.stringify(state.orders));
+                localStorage.setItem('hp_reviews', JSON.stringify(state.reviews));
                 localStorage.setItem('hp_github_url', state.githubUrl || '');
 
                 if (state.db && state.user) {
@@ -918,6 +1548,7 @@
                         products: state.products,
                         paymentMethods: state.paymentMethods,
                         orders: state.orders,
+                        reviews: state.reviews,
                         githubUrl: state.githubUrl || '',
                         updatedAt: new Date().toISOString()
                     }, { merge: true });
@@ -980,44 +1611,20 @@
             }
         };
 
-        // View Navigation
-        window.switchView = function(viewName) {
-            const views = ['storeView', 'historyView', 'adminView'];
-            views.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.add('hidden');
-            });
-
-            const navStoreBtn = document.getElementById('navStoreBtn');
-            const navHistoryBtn = document.getElementById('navHistoryBtn');
-
-            if (viewName === 'store') {
-                document.getElementById('storeView')?.classList.remove('hidden');
-                if (navStoreBtn) navStoreBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-primary-50 text-primary-600 dark:bg-primary-950/70 dark:text-primary-400 transition-all';
-                if (navHistoryBtn) navHistoryBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all relative';
-            } else if (viewName === 'history') {
-                document.getElementById('historyView')?.classList.remove('hidden');
-                if (navHistoryBtn) navHistoryBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-primary-50 text-primary-600 dark:bg-primary-950/70 dark:text-primary-400 transition-all relative';
-                if (navStoreBtn) navStoreBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
-                renderHistoryView();
-            } else if (viewName === 'admin') {
-                if (!state.adminAuthenticated) {
-                    window.openAdminGate();
-                    return;
-                }
-                document.getElementById('adminView')?.classList.remove('hidden');
-                renderAdminOrders();
-                renderAdminPayments();
-                renderAdminTable();
-            }
-        };
-
-        // Secret Admin Gate & Authentication
+        // Secret Admin Gate (/AdminLogin or 10x Logo Click) & Authentication
         window.openAdminGate = function() {
+            syncBrowserPath('/AdminLogin');
             const pinInput = document.getElementById('adminPinInput');
             if (pinInput) pinInput.value = '';
             document.getElementById('adminPinModal')?.classList.remove('hidden');
             setTimeout(() => pinInput?.focus(), 100);
+        };
+
+        window.cancelAdminLogin = function() {
+            closeModal('adminPinModal');
+            if (!state.adminAuthenticated) {
+                window.switchView('store');
+            }
         };
 
         window.verifyAdminPin = function() {
@@ -1028,20 +1635,29 @@
                 window.switchView('admin');
                 showToast('Selamat datang di Database Admin HADI PONSEL!', 'success');
             } else {
-                showToast('PIN Admin salah! Coba lagi.', 'error');
+                showToast('PIN 4 angka salah! Silakan coba lagi.', 'error');
             }
         };
 
         window.switchAdminTab = function(tabName) {
+            state.activeAdminTab = tabName;
+            const titles = {
+                orders: 'Data Orderan Member',
+                payments: 'Rekening Admin (Bank, E-Wallet & QRIS)',
+                products: 'Produk & Sinkronisasi GitHub'
+            };
+            const headerTitle = document.getElementById('adminActiveSectionTitle');
+            if (headerTitle) headerTitle.textContent = titles[tabName] || 'Database Admin';
+
             ['orders', 'payments', 'products'].forEach(tab => {
                 const sec = document.getElementById(`adminSection-${tab}`);
-                const btn = document.getElementById(`adminTab-${tab}`);
+                const drawerBtn = document.getElementById(`drawerMenu-${tab}`);
                 if (sec) sec.classList.toggle('hidden', tab !== tabName);
-                if (btn) {
+                if (drawerBtn) {
                     if (tab === tabName) {
-                        btn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all flex items-center gap-2';
+                        drawerBtn.className = 'w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all text-left';
                     } else {
-                        btn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500 transition-all flex items-center gap-2';
+                        drawerBtn.className = 'w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-left';
                     }
                 }
             });
@@ -1122,7 +1738,6 @@
                 if (targetStepTitle) targetStepTitle.textContent = 'Masukkan Nomor HP Tujuan';
                 if (targetInputLabel) targetInputLabel.textContent = 'Nomor Handphone (Otomatis Deteksi Kartu)';
                 if (targetInput) targetInput.placeholder = 'Contoh: 081234567890';
-                // Re-check existing phone number if already typed
                 if (targetInput && targetInput.value.trim().length >= 4) {
                     window.handleTargetInput(targetInput.value);
                 }
@@ -1492,7 +2107,7 @@
                 paymentMethod: pm ? `${pm.type} (${pm.name})` : 'Transfer',
                 buyerContact: buyerContact,
                 proofImage: state.uploadedProofBase64,
-                status: 'PENDING', // PENDING | SUCCESS | FAILED
+                status: 'PENDING',
                 sn: ''
             };
 
@@ -1517,24 +2132,65 @@
             }
         }
 
-        function renderHistoryView() {
+        window.setHistoryFilter = function(statusFilter) {
+            state.historyFilter = statusFilter;
+            ['ALL', 'PENDING', 'SUCCESS', 'FAILED'].forEach(f => {
+                const btn = document.getElementById(`histFilter-${f}`);
+                if (!btn) return;
+                if (f === statusFilter) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-primary-600 text-white shrink-0';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0';
+                }
+            });
+            renderHistoryView();
+        };
+
+        window.renderHistoryView = function() {
             const listEl = document.getElementById('historyList');
             if (!listEl) return;
 
-            if (state.orders.length === 0) {
+            const totalOrders = state.orders.length;
+            const pendingOrders = state.orders.filter(o => o.status === 'PENDING').length;
+            const successOrders = state.orders.filter(o => o.status === 'SUCCESS').length;
+            const totalSpent = state.orders
+                .filter(o => o.status !== 'FAILED')
+                .reduce((sum, o) => sum + Number(o.price || 0), 0);
+
+            const elTotal = document.getElementById('statTotalOrders');
+            const elPending = document.getElementById('statPendingOrders');
+            const elSuccess = document.getElementById('statSuccessOrders');
+            const elSpent = document.getElementById('statTotalSpent');
+            if (elTotal) elTotal.textContent = totalOrders;
+            if (elPending) elPending.textContent = pendingOrders;
+            if (elSuccess) elSuccess.textContent = successOrders;
+            if (elSpent) elSpent.textContent = formatRupiah(totalSpent);
+
+            const searchQuery = (document.getElementById('historySearchInput')?.value || '').toLowerCase().trim();
+            const filteredOrders = state.orders.filter(ord => {
+                const matchStatus = state.historyFilter === 'ALL' || ord.status === state.historyFilter;
+                const matchSearch = !searchQuery ||
+                    ord.orderId.toLowerCase().includes(searchQuery) ||
+                    ord.productName.toLowerCase().includes(searchQuery) ||
+                    ord.target.toLowerCase().includes(searchQuery) ||
+                    ord.provider.toLowerCase().includes(searchQuery);
+                return matchStatus && matchSearch;
+            });
+
+            if (filteredOrders.length === 0) {
                 listEl.innerHTML = `
                     <div class="text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
                         <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
                             <i class="fa-solid fa-receipt"></i>
                         </div>
-                        <h3 class="font-display font-bold text-lg">Belum Ada Transaksi</h3>
+                        <h3 class="font-display font-bold text-lg">Belum Ada Transaksi Ditemukan</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pesanan pulsa, paket data, game, atau token listrik Anda akan muncul di sini.</p>
                     </div>
                 `;
                 return;
             }
 
-            listEl.innerHTML = state.orders.map(ord => {
+            listEl.innerHTML = filteredOrders.map(ord => {
                 const statusBadge = ord.status === 'SUCCESS'
                     ? '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Terkirim / Sukses</span>'
                     : ord.status === 'FAILED'
@@ -1544,9 +2200,9 @@
                 return `
                     <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                            <div>
-                                <span class="font-mono font-bold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(ord.orderId)}</span>
-                                <span class="text-xs text-slate-400 ml-2">${escapeHtml(ord.date)}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/70 font-mono font-bold text-xs text-primary-600 dark:text-primary-400">${escapeHtml(ord.orderId)}</span>
+                                <span class="text-xs text-slate-400">${escapeHtml(ord.date)}</span>
                             </div>
                             ${statusBadge}
                         </div>
@@ -1584,16 +2240,16 @@
                     </div>
                 `;
             }).join('');
-        }
+        };
 
         // ==================== ADMIN: ORDERS MANAGEMENT ====================
         window.renderAdminOrders = function() {
             const container = document.getElementById('adminOrdersContainer');
             const filter = document.getElementById('adminOrderStatusFilter')?.value || 'ALL';
-            const pendingBadge = document.getElementById('pendingOrderCountBadge');
+            const drawerBadge = document.getElementById('drawerPendingBadge');
 
             const pendingCount = state.orders.filter(o => o.status === 'PENDING').length;
-            if (pendingBadge) pendingBadge.textContent = `${pendingCount} Pending`;
+            if (drawerBadge) drawerBadge.textContent = `${pendingCount}`;
 
             if (!container) return;
 
@@ -2040,6 +2696,7 @@
             populateProviderControls();
             renderCatalogGrid();
             updateHistoryBadge();
+            renderReviewsView();
             if (state.adminAuthenticated) {
                 renderAdminOrders();
                 renderAdminPayments();
@@ -2055,8 +2712,22 @@
                 if (icon) icon.className = 'fa-solid fa-sun text-amber-400';
             }
 
+            setupDynamicPwaManifest();
             loadLocalState();
             refreshAllUI();
+
+            // Check initial URL path (/AdminLogin, /riwayattransaksi, /info, or /home)
+            const initialPath = window.location.pathname.toLowerCase();
+            if (initialPath.endsWith('/adminlogin')) {
+                window.openAdminGate();
+            } else if (initialPath.endsWith('/riwayattransaksi')) {
+                window.switchView('history');
+            } else if (initialPath.endsWith('/info')) {
+                window.switchView('info');
+            } else {
+                syncBrowserPath('/home');
+            }
+
             await initCloudSync();
         });
     </script>
