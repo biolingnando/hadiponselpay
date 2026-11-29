@@ -33,7 +33,7 @@
                         primary: {
                             50: '#eef2ff',
                             100: '#e0e7ff',
-                            500: '#6366f1',
+                            500: '#6366e1',
                             600: '#4f46e5',
                             700: '#4338ca',
                             900: '#312e81',
@@ -94,7 +94,6 @@
         <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 max-w-md w-full bg-white dark:bg-slate-900 rounded-[2rem] p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-2xl">
-            <!-- Top Welcome Header -->
             <div class="text-center mb-6">
                 <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-600 to-cyan-500 text-white flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg shadow-primary-600/25">
                     <i class="fa-solid fa-user-lock"></i>
@@ -105,7 +104,6 @@
                 </p>
             </div>
 
-            <!-- Route Switch Tabs (/login vs /daftar) -->
             <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-950 mb-6">
                 <button type="button" onclick="switchView('login')" id="gateTab-login" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-primary-600 text-white shadow-sm transition-all">
                     Login (/login)
@@ -115,7 +113,6 @@
                 </button>
             </div>
 
-            <!-- Blocked Account Alert Banner -->
             <div id="blockedMemberBanner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs space-y-2">
                 <div class="font-bold flex items-center gap-1.5 text-sm">
                     <i class="fa-solid fa-ban"></i> Akun Member Diblokir Sementara
@@ -126,7 +123,7 @@
                 </button>
             </div>
 
-            <!-- LOGIN FORM (/login - PHONE NUMBER LOGIN) -->
+            <!-- LOGIN FORM (/login) -->
             <form id="memberLoginForm" onsubmit="handleMemberLogin(event)" class="space-y-4 text-sm">
                 <div>
                     <label class="block text-xs font-bold text-slate-500 mb-1">Nomor HP / WhatsApp Terdaftar <span class="text-rose-500">*</span></label>
@@ -160,7 +157,7 @@
                 </p>
             </form>
 
-            <!-- REGISTER FORM (/daftar - WITH QR CAMERA SCANNER ICON FOR REFERRAL) -->
+            <!-- REGISTER FORM (/daftar) -->
             <form id="memberRegisterForm" onsubmit="handleMemberRegister(event)" class="hidden space-y-3.5 text-sm">
                 <div class="p-3 rounded-2xl bg-primary-50/70 dark:bg-primary-950/50 border border-primary-200/70 dark:border-primary-800/70 text-xs text-primary-700 dark:text-primary-300 text-center">
                     <i class="fa-solid fa-id-badge mr-1"></i> Otomatis mendapat ID Member unik <strong>DPM + 6 Digit Angka</strong>
@@ -202,7 +199,6 @@
                     </div>
                 </div>
 
-                <!-- Referral Code Input + Direct QRIS Camera Scanner Button -->
                 <div>
                     <label class="block text-xs font-bold text-slate-500 mb-1">ID Undangan / Scan QRIS Undangan (Opsional)</label>
                     <div class="flex gap-2">
@@ -269,7 +265,7 @@
             </div>
         </section>
 
-        <!-- Member Wallet & Quick Actions Bar (Links directly to /qrundangteman & QRIS Saldo) -->
+        <!-- Member Wallet & 4 Separate Dedicated Views Bar -->
         <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm mb-8">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                 <div class="flex items-center gap-4">
@@ -292,21 +288,21 @@
                     </div>
                 </div>
 
-                <!-- 4 Wallet & QR Action Buttons -->
+                <!-- 4 Separate Dedicated View Navigation Buttons -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <button type="button" onclick="openWalletAction('topup')" class="flex flex-col items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70 transition-all">
+                    <button type="button" onclick="switchView('isisaldo')" class="flex flex-col items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70 transition-all">
                         <i class="fa-solid fa-circle-plus text-lg"></i>
                         <span class="text-xs font-bold">Isi Saldo</span>
                     </button>
 
-                    <button type="button" onclick="openWalletAction('transfer')" class="flex flex-col items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl bg-primary-50 hover:bg-primary-100 dark:bg-primary-950/60 dark:hover:bg-primary-900/70 text-primary-700 dark:text-primary-300 border border-primary-200/70 dark:border-primary-800/70 transition-all">
+                    <button type="button" onclick="switchView('qrsaldo')" class="flex flex-col items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl bg-primary-50 hover:bg-primary-100 dark:bg-primary-950/60 dark:hover:bg-primary-900/70 text-primary-700 dark:text-primary-300 border border-primary-200/70 dark:border-primary-800/70 transition-all">
                         <i class="fa-solid fa-qrcode text-lg"></i>
-                        <span class="text-xs font-bold">QRIS Saldo</span>
+                        <span class="text-xs font-bold">QR Terima & Kirim</span>
                     </button>
 
-                    <button type="button" onclick="openWalletAction('withdraw')" class="flex flex-col items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70 transition-all">
+                    <button type="button" onclick="switchView('penarikan')" class="flex flex-col items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70 transition-all">
                         <i class="fa-solid fa-money-bill-transfer text-lg"></i>
-                        <span class="text-xs font-bold">Penarikan</span>
+                        <span class="text-xs font-bold">Penarikan Saldo</span>
                     </button>
 
                     <button type="button" onclick="switchView('qrundangteman')" class="flex flex-col items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl bg-gradient-to-br from-fuchsia-600/10 to-cyan-500/15 hover:from-fuchsia-600/20 hover:to-cyan-500/25 text-indigo-700 dark:text-cyan-300 border border-indigo-200/80 dark:border-cyan-800/70 transition-all">
@@ -369,7 +365,6 @@
             </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-                <!-- Primary Target Input -->
                 <div id="targetMainCol" class="md:col-span-7">
                     <label id="targetInputLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                         Nomor Handphone (Otomatis Deteksi Kartu)
@@ -387,7 +382,6 @@
                     </p>
                 </div>
 
-                <!-- Dynamic Game Zone / Server Input -->
                 <div id="zoneIdContainer" class="hidden md:col-span-5">
                     <label id="zoneInputLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                         Server / Zone ID
@@ -401,7 +395,6 @@
                     </select>
                 </div>
 
-                <!-- Provider Filter Dropdown -->
                 <div id="providerFilterWrapper" class="md:col-span-5">
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                         Pilih Provider / Jenis Produk <span class="text-rose-500">*</span>
@@ -427,7 +420,6 @@
 
             <div id="providerPillsContainer" class="flex flex-wrap gap-2 mb-5"></div>
 
-            <!-- Prompt State Before Choosing Provider -->
             <div id="selectProviderPromptState" class="text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-3xl border-2 border-dashed border-primary-200 dark:border-primary-900/60">
                 <div class="w-16 h-16 rounded-2xl bg-primary-50 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 flex items-center justify-center text-2xl mx-auto mb-3 shadow-sm">
                     <i class="fa-solid fa-hand-pointer"></i>
@@ -438,10 +430,8 @@
                 </p>
             </div>
 
-            <!-- Products Grid -->
             <div id="productsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-            <!-- Empty State -->
             <div id="emptyProductState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
                 <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
                     <i class="fa-solid fa-box-open"></i>
@@ -509,7 +499,6 @@
                     </div>
                 </div>
 
-                <!-- Embedded Interactive Map -->
                 <div class="lg:col-span-7">
                     <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-inner relative bg-slate-100 dark:bg-slate-950">
                         <iframe
@@ -524,7 +513,226 @@
         </footer>
     </main>
 
-    <!-- ==================== DEDICATED QR UNDANG TEMAN & REFERRAL VIEW (/qrundangteman) ==================== -->
+    <!-- ==================== DEDICATED PAGE 1: ISI SALDO (/isisaldo) ==================== -->
+    <main id="isiSaldoView" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-8 pb-28 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-bold mb-1.5">
+                    <i class="fa-solid fa-link"></i> hadiponsel.id/isisaldo
+                </div>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Isi Saldo Dompet Member</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tambahkan saldo akun Anda melalui transfer Bank, E-Wallet, atau QRIS resmi HADI PONSEL.</p>
+            </div>
+            <button type="button" onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition-all self-start sm:self-auto">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i>Kembali ke Toko
+            </button>
+        </div>
+
+        <!-- Current Balance Strip -->
+        <div class="rounded-3xl bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white p-5 sm:p-6 flex items-center justify-between gap-4 shadow-lg">
+            <div>
+                <div class="text-xs text-emerald-200">Saldo Dompet Saat Ini (<span id="topupViewMemberId" class="font-mono font-bold">DPM000000</span>)</div>
+                <div id="topupViewCurrentBalance" class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">Rp 0</div>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl text-emerald-300 shrink-0">
+                <i class="fa-solid fa-circle-plus"></i>
+            </div>
+        </div>
+
+        <!-- Dedicated Top Up Form Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <form id="walletForm-topup" onsubmit="submitTopupRequest(event)" class="space-y-5 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-2">Pilih Cepat atau Ketik Nominal Isi Saldo (Min. Rp 10.000)</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                        <button type="button" onclick="setQuickTopupAmount(10000)" class="py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 font-display font-bold text-xs transition-all">Rp 10.000</button>
+                        <button type="button" onclick="setQuickTopupAmount(25000)" class="py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 font-display font-bold text-xs transition-all">Rp 25.000</button>
+                        <button type="button" onclick="setQuickTopupAmount(50000)" class="py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 font-display font-bold text-xs transition-all">Rp 50.000</button>
+                        <button type="button" onclick="setQuickTopupAmount(100000)" class="py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 font-display font-bold text-xs transition-all">Rp 100.000</button>
+                    </div>
+                    <input type="number" id="topupAmountInput" required min="10000" step="1000" placeholder="Contoh: 50000" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-display font-extrabold text-lg outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">Pilih Rekening / E-Wallet / QRIS Tujuan Admin</label>
+                    <select id="topupPaymentSelect" onchange="renderTopupPaymentDetails()" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-semibold outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+
+                <div id="topupDestinationBox" class="p-4 rounded-2xl bg-primary-50/70 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800/70 space-y-2.5"></div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">Upload Bukti Transfer Isi Saldo <span class="text-rose-500">*</span></label>
+                    <label for="topupProofInput" class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl cursor-pointer bg-slate-50/70 dark:bg-slate-950/70 text-center transition-all">
+                        <div id="topupProofPlaceholder" class="space-y-1.5">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-emerald-600"></i>
+                            <div class="text-xs sm:text-sm font-bold">Klik untuk pilih foto / screenshot bukti transfer</div>
+                            <div class="text-[11px] text-slate-400">Format JPG, PNG, atau WEBP</div>
+                        </div>
+                        <img id="topupProofPreview" alt="Preview Bukti" class="hidden max-h-48 rounded-xl object-contain mx-auto">
+                    </label>
+                    <input type="file" id="topupProofInput" accept="image/*" onchange="handleTopupProofUpload(event)" class="hidden">
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition-all">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>Kirim Permintaan Isi Saldo
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- ==================== DEDICATED PAGE 2: QR TERIMA & KIRIM SALDO (/qrsaldo) ==================== -->
+    <main id="qrSaldoView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 pb-28 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/70 text-primary-600 dark:text-primary-400 font-mono text-[11px] font-bold mb-1.5">
+                    <i class="fa-solid fa-link"></i> hadiponsel.id/qrsaldo
+                </div>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">QR Terima & Kirim Saldo Member</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Terima saldo instan dengan QRIS Dompet Anda atau scan QR teman untuk mengirim saldo tanpa biaya admin.</p>
+            </div>
+            <button type="button" onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition-all self-start sm:self-auto">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i>Kembali ke Toko
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <!-- Left Column: QRIS Terima Saldo Card -->
+            <div class="md:col-span-5 relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-6 sm:p-7 border border-emerald-400/30 shadow-2xl flex flex-col items-center justify-between text-center">
+                <div class="absolute -top-12 -right-12 w-40 h-40 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 w-full">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-wallet"></i> QRIS TERIMA SALDO DOMPET
+                    </div>
+                    <h3 id="walletQrMemberName" class="font-display font-extrabold text-xl text-white">Nama Member</h3>
+                    <div id="walletQrMemberId" class="font-mono font-bold text-xs text-emerald-300 mt-0.5">ID DOMPET: DPM000000</div>
+                </div>
+
+                <div class="relative z-10 my-5 p-3.5 rounded-3xl bg-white shadow-xl ring-4 ring-emerald-400/25">
+                    <img id="walletTransferQrImg" src="" alt="QRIS Terima Saldo" class="w-44 h-44 object-contain mx-auto">
+                    <div class="mt-2 pt-1.5 border-t border-slate-100 text-[10px] font-extrabold tracking-widest uppercase text-emerald-900">
+                        HADI PONSEL PAY
+                    </div>
+                </div>
+
+                <div class="relative z-10 w-full space-y-2.5">
+                    <p class="text-xs text-emerald-100/85">
+                        Tunjukkan QRIS Dompet ini ke sesama member untuk menerima transfer saldo secara instan.
+                    </p>
+                    <button type="button" onclick="copyMemberReferralId()" class="w-full py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-all">
+                        <i class="fa-regular fa-copy mr-1.5"></i>Salin ID Dompet Saya
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Kirim Saldo Form -->
+            <div class="md:col-span-7 bg-white dark:bg-slate-900 rounded-[2rem] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <h2 class="font-display font-extrabold text-lg sm:text-xl">Kirim Saldo ke Sesama Member</h2>
+                            <p class="text-xs text-slate-500">Transfer instan 0 biaya admin menggunakan ID Member atau Scan QR.</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[11px] text-slate-400">Saldo Anda</div>
+                            <div id="qrSaldoAvailableBalance" class="font-display font-extrabold text-base text-emerald-600 dark:text-emerald-400">Rp 0</div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="submitMemberTransfer(event)" class="space-y-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1.5">ID Member Penerima atau Scan QRIS Saldo</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="transferTargetIdInput" required placeholder="Contoh: DPM123456" class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono uppercase font-bold outline-none focus:ring-2 focus:ring-primary-500">
+                                <button type="button" onclick="openQrCameraScanner('transfer')" title="Scan QRIS Saldo Teman" class="px-4 py-3 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-primary-600/20 shrink-0 transition-all">
+                                    <i class="fa-solid fa-qrcode text-base"></i>
+                                    <span>Scan QR</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1.5">Nominal Kirim Saldo (Min. Rp 1.000)</label>
+                            <input type="number" id="transferAmountInput" required min="1000" step="500" placeholder="Contoh: 25000" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-display font-extrabold text-base outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1.5">Catatan Transaksi (Opsional)</label>
+                            <input type="text" id="transferNoteInput" placeholder="Contoh: Patungan beli paket data" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-primary-600 to-cyan-500 hover:from-primary-500 hover:to-cyan-400 text-white font-extrabold shadow-lg shadow-primary-600/25 transition-all">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i>Kirim Saldo Sekarang
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== DEDICATED PAGE 3: PENARIKAN SALDO (/penarikan) ==================== -->
+    <main id="penarikanView" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-8 pb-28 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 font-mono text-[11px] font-bold mb-1.5">
+                    <i class="fa-solid fa-link"></i> hadiponsel.id/penarikan
+                </div>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Penarikan Saldo Member</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tarik saldo dompet HADI PONSEL Anda ke rekening Bank atau E-Wallet (DANA, OVO, GoPay, ShopeePay).</p>
+            </div>
+            <button type="button" onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition-all self-start sm:self-auto">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i>Kembali ke Toko
+            </button>
+        </div>
+
+        <!-- Available Balance Card -->
+        <div class="rounded-3xl bg-gradient-to-r from-amber-600 via-orange-600 to-slate-900 text-white p-5 sm:p-6 flex items-center justify-between gap-4 shadow-lg">
+            <div>
+                <div class="text-xs text-amber-100">Saldo Dapat Ditarik (<span id="withdrawViewMemberId" class="font-mono font-bold">DPM000000</span>)</div>
+                <div id="withdrawViewCurrentBalance" class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">Rp 0</div>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl text-amber-200 shrink-0">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+            </div>
+        </div>
+
+        <!-- Dedicated Withdraw Form Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <form id="walletForm-withdraw" onsubmit="submitWithdrawRequest(event)" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">Nominal Penarikan Saldo (Min. Rp 10.000)</label>
+                    <input type="number" id="withdrawAmountInput" required min="10000" step="1000" placeholder="Contoh: 50000" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-display font-extrabold text-lg outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1.5">Tujuan Bank / E-Wallet</label>
+                        <input type="text" id="withdrawChannelInput" required placeholder="Contoh: DANA / Bank BRI / BCA" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1.5">Nomor Rekening / No. HP</label>
+                        <input type="text" id="withdrawAccountInput" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono font-bold outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">Nama Pemilik Rekening / Akun Tujuan</label>
+                    <input type="text" id="withdrawHolderInput" required placeholder="Nama lengkap sesuai rekening tujuan" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-info mt-0.5 text-amber-500"></i>
+                    <span>Saldo otomatis terpotong saat pengajuan dikirim. Jika pengajuan dibatalkan atau gagal, saldo akan dikembalikan penuh ke akun Anda.</span>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all">
+                    <i class="fa-solid fa-money-bill-transfer mr-2"></i>Ajukan Penarikan Saldo Sekarang
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- ==================== DEDICATED PAGE 4: QR UNDANG TEMAN (/qrundangteman) ==================== -->
     <main id="qrInviteView" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-8 pb-28 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -540,7 +748,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-            <!-- Premium Styled QR Undang Teman Card (Distinct from QRIS Saldo) -->
             <div class="md:col-span-5 relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 text-white p-6 border border-fuchsia-400/25 shadow-2xl flex flex-col items-center justify-between text-center">
                 <div class="absolute -top-12 -right-12 w-40 h-40 bg-fuchsia-500/25 rounded-full blur-2xl pointer-events-none"></div>
                 <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-cyan-500/20 rounded-full blur-2xl pointer-events-none"></div>
@@ -553,7 +760,6 @@
                     <div id="qrInviteMemberIdTag" class="font-mono font-extrabold text-xs text-cyan-300 mt-0.5">ID: DPM000000</div>
                 </div>
 
-                <!-- Stylized QR Frame -->
                 <div class="relative z-10 my-5 p-3.5 rounded-3xl bg-white shadow-xl ring-4 ring-fuchsia-400/30">
                     <img id="qrInviteCodeImg" src="" alt="QR Undang Teman" class="w-44 h-44 object-contain mx-auto">
                     <div class="mt-2 pt-1.5 border-t border-slate-100 text-[10px] font-extrabold tracking-widest uppercase text-indigo-950">
@@ -576,7 +782,6 @@
                 </div>
             </div>
 
-            <!-- Invite Friends & Commission Details -->
             <div class="md:col-span-7 bg-white dark:bg-slate-900 rounded-[2rem] p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-5">
                 <div class="space-y-3.5">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
@@ -589,7 +794,6 @@
                         Minta teman Anda membuka halaman <strong>Daftar (/daftar)</strong> lalu klik <strong>ikon Scan QR</strong> untuk memindai QRIS Undang Teman di samping, atau masukkan ID Anda (<strong id="refInlineCode" class="font-mono text-primary-600 dark:text-primary-400">DPM000000</strong>). Anda otomatis mendapatkan bonus <strong>Rp 5.000</strong> langsung ke saldo dompet setelah teman menyelesaikan <strong>transaksi pertamanya minimal Rp 10.000</strong>!
                     </p>
 
-                    <!-- Referral Stats -->
                     <div class="grid grid-cols-2 gap-3 pt-1">
                         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                             <div class="text-xs text-slate-400">Teman Diundang</div>
@@ -601,7 +805,6 @@
                         </div>
                     </div>
 
-                    <!-- Invited Friends List -->
                     <div>
                         <div class="text-xs font-bold uppercase text-slate-400 mb-2">Daftar Teman yang Menggunakan Kode Anda</div>
                         <div id="profInvitedList" class="space-y-2 max-h-48 overflow-y-auto">
@@ -628,7 +831,6 @@
             </button>
         </div>
 
-        <!-- Transaction Summary Stats Cards -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
             <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
@@ -662,7 +864,6 @@
             </div>
         </div>
 
-        <!-- Filter & Search Bar -->
         <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm mb-5 flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -692,7 +893,6 @@
             </div>
         </div>
 
-        <!-- PWA Download App Banner -->
         <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-white/10">
             <div class="absolute -right-12 -top-12 w-56 h-56 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
             <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -708,7 +908,6 @@
                     </p>
                 </div>
 
-                <!-- Store Style Direct Download Buttons -->
                 <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
                     <button type="button" onclick="triggerPwaInstall('android')" class="group flex items-center gap-3.5 px-5 py-3 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 shadow-lg transition-all text-left">
                         <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
@@ -735,7 +934,6 @@
             </div>
         </section>
 
-        <!-- Overall Rating Summary & Add Review Card -->
         <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
             <div class="md:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                 <div>
@@ -808,7 +1006,6 @@
             </div>
         </section>
 
-        <!-- Customer Reviews Feed -->
         <section class="space-y-4">
             <div class="flex items-center justify-between">
                 <h2 class="font-display font-bold text-lg">Testimoni Pembeli HADI PONSEL</h2>
@@ -830,13 +1027,11 @@
             </div>
         </div>
 
-        <!-- Clean Member Identity & Balance Card -->
         <div id="memberDashboardContainer" class="space-y-6">
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-white/10">
                 <div class="absolute -right-14 -top-14 w-56 h-56 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
-                        <!-- Member Avatar Photo + Upload Button -->
                         <div class="relative group shrink-0">
                             <div class="w-24 h-24 rounded-3xl overflow-hidden bg-gradient-to-br from-primary-500 to-cyan-400 flex items-center justify-center text-white font-display font-extrabold text-3xl shadow-xl ring-4 ring-white/15">
                                 <img id="profMemberAvatarImg" src="" alt="Foto Member" class="hidden w-full h-full object-cover">
@@ -848,7 +1043,6 @@
                             <input type="file" id="memberAvatarInput" accept="image/*" onchange="handleMemberAvatarUpload(event)" class="hidden">
                         </div>
 
-                        <!-- Member Details: Name, ID DPM, Phone/WA, Email -->
                         <div class="space-y-2">
                             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                                 <span id="profMemberIdBadge" class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 font-mono font-extrabold text-xs">
@@ -877,18 +1071,18 @@
                         </div>
                     </div>
 
-                    <!-- Active Balance Box -->
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:min-w-[235px]">
+                    <!-- Active Balance Box with Separate Page Links -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:min-w-[245px]">
                         <div class="text-xs text-slate-300">Saldo Aktif Anda</div>
                         <div id="profMemberBalance" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-300 mt-0.5">Rp 0</div>
                         <div class="grid grid-cols-3 gap-1.5 mt-3">
-                            <button type="button" onclick="openWalletAction('topup')" class="py-1.5 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-[11px] transition-all">
+                            <button type="button" onclick="switchView('isisaldo')" class="py-1.5 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-[11px] transition-all">
                                 + Isi
                             </button>
-                            <button type="button" onclick="openWalletAction('transfer')" class="py-1.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] transition-all">
-                                QRIS
+                            <button type="button" onclick="switchView('qrsaldo')" class="py-1.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] transition-all">
+                                QR Saldo
                             </button>
-                            <button type="button" onclick="openWalletAction('withdraw')" class="py-1.5 px-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-[11px] transition-all">
+                            <button type="button" onclick="switchView('penarikan')" class="py-1.5 px-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-[11px] transition-all">
                                 Tarik
                             </button>
                         </div>
@@ -896,7 +1090,6 @@
                 </div>
             </div>
 
-            <!-- Structured Data Member Summary Card (Clean for future profile additions) -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                     <h3 class="font-display font-bold text-base">Rincian Biodata Member</h3>
@@ -1149,7 +1342,7 @@
         </section>
     </main>
 
-    <!-- ==================== CAMERA QRIS SCANNER MODAL (FOR REFERRAL & SEND BALANCE) ==================== -->
+    <!-- ==================== CAMERA QRIS SCANNER MODAL ==================== -->
     <div id="qrCameraScannerModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
@@ -1167,7 +1360,6 @@
                 </button>
             </div>
 
-            <!-- Camera Live Reader Container -->
             <div class="relative rounded-2xl overflow-hidden bg-slate-950 border-2 border-primary-500/40 min-h-[250px] flex items-center justify-center">
                 <div id="qrReaderBox" class="w-full"></div>
             </div>
@@ -1296,7 +1488,6 @@
                     </div>
                 </div>
 
-                <!-- Member Wallet Balance Breakdown -->
                 <div class="p-4 rounded-2xl bg-primary-50/70 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800/70 space-y-2">
                     <div class="flex justify-between items-center text-xs">
                         <span class="font-semibold text-slate-600 dark:text-slate-300">Akun Pembeli (<span id="checkoutMemberIdText" class="font-mono font-bold">DPM000000</span>)</span>
@@ -1314,7 +1505,7 @@
 
                 <div id="insufficientBalanceAlert" class="hidden p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs font-semibold flex items-center justify-between gap-2">
                     <span><i class="fa-solid fa-circle-exclamation mr-1"></i>Saldo Anda tidak mencukupi!</span>
-                    <button type="button" onclick="closeModal('checkoutModal'); openWalletAction('topup');" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold shrink-0">
+                    <button type="button" onclick="closeModal('checkoutModal'); switchView('isisaldo');" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold shrink-0">
                         Isi Saldo
                     </button>
                 </div>
@@ -1328,132 +1519,6 @@
                     <i class="fa-solid fa-bolt mr-1"></i>Bayar Pakai Saldo
                 </button>
             </div>
-        </div>
-    </div>
-
-    <!-- ==================== WALLET MODAL (TOP UP SALDO / DISTINCT QRIS TERIMA & KIRIM SALDO / PENARIKAN) ==================== -->
-    <div id="walletModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-                <h3 id="walletModalTitle" class="font-display font-bold text-lg">Dompet Saldo Member</h3>
-                <button type="button" onclick="closeModal('walletModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-950 text-xs font-bold">
-                <button type="button" onclick="switchWalletTab('topup')" id="wTab-topup" class="py-2 rounded-xl bg-primary-600 text-white transition-all">Isi Saldo</button>
-                <button type="button" onclick="switchWalletTab('transfer')" id="wTab-transfer" class="py-2 rounded-xl text-slate-600 dark:text-slate-400 transition-all">QRIS Saldo</button>
-                <button type="button" onclick="switchWalletTab('withdraw')" id="wTab-withdraw" class="py-2 rounded-xl text-slate-600 dark:text-slate-400 transition-all">Penarikan</button>
-            </div>
-
-            <!-- 1. TOP UP SALDO FORM -->
-            <form id="walletForm-topup" onsubmit="submitTopupRequest(event)" class="space-y-3.5 text-sm">
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Nominal Isi Saldo (Min. Rp 10.000)</label>
-                    <input type="number" id="topupAmountInput" required min="10000" step="1000" placeholder="Contoh: 50000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold outline-none focus:ring-2 focus:ring-primary-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Pilih Rekening / E-Wallet / QRIS Admin</label>
-                    <select id="topupPaymentSelect" onchange="renderTopupPaymentDetails()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-semibold outline-none"></select>
-                </div>
-
-                <div id="topupDestinationBox" class="p-3.5 rounded-2xl bg-primary-50/70 dark:bg-primary-950/40 border border-primary-200 dark:border-primary-800/70 space-y-2"></div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Upload Bukti Transfer Isi Saldo <span class="text-rose-500">*</span></label>
-                    <label for="topupProofInput" class="flex flex-col items-center justify-center p-3.5 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-primary-500 rounded-2xl cursor-pointer bg-slate-50/70 dark:bg-slate-950/70 text-center">
-                        <div id="topupProofPlaceholder" class="space-y-1">
-                            <i class="fa-solid fa-cloud-arrow-up text-xl text-primary-600"></i>
-                            <div class="text-xs font-bold">Pilih foto / screenshot bukti transfer</div>
-                        </div>
-                        <img id="topupProofPreview" alt="Preview Bukti" class="hidden max-h-36 rounded-xl object-contain mx-auto">
-                    </label>
-                    <input type="file" id="topupProofInput" accept="image/*" onchange="handleTopupProofUpload(event)" class="hidden">
-                </div>
-
-                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md transition-all">
-                    <i class="fa-solid fa-paper-plane mr-1.5"></i>Kirim Permintaan Isi Saldo
-                </button>
-            </form>
-
-            <!-- 2. QRIS TERIMA & KIRIM SALDO SESAMA MEMBER (EMERALD-TEAL WALLET DESIGN) -->
-            <div id="walletForm-transfer" class="hidden space-y-4 text-sm">
-                <!-- Distinct Emerald-Teal QRIS Terima Saldo Card -->
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-5 border border-emerald-400/30 shadow-xl text-center">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
-                        <i class="fa-solid fa-wallet"></i> QRIS TERIMA SALDO DOMPET
-                    </div>
-                    <div id="walletQrMemberName" class="font-display font-extrabold text-base text-white">Nama Member</div>
-                    <div id="walletQrMemberId" class="font-mono font-bold text-xs text-emerald-300">ID: DPM000000</div>
-
-                    <div class="my-3 p-2.5 rounded-2xl bg-white inline-block shadow-lg ring-4 ring-emerald-400/25">
-                        <img id="walletTransferQrImg" src="" alt="QRIS Terima Saldo" class="w-36 h-36 object-contain mx-auto">
-                        <div class="text-[9px] font-extrabold tracking-widest uppercase text-emerald-900 mt-1">HADI PONSEL PAY</div>
-                    </div>
-
-                    <div class="text-[11px] text-emerald-100/80">
-                        Tunjukkan QRIS Dompet ini ke sesama member untuk menerima transfer saldo instan.
-                    </div>
-                </div>
-
-                <!-- Send Balance Form with Camera Scan Button -->
-                <form onsubmit="submitMemberTransfer(event)" class="space-y-3 pt-1">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">ID Member Penerima atau Scan QRIS Saldo</label>
-                        <div class="flex gap-2">
-                            <input type="text" id="transferTargetIdInput" required placeholder="Contoh: DPM123456" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono uppercase font-bold outline-none focus:ring-2 focus:ring-emerald-500">
-                            <button type="button" onclick="openQrCameraScanner('transfer')" title="Scan QRIS Saldo Teman" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shrink-0 transition-all">
-                                <i class="fa-solid fa-qrcode text-sm"></i>
-                                <span>Scan</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">Nominal Kirim Saldo (Min. Rp 1.000)</label>
-                        <input type="number" id="transferAmountInput" required min="1000" step="500" placeholder="Contoh: 25000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold outline-none focus:ring-2 focus:ring-emerald-500">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">Catatan (Opsional)</label>
-                        <input type="text" id="transferNoteInput" placeholder="Contoh: Patungan beli paket data" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
-                    </div>
-
-                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md transition-all">
-                        <i class="fa-solid fa-paper-plane mr-1.5"></i>Kirim Saldo Sekarang
-                    </button>
-                </form>
-            </div>
-
-            <!-- 3. PENARIKAN SALDO -->
-            <form id="walletForm-withdraw" onsubmit="submitWithdrawRequest(event)" class="hidden space-y-3.5 text-sm">
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Nominal Penarikan Saldo (Min. Rp 10.000)</label>
-                    <input type="number" id="withdrawAmountInput" required min="10000" step="1000" placeholder="Contoh: 50000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-bold outline-none focus:ring-2 focus:ring-primary-500">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">Tujuan Bank / E-Wallet</label>
-                        <input type="text" id="withdrawChannelInput" required placeholder="Contoh: DANA / Bank BRI" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">Nomor Rekening / No. HP</label>
-                        <input type="text" id="withdrawAccountInput" required placeholder="Contoh: 0812xxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Nama Pemilik Rekening</label>
-                    <input type="text" id="withdrawHolderInput" required placeholder="Nama sesuai rekening tujuan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
-                </div>
-
-                <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold shadow-md transition-all">
-                    <i class="fa-solid fa-money-bill-transfer mr-1.5"></i>Ajukan Penarikan Saldo
-                </button>
-            </form>
         </div>
     </div>
 
@@ -1729,7 +1794,7 @@
         </div>
     </div>
 
-    <!-- ==================== FLOATING BOTTOM NAVIGATION BAR (4 TABS - VISIBLE AFTER LOGIN) ==================== -->
+    <!-- ==================== FLOATING BOTTOM NAVIGATION BAR (4 TABS) ==================== -->
     <nav id="publicBottomNav" aria-label="Navigasi Utama" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-lg">
         <div class="backdrop-blur-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-slate-900/15 dark:shadow-black/50 rounded-3xl p-1.5 grid grid-cols-4 gap-1">
             <button type="button" onclick="switchView('store')" id="bottomNavStore" class="flex flex-col items-center justify-center py-2 px-1.5 rounded-2xl bg-primary-600 text-white shadow-md shadow-primary-600/25 transition-all">
@@ -1878,7 +1943,6 @@
             return m;
         }
 
-        // Extract Member ID (DPMxxxxxx) from scanned QR string or URL
         function extractMemberIdFromScannedText(rawText) {
             const text = String(rawText || '').trim();
             const dpmMatch = text.match(/DPM\d{6}/i);
@@ -1996,9 +2060,20 @@
             } catch (e) {}
         }
 
-        // View Navigation
+        // View Navigation (Separate Dedicated Pages for Isi Saldo, QR Saldo, Penarikan Saldo, QR Undang Teman)
         window.switchView = function(viewName) {
-            const views = ['authGateView', 'storeView', 'qrInviteView', 'historyView', 'infoView', 'profileView', 'adminView'];
+            const views = [
+                'authGateView',
+                'storeView',
+                'isiSaldoView',
+                'qrSaldoView',
+                'penarikanView',
+                'qrInviteView',
+                'historyView',
+                'infoView',
+                'profileView',
+                'adminView'
+            ];
             views.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add('hidden');
@@ -2068,7 +2143,25 @@
 
             publicBottomNav?.classList.remove('hidden');
 
-            if (viewName === 'qrundangteman') {
+            if (viewName === 'isisaldo') {
+                document.getElementById('isiSaldoView')?.classList.remove('hidden');
+                if (bottomStore) bottomStore.className = activeBottomClass;
+                syncBrowserPath('/isisaldo');
+                renderIsiSaldoView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (viewName === 'qrsaldo') {
+                document.getElementById('qrSaldoView')?.classList.remove('hidden');
+                if (bottomStore) bottomStore.className = activeBottomClass;
+                syncBrowserPath('/qrsaldo');
+                renderQrSaldoView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (viewName === 'penarikan') {
+                document.getElementById('penarikanView')?.classList.remove('hidden');
+                if (bottomStore) bottomStore.className = activeBottomClass;
+                syncBrowserPath('/penarikan');
+                renderPenarikanView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (viewName === 'qrundangteman') {
                 document.getElementById('qrInviteView')?.classList.remove('hidden');
                 if (bottomStore) bottomStore.className = activeBottomClass;
                 syncBrowserPath('/qrundangteman');
@@ -2281,110 +2374,13 @@
             }
         }
 
-        // Render Clean Member Profile View (Data Member Only)
-        function renderProfileView() {
+        // ==================== RENDER DEDICATED PAGE 1: ISI SALDO (/isisaldo) ====================
+        function renderIsiSaldoView() {
             const member = getCurrentMember();
             if (!member) return;
 
-            document.getElementById('profMemberIdBadge').textContent = member.memberId;
-            document.getElementById('profMemberName').textContent = member.name;
-            document.getElementById('profMemberPhone').textContent = member.phone || '-';
-            document.getElementById('profMemberEmail').textContent = member.email;
-            document.getElementById('profMemberBalance').textContent = formatRupiah(member.balance);
-
-            document.getElementById('profJoinedDateBadge').textContent = `Bergabung: ${member.joinedAt || '-'}`;
-            document.getElementById('profDetailId').textContent = member.memberId;
-            document.getElementById('profDetailName').textContent = member.name;
-            document.getElementById('profDetailPhone').textContent = member.phone || '-';
-            document.getElementById('profDetailEmail').textContent = member.email;
-
-            const avatarImg = document.getElementById('profMemberAvatarImg');
-            const avatarInit = document.getElementById('profMemberAvatarInitials');
-            if (member.avatar && avatarImg) {
-                avatarImg.src = member.avatar;
-                avatarImg.classList.remove('hidden');
-                avatarInit?.classList.add('hidden');
-            } else {
-                avatarImg?.classList.add('hidden');
-                if (avatarInit) {
-                    avatarInit.classList.remove('hidden');
-                    avatarInit.textContent = (member.name || 'HP').slice(0, 2).toUpperCase();
-                }
-            }
-        }
-
-        // Render Dedicated /qrundangteman View (Indigo-Purple Invite QR with Member Name & ID)
-        function renderQrInviteView() {
-            const member = getCurrentMember();
-            if (!member) return;
-
-            document.getElementById('qrInviteMemberName').textContent = member.name;
-            document.getElementById('qrInviteMemberIdTag').textContent = `ID MEMBER: ${member.memberId}`;
-            document.getElementById('refInlineCode').textContent = member.memberId;
-
-            const inviteLink = `${window.location.origin}/daftar?ref=${member.memberId}`;
-            const urlPreview = document.getElementById('qrInviteUrlPreview');
-            if (urlPreview) urlPreview.textContent = inviteLink;
-
-            // Distinct Indigo-Fuchsia QR for Referral Invitation containing Member ID & Name
-            const qrImg = document.getElementById('qrInviteCodeImg');
-            if (qrImg) {
-                const qrPayload = encodeURIComponent(`INVITE:${member.memberId}:${member.name}`);
-                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=312e81&bgcolor=ffffff&margin=1&data=${qrPayload}`;
-            }
-
-            const invitedFriends = state.members.filter(m => m.referredBy === member.memberId);
-            document.getElementById('profInvitedCount').textContent = `${invitedFriends.length} Orang`;
-            document.getElementById('profReferralEarned').textContent = formatRupiah(member.referralEarnings || 0);
-
-            const invitedListEl = document.getElementById('profInvitedList');
-            if (invitedListEl) {
-                if (invitedFriends.length === 0) {
-                    invitedListEl.innerHTML = `<div class="text-xs text-slate-400 italic">Belum ada teman yang menggunakan kode referral Anda.</div>`;
-                } else {
-                    invitedListEl.innerHTML = invitedFriends.map(f => `
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
-                            <div>
-                                <div class="font-bold">${escapeHtml(f.name)} <span class="font-mono text-primary-600 dark:text-primary-400">(${escapeHtml(f.memberId)})</span></div>
-                                <div class="text-[11px] text-slate-400">Bergabung: ${escapeHtml(f.joinedAt)}</div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${
-                                f.referralBonusPaid
-                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
-                                    : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400'
-                            }">
-                                ${f.referralBonusPaid ? '+Rp 5.000 Cair' : 'Menunggu Transaksi Rp 10rb'}
-                            </span>
-                        </div>
-                    `).join('');
-                }
-            }
-        }
-
-        window.copyMemberReferralId = function() {
-            const member = getCurrentMember();
-            if (!member) return;
-            window.copyTextValue(member.memberId, `ID Member ${member.memberId} berhasil disalin!`);
-        };
-
-        window.shareReferralInvite = function() {
-            const member = getCurrentMember();
-            if (!member) return;
-            const shareLink = `${window.location.origin}/daftar?ref=${member.memberId}`;
-            window.copyTextValue(
-                `Daftar di HADI PONSEL pakai ID Undangan saya: ${member.memberId} (${member.name}) atau klik ${shareLink}`,
-                'Link & ID Undangan berhasil disalin! Bagikan ke teman Anda.'
-            );
-        };
-
-        // ==================== WALLET ACTIONS (TOP UP / DISTINCT QRIS SALDO / WITHDRAW) ====================
-        window.openWalletAction = function(mode = 'topup') {
-            const member = getCurrentMember();
-            if (!member) {
-                showToast('Wajib daftar / login akun member terlebih dahulu!', 'warning');
-                window.switchView('login');
-                return;
-            }
+            document.getElementById('topupViewMemberId').textContent = member.memberId;
+            document.getElementById('topupViewCurrentBalance').textContent = formatRupiah(member.balance);
 
             state.topupProofBase64 = '';
             const proofPreview = document.getElementById('topupProofPreview');
@@ -2397,17 +2393,6 @@
             }
             if (proofPlaceholder) proofPlaceholder.classList.remove('hidden');
 
-            // Populate distinct Emerald-Teal QRIS Terima Saldo card for current member
-            const wQrName = document.getElementById('walletQrMemberName');
-            const wQrId = document.getElementById('walletQrMemberId');
-            const wQrImg = document.getElementById('walletTransferQrImg');
-            if (wQrName) wQrName.textContent = member.name;
-            if (wQrId) wQrId.textContent = `ID DOMPET: ${member.memberId}`;
-            if (wQrImg) {
-                const walletQrPayload = encodeURIComponent(`PAY:${member.memberId}:${member.name}`);
-                wQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=065f46&bgcolor=ffffff&margin=1&data=${walletQrPayload}`;
-            }
-
             const paySelect = document.getElementById('topupPaymentSelect');
             if (paySelect) {
                 paySelect.innerHTML = state.paymentMethods.map(pm =>
@@ -2415,29 +2400,11 @@
                 ).join('');
             }
             renderTopupPaymentDetails();
+        }
 
-            window.switchWalletTab(mode);
-            document.getElementById('walletModal')?.classList.remove('hidden');
-        };
-
-        window.switchWalletTab = function(tab) {
-            ['topup', 'transfer', 'withdraw'].forEach(t => {
-                const form = document.getElementById(`walletForm-${t}`);
-                const btn = document.getElementById(`wTab-${t}`);
-                if (form) form.classList.toggle('hidden', t !== tab);
-                if (btn) {
-                    btn.className = t === tab
-                        ? 'py-2 rounded-xl bg-primary-600 text-white transition-all'
-                        : 'py-2 rounded-xl text-slate-600 dark:text-slate-400 transition-all';
-                }
-            });
-            const titles = {
-                topup: 'Isi Saldo Dompet Member',
-                transfer: 'QRIS Terima & Kirim Saldo Member',
-                withdraw: 'Penarikan Saldo ke Rekening'
-            };
-            const titleEl = document.getElementById('walletModalTitle');
-            if (titleEl) titleEl.textContent = titles[tab] || 'Dompet Saldo Member';
+        window.setQuickTopupAmount = function(amount) {
+            const input = document.getElementById('topupAmountInput');
+            if (input) input.value = amount;
         };
 
         window.renderTopupPaymentDetails = function() {
@@ -2455,16 +2422,16 @@
                 <div class="flex items-center justify-between gap-2">
                     <div>
                         <div class="text-[11px] font-bold uppercase text-primary-600 dark:text-primary-400">${escapeHtml(pm.type)} • ${escapeHtml(pm.name)}</div>
-                        <div class="font-mono font-extrabold text-sm text-slate-900 dark:text-white mt-0.5">${escapeHtml(pm.number)}</div>
+                        <div class="font-mono font-extrabold text-base text-slate-900 dark:text-white mt-0.5">${escapeHtml(pm.number)}</div>
                         <div class="text-xs text-slate-500 dark:text-slate-400">A/N: <strong>${escapeHtml(pm.holder)}</strong></div>
                     </div>
-                    <button type="button" onclick="copyTextValue('${escapeHtml(pm.number)}', 'Nomor tujuan disalin!')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0">
+                    <button type="button" onclick="copyTextValue('${escapeHtml(pm.number)}', 'Nomor tujuan disalin!')" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0">
                         Salin
                     </button>
                 </div>
                 ${pm.image ? `
-                    <div class="pt-2 border-t border-primary-200/70 dark:border-primary-800/60 text-center">
-                        <img src="${escapeHtml(pm.image)}" alt="QRIS" class="max-h-40 mx-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-1 object-contain">
+                    <div class="pt-2.5 border-t border-primary-200/70 dark:border-primary-800/60 text-center">
+                        <img src="${escapeHtml(pm.image)}" alt="QRIS" class="max-h-48 mx-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-1.5 object-contain">
                     </div>
                 ` : ''}
             `;
@@ -2527,11 +2494,27 @@
             state.orders.unshift(topupOrder);
             await persistState();
 
-            closeModal('walletModal');
+            document.getElementById('walletForm-topup')?.reset();
             refreshAllUI();
             showToast('Permintaan Isi Saldo dikirim! Menunggu konfirmasi Admin.', 'success');
             window.switchView('history');
         };
+
+        // ==================== RENDER DEDICATED PAGE 2: QR TERIMA & KIRIM SALDO (/qrsaldo) ====================
+        function renderQrSaldoView() {
+            const member = getCurrentMember();
+            if (!member) return;
+
+            document.getElementById('walletQrMemberName').textContent = member.name;
+            document.getElementById('walletQrMemberId').textContent = `ID DOMPET: ${member.memberId}`;
+            document.getElementById('qrSaldoAvailableBalance').textContent = formatRupiah(member.balance);
+
+            const wQrImg = document.getElementById('walletTransferQrImg');
+            if (wQrImg) {
+                const walletQrPayload = encodeURIComponent(`PAY:${member.memberId}:${member.name}`);
+                wQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=065f46&bgcolor=ffffff&margin=1&data=${walletQrPayload}`;
+            }
+        }
 
         window.submitMemberTransfer = async function(event) {
             event.preventDefault();
@@ -2590,10 +2573,19 @@
             await persistState();
 
             event.target.reset();
-            closeModal('walletModal');
             refreshAllUI();
+            renderQrSaldoView();
             showToast(`Berhasil mengirim ${formatRupiah(amount)} ke ${receiver.name} (${receiver.memberId})!`, 'success');
         };
+
+        // ==================== RENDER DEDICATED PAGE 3: PENARIKAN SALDO (/penarikan) ====================
+        function renderPenarikanView() {
+            const member = getCurrentMember();
+            if (!member) return;
+
+            document.getElementById('withdrawViewMemberId').textContent = member.memberId;
+            document.getElementById('withdrawViewCurrentBalance').textContent = formatRupiah(member.balance);
+        }
 
         window.submitWithdrawRequest = async function(event) {
             event.preventDefault();
@@ -2640,10 +2632,104 @@
             await persistState();
 
             document.getElementById('walletForm-withdraw')?.reset();
-            closeModal('walletModal');
             refreshAllUI();
             showToast('Pengajuan penarikan saldo berhasil dikirim!', 'success');
             window.switchView('history');
+        };
+
+        // ==================== RENDER CLEAN PROFILE VIEW (/profile) ====================
+        function renderProfileView() {
+            const member = getCurrentMember();
+            if (!member) return;
+
+            document.getElementById('profMemberIdBadge').textContent = member.memberId;
+            document.getElementById('profMemberName').textContent = member.name;
+            document.getElementById('profMemberPhone').textContent = member.phone || '-';
+            document.getElementById('profMemberEmail').textContent = member.email;
+            document.getElementById('profMemberBalance').textContent = formatRupiah(member.balance);
+
+            document.getElementById('profJoinedDateBadge').textContent = `Bergabung: ${member.joinedAt || '-'}`;
+            document.getElementById('profDetailId').textContent = member.memberId;
+            document.getElementById('profDetailName').textContent = member.name;
+            document.getElementById('profDetailPhone').textContent = member.phone || '-';
+            document.getElementById('profDetailEmail').textContent = member.email;
+
+            const avatarImg = document.getElementById('profMemberAvatarImg');
+            const avatarInit = document.getElementById('profMemberAvatarInitials');
+            if (member.avatar && avatarImg) {
+                avatarImg.src = member.avatar;
+                avatarImg.classList.remove('hidden');
+                avatarInit?.classList.add('hidden');
+            } else {
+                avatarImg?.classList.add('hidden');
+                if (avatarInit) {
+                    avatarInit.classList.remove('hidden');
+                    avatarInit.textContent = (member.name || 'HP').slice(0, 2).toUpperCase();
+                }
+            }
+        }
+
+        // ==================== RENDER DEDICATED PAGE 4: QR UNDANG TEMAN (/qrundangteman) ====================
+        function renderQrInviteView() {
+            const member = getCurrentMember();
+            if (!member) return;
+
+            document.getElementById('qrInviteMemberName').textContent = member.name;
+            document.getElementById('qrInviteMemberIdTag').textContent = `ID MEMBER: ${member.memberId}`;
+            document.getElementById('refInlineCode').textContent = member.memberId;
+
+            const inviteLink = `${window.location.origin}/daftar?ref=${member.memberId}`;
+            const urlPreview = document.getElementById('qrInviteUrlPreview');
+            if (urlPreview) urlPreview.textContent = inviteLink;
+
+            const qrImg = document.getElementById('qrInviteCodeImg');
+            if (qrImg) {
+                const qrPayload = encodeURIComponent(`INVITE:${member.memberId}:${member.name}`);
+                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=312e81&bgcolor=ffffff&margin=1&data=${qrPayload}`;
+            }
+
+            const invitedFriends = state.members.filter(m => m.referredBy === member.memberId);
+            document.getElementById('profInvitedCount').textContent = `${invitedFriends.length} Orang`;
+            document.getElementById('profReferralEarned').textContent = formatRupiah(member.referralEarnings || 0);
+
+            const invitedListEl = document.getElementById('profInvitedList');
+            if (invitedListEl) {
+                if (invitedFriends.length === 0) {
+                    invitedListEl.innerHTML = `<div class="text-xs text-slate-400 italic">Belum ada teman yang menggunakan kode referral Anda.</div>`;
+                } else {
+                    invitedListEl.innerHTML = invitedFriends.map(f => `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+                            <div>
+                                <div class="font-bold">${escapeHtml(f.name)} <span class="font-mono text-primary-600 dark:text-primary-400">(${escapeHtml(f.memberId)})</span></div>
+                                <div class="text-[11px] text-slate-400">Bergabung: ${escapeHtml(f.joinedAt)}</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                                f.referralBonusPaid
+                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
+                                    : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400'
+                            }">
+                                ${f.referralBonusPaid ? '+Rp 5.000 Cair' : 'Menunggu Transaksi Rp 10rb'}
+                            </span>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        window.copyMemberReferralId = function() {
+            const member = getCurrentMember();
+            if (!member) return;
+            window.copyTextValue(member.memberId, `ID Member ${member.memberId} berhasil disalin!`);
+        };
+
+        window.shareReferralInvite = function() {
+            const member = getCurrentMember();
+            if (!member) return;
+            const shareLink = `${window.location.origin}/daftar?ref=${member.memberId}`;
+            window.copyTextValue(
+                `Daftar di HADI PONSEL pakai ID Undangan saya: ${member.memberId} (${member.name}) atau klik ${shareLink}`,
+                'Link & ID Undangan berhasil disalin! Bagikan ke teman Anda.'
+            );
         };
 
         function evaluateReferralBonus(buyerMember, txAmount) {
@@ -3217,7 +3303,6 @@
             if (tabName === 'products') renderAdminTable();
         };
 
-        // Operator Auto-Detection for Indonesian Phone Prefixes
         function detectIndonesianOperator(rawInput) {
             let digits = String(rawInput || '').replace(/\D/g, '');
             if (digits.startsWith('62')) {
@@ -3677,7 +3762,7 @@
                 <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
                     <div class="flex justify-between gap-2"><span class="text-slate-400">Produk / Layanan:</span><strong class="text-right">${escapeHtml(ord.productName)}</strong></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-400">Provider:</span><strong>${escapeHtml(ord.provider)}</strong></div>
-                    <div class="flex justify-between gap-2"><span class="text-slate-400">Nomor / ID Tujuan:</span><strong class="font-mono text-primary-600 dark:text-primary-400">${escapeHtml(ord.target)}</strong></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400">Tujuan:</span><strong class="font-mono text-primary-600 dark:text-primary-400">${escapeHtml(ord.target)}</strong></div>
                     <div class="flex justify-between gap-2"><span class="text-slate-400">Metode Bayar:</span><strong>${escapeHtml(ord.paymentMethod)}</strong></div>
                     <div class="flex justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                         <span class="text-slate-500 font-bold">Total Nominal:</span>
@@ -4465,6 +4550,9 @@
             populateProviderControls();
             renderCatalogGrid();
             renderMemberWalletBar();
+            renderIsiSaldoView();
+            renderQrSaldoView();
+            renderPenarikanView();
             renderProfileView();
             renderQrInviteView();
             updateHistoryBadge();
@@ -4510,7 +4598,13 @@
                     window.switchView('login');
                 }
             } else {
-                if (initialPath.includes('qrundangteman') || routeParam === 'qrundangteman') {
+                if (initialPath.includes('isisaldo') || routeParam === 'isisaldo') {
+                    window.switchView('isisaldo');
+                } else if (initialPath.includes('qrsaldo') || routeParam === 'qrsaldo') {
+                    window.switchView('qrsaldo');
+                } else if (initialPath.includes('penarikan') || routeParam === 'penarikan') {
+                    window.switchView('penarikan');
+                } else if (initialPath.includes('qrundangteman') || routeParam === 'qrundangteman') {
                     window.switchView('qrundangteman');
                 } else if (initialPath.includes('riwayattransaksi') || routeParam === 'riwayattransaksi') {
                     window.switchView('history');
