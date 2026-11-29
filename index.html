@@ -339,16 +339,37 @@
             </div>
         </section>
 
+        <!-- Purchase Step Indicator Bar -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-6">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div id="stepBadge-1" class="flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-blue-600 text-white font-bold shadow-sm transition-all">
+                    <span class="w-5 h-5 rounded-full bg-white/20 text-[11px] flex items-center justify-center font-extrabold shrink-0">1</span>
+                    <span class="truncate">Kategori & Grup</span>
+                </div>
+                <div id="stepBadge-2" class="flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold transition-all">
+                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-[11px] flex items-center justify-center font-extrabold shrink-0">2</span>
+                    <span class="truncate">Data Tujuan</span>
+                </div>
+                <div id="stepBadge-3" class="flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold transition-all">
+                    <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-[11px] flex items-center justify-center font-extrabold shrink-0">3</span>
+                    <span class="truncate">Pilih Item & Bayar</span>
+                </div>
+            </div>
+        </div>
+
         <!-- Step 1: Category Selection -->
         <div class="mb-6">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-2">
                     <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">1</span>
-                    Pilih Kategori Layanan
+                    Pilih Kategori Produk & Grup Layanan
                 </h2>
+                <span id="activeCategoryPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-cyan-300">
+                    Pulsa Reguler
+                </span>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
                 <button type="button" onclick="selectCategory('pulsa')" id="cat-pulsa" class="category-btn active group p-4 rounded-2xl border-2 border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 text-left transition-all shadow-sm">
                     <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-mobile-screen-button"></i>
@@ -369,7 +390,7 @@
                     <div class="w-10 h-10 rounded-xl bg-blue-600/15 text-blue-600 dark:text-cyan-400 flex items-center justify-center text-lg mb-2.5 group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-gamepad"></i>
                     </div>
-                    <div class="font-display font-bold text-sm sm:text-base">Voucher Game</div>
+                    <div class="font-display font-bold text-sm sm:text-base">Top Up Game</div>
                     <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">FF, MLBB, Genshin</div>
                 </button>
 
@@ -381,14 +402,30 @@
                     <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">PLN Prabayar</div>
                 </button>
             </div>
+
+            <!-- Visual Group / Provider Cards Grid -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-layer-group text-blue-600 mr-1.5"></i>Pilih Grup Produk / Game / Operator
+                    </span>
+                    <span id="groupCountText" class="text-[11px] font-semibold text-slate-400">0 Grup</span>
+                </div>
+                <div id="providerPillsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+            </div>
         </div>
 
         <!-- Step 2: Target Number / ID Input & Provider Selection -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-6">
-            <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-2 mb-4">
-                <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">2</span>
-                <span id="targetStepTitle">Masukkan Nomor HP Tujuan</span>
-            </h2>
+        <div id="purchaseStep2Card" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+                    <span id="targetStepTitle">Masukkan Nomor HP Tujuan</span>
+                </h2>
+                <span id="step2SelectedGroupBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                    Grup: -
+                </span>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
                 <div id="targetMainCol" class="md:col-span-7">
@@ -412,8 +449,8 @@
                     <label id="zoneInputLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                         Server / Zone ID
                     </label>
-                    <input type="text" id="zoneInput" placeholder="Contoh: 2145" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none font-semibold text-base transition-all">
-                    <select id="serverSelectInput" class="hidden w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none font-semibold text-sm transition-all">
+                    <input type="text" id="zoneInput" oninput="updateStepProgressUI()" placeholder="Contoh: 2145" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none font-semibold text-base transition-all">
+                    <select id="serverSelectInput" onchange="updateStepProgressUI()" class="hidden w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none font-semibold text-sm transition-all">
                         <option value="Asia">Server Asia</option>
                         <option value="America">Server America</option>
                         <option value="Europe">Server Europe</option>
@@ -423,40 +460,56 @@
 
                 <div id="providerFilterWrapper" class="md:col-span-5">
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                        Pilih Provider / Jenis Produk <span class="text-rose-500">*</span>
+                        Grup Produk Terpilih <span class="text-rose-500">*</span>
                     </label>
                     <select id="providerFilterSelect" onchange="filterByProvider(this.value)" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none font-semibold text-sm transition-all">
-                        <option value="">-- Pilih Provider / Game Terlebih Dahulu --</option>
+                        <option value="">-- Pilih Grup Produk Terlebih Dahulu --</option>
                     </select>
                 </div>
             </div>
         </div>
 
-        <!-- Step 3: Provider Quick Pills & Product Catalog Grid -->
-        <div>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <!-- Step 3: Product Catalog Grid with Individual Product Images & Sticky Checkout Bar -->
+        <div id="purchaseStep3Section" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 class="font-display font-bold text-base sm:text-lg flex items-center gap-2">
                     <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">3</span>
-                    Pilih Provider & Nominal Produk (Bayar dengan Saldo)
+                    Pilih Item Produk & Nominal (Setiap Item Bergambar)
                 </h2>
                 <span id="activeFilterSummary" class="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Pilih provider di bawah atau masukkan nomor HP
+                    Pilih grup produk di Langkah 1 atau ketik nomor HP
                 </span>
             </div>
 
-            <div id="providerPillsContainer" class="flex flex-wrap gap-2 mb-5"></div>
-
             <div id="selectProviderPromptState" class="text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-3xl border-2 border-dashed border-blue-200 dark:border-blue-900/60">
                 <div class="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-cyan-400 flex items-center justify-center text-2xl mx-auto mb-3 shadow-sm">
-                    <i class="fa-solid fa-hand-pointer"></i>
+                    <i class="fa-solid fa-images"></i>
                 </div>
-                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Pilih Provider / Jenis Produk Terlebih Dahulu</h3>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Pilih Grup Produk Terlebih Dahulu</h3>
                 <p id="promptSubtext" class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
-                    Silakan klik salah satu tombol provider di atas atau ketikkan nomor HP tujuan Anda agar daftar nominal muncul.
+                    Klik salah satu kartu Grup Produk pada Langkah 1 di atas (misal: Telkomsel, Free Fire, Mobile Legends, PLN) untuk melihat daftar item beserta gambarnya masing-masing.
                 </p>
             </div>
 
-            <div id="productsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="productsGrid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
+
+            <!-- Selected Item Summary & Proceed to Payment Bar -->
+            <div id="selectedItemCheckoutBar" class="hidden bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-4 sm:p-5 border border-blue-500/30 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <img id="stickySelectedProdImg" src="" alt="Produk" class="w-14 h-14 rounded-2xl object-cover bg-white/10 border border-white/20 shrink-0">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Item Dipilih • Langkah 3 dari 3</div>
+                        <div id="stickySelectedProdName" class="font-display font-extrabold text-base sm:text-lg leading-tight">-</div>
+                        <div class="text-xs text-slate-300 mt-0.5">
+                            Harga: <strong id="stickySelectedProdPrice" class="text-emerald-300 font-display text-sm">Rp 0</strong>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" onclick="proceedSelectedProductCheckout()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all shrink-0 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Lanjut ke Konfirmasi Bayar</span>
+                </button>
+            </div>
 
             <div id="emptyProductState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
                 <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
@@ -464,7 +517,7 @@
                 </div>
                 <h3 class="font-display font-bold text-lg">Produk Tidak Ditemukan</h3>
                 <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
-                    Belum ada produk untuk pilihan ini. Tambahkan produk baru melalui Panel Admin.
+                    Belum ada item pada grup produk ini. Tambahkan item baru melalui Panel Admin.
                 </p>
             </div>
         </div>
@@ -1343,11 +1396,11 @@
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
-                        <thead>
+                    <thead >
                             <tr class="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
-                                <th class="py-3.5 px-5 font-semibold">Kode / Produk</th>
+                                <th class="py-3.5 px-5 font-semibold">Gambar & Produk</th>
                                 <th class="py-3.5 px-4 font-semibold">Kategori</th>
-                                <th class="py-3.5 px-4 font-semibold">Provider</th>
+                                <th class="py-3.5 px-4 font-semibold">Grup Produk</th>
                                 <th class="py-3.5 px-4 font-semibold">Format ID Akun</th>
                                 <th class="py-3.5 px-4 font-semibold">Harga Jual</th>
                                 <th class="py-3.5 px-4 font-semibold">Status</th>
@@ -1489,13 +1542,12 @@
 
             <div class="py-4 space-y-3.5 text-sm">
                 <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Produk</span>
-                        <span id="modalProdName" class="font-bold text-right">Pulsa 10.000</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-500">Provider</span>
-                        <span id="modalProdProvider" class="font-semibold">Telkomsel</span>
+                    <div class="flex items-center gap-3 pb-2.5 border-b border-slate-200 dark:border-slate-800">
+                        <img id="modalProdImg" src="" alt="Gambar Produk" class="w-14 h-14 rounded-2xl object-cover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">
+                        <div>
+                            <span id="modalProdProvider" class="inline-block px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 text-[10px] font-bold">Telkomsel</span>
+                            <div id="modalProdName" class="font-display font-bold text-base mt-0.5">Pulsa 10.000</div>
+                        </div>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-slate-500">Nomor / ID Tujuan</span>
@@ -1752,23 +1804,45 @@
                 <input type="hidden" id="formProdId">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">Kategori</label>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Kategori Produk</label>
                         <select id="formCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
                             <option value="pulsa">Pulsa Reguler</option>
                             <option value="data">Paket Data</option>
-                            <option value="game">Voucher Game</option>
+                            <option value="game">Top Up Game</option>
                             <option value="pln">Token Listrik PLN</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">Provider / Game</label>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">Grup Produk / Game / Operator</label>
                         <input type="text" id="formProvider" required placeholder="Contoh: Telkomsel / Free Fire" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Nama Produk / Nominal</label>
-                    <input type="text" id="formName" required placeholder="Contoh: Pulsa 25.000 / 140 Diamonds" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Nama Item Produk / Nominal</label>
+                    <input type="text" id="formName" required placeholder="Contoh: Pulsa 10.000 / 70 Diamonds FF" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 outline-none">
+                </div>
+
+                <!-- Individual Product Image & Group Image Setup -->
+                <div class="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 space-y-3">
+                    <div class="text-xs font-bold text-blue-700 dark:text-cyan-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-image"></i> Gambar Item Produk (Masing-masing Item)
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <img id="formProdImagePreview" src="" alt="Preview Item" class="w-16 h-16 rounded-2xl object-cover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">
+                        <div class="flex-1 space-y-2">
+                            <input type="file" id="formProdImageFile" accept="image/*" onchange="handleProductImageFileUpload(event, 'item')" class="w-full text-xs file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-blue-600 file:text-white file:font-bold">
+                            <input type="url" id="formProdImageUrl" oninput="updateProductImagePreviewFromUrl('item', this.value)" placeholder="Atau tempel URL gambar item (https://...)" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs outline-none">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-blue-200/60 dark:border-blue-800/60">
+                        <label class="block text-[11px] font-bold text-slate-500 mb-1">Gambar Grup / Ikon Operator & Game (Opsional)</label>
+                        <div class="flex items-center gap-2.5">
+                            <img id="formGroupImagePreview" src="" alt="Preview Grup" class="w-10 h-10 rounded-xl object-cover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">
+                            <input type="file" id="formGroupImageFile" accept="image/*" onchange="handleProductImageFileUpload(event, 'group')" class="flex-1 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-200 dark:file:bg-slate-800 file:font-bold">
+                        </div>
+                    </div>
                 </div>
 
                 <div>
@@ -1850,43 +1924,117 @@
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const BRAND_LOGO_URL = "https://hadiponsel.id/logo-hadi-ponsel.jpg";
+        const DEFAULT_GITHUB_RAW_URL = "https://raw.githubusercontent.com/biolingnando/hadiponselpay/Master/products.json";
+
+        function normalizeGitHubRawUrl(rawUrl) {
+            const clean = String(rawUrl || '').trim();
+            if (!clean) return '';
+            // Automatically convert github.com/.../blob/... URLs to raw.githubusercontent.com
+            const blobMatch = clean.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/(.+)$/i);
+            if (blobMatch) {
+                return `https://raw.githubusercontent.com/${blobMatch[1]}/${blobMatch[2]}/${blobMatch[3]}`;
+            }
+            return clean;
+        }
+
+        // Generate clean, high-contrast SVG visual badges for each individual product & group
+        function createProductArtwork(title, subtitle, c1, c2, badgeText = '') {
+            const safeTitle = String(title || '').replace(/[<>&'"]/g, '');
+            const safeSub = String(subtitle || '').replace(/[<>&'"]/g, '');
+            const safeBadge = String(badgeText || '').replace(/[<>&'"]/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="240" height="160" rx="20" fill="url(#g)"/>
+                <circle cx="205" cy="28" r="52" fill="#ffffff" fill-opacity="0.10"/>
+                <circle cx="32" cy="142" r="44" fill="#ffffff" fill-opacity="0.08"/>
+                ${safeBadge ? `<rect x="16" y="16" width="84" height="22" rx="11" fill="#000000" fill-opacity="0.28"/>
+                <text x="58" y="31" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="800">${safeBadge}</text>` : ''}
+                <text x="120" y="88" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="800">${safeTitle}</text>
+                <text x="120" y="114" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="sans-serif" font-size="12" font-weight="600">${safeSub}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function getGroupArtwork(provider, category = 'pulsa') {
+            const p = String(provider || '').toLowerCase();
+            if (p.includes('telkomsel')) return createProductArtwork('TSEL', 'Telkomsel', '#dc2626', '#7f1d1d', 'OPERATOR');
+            if (p.includes('by.u')) return createProductArtwork('by.U', 'Digital SIM', '#f97316', '#c2410c', 'DIGITAL');
+            if (p.includes('indosat')) return createProductArtwork('IM3', 'Indosat Ooredoo', '#eab308', '#b45309', 'OPERATOR');
+            if (p === 'xl' || p.includes('xl ')) return createProductArtwork('XL', 'XL Axiata', '#2563eb', '#1e3a8a', 'OPERATOR');
+            if (p.includes('axis')) return createProductArtwork('AXIS', 'Axis 4G', '#9333ea', '#581c87', 'OPERATOR');
+            if (p.includes('tri')) return createProductArtwork('3 TRI', 'Three Indonesia', '#18181b', '#3f3f46', 'OPERATOR');
+            if (p.includes('smartfren')) return createProductArtwork('SF 4G', 'Smartfren', '#e11d48', '#881337', 'OPERATOR');
+            if (p.includes('free fire')) return createProductArtwork('FF', 'Free Fire', '#ea580c', '#7c2d12', 'GAME');
+            if (p.includes('mobile legends')) return createProductArtwork('MLBB', 'Mobile Legends', '#1d4ed8', '#172554', 'GAME');
+            if (p.includes('genshin')) return createProductArtwork('GENSHIN', 'Genshin Impact', '#0284c7', '#1e1b4b', 'GAME');
+            if (p.includes('pln')) return createProductArtwork('PLN', 'Token Listrik', '#059669', '#064e3b', 'PRABAYAR');
+            return createProductArtwork(provider.slice(0, 8).toUpperCase(), category.toUpperCase(), '#2563eb', '#0f172a', 'LAYANAN');
+        }
+
+        function getProductImageUrl(prod) {
+            if (prod && prod.image && String(prod.image).trim() !== '') {
+                return prod.image;
+            }
+            const p = String(prod?.provider || '').toLowerCase();
+            let c1 = '#2563eb', c2 = '#1e3a8a';
+            if (p.includes('telkomsel')) { c1 = '#ef4444'; c2 = '#991b1b'; }
+            else if (p.includes('by.u')) { c1 = '#f97316'; c2 = '#c2410c'; }
+            else if (p.includes('indosat')) { c1 = '#f59e0b'; c2 = '#b45309'; }
+            else if (p === 'xl' || p.includes('xl ')) { c1 = '#2563eb'; c2 = '#1e40af'; }
+            else if (p.includes('axis')) { c1 = '#9333ea'; c2 = '#6b21a8'; }
+            else if (p.includes('tri')) { c1 = '#27272a'; c2 = '#09090b'; }
+            else if (p.includes('smartfren')) { c1 = '#f43f5e'; c2 = '#9f1239'; }
+            else if (p.includes('free fire')) { c1 = '#f97316'; c2 = '#9a3412'; }
+            else if (p.includes('mobile legends')) { c1 = '#3b82f6'; c2 = '#1e3a8a'; }
+            else if (p.includes('genshin')) { c1 = '#0ea5e9'; c2 = '#312e81'; }
+            else if (p.includes('pln')) { c1 = '#10b981'; c2 = '#065f46'; }
+
+            const nameMatch = String(prod?.name || '').match(/(\d+[\.,]?\d*\s*(GB|Diamonds|Crystals|WDP|Welkin)?)/i);
+            const shortTitle = nameMatch ? nameMatch[0].toUpperCase() : String(prod?.name || '').slice(0, 12).toUpperCase();
+            return createProductArtwork(shortTitle, prod?.provider || '', c1, c2, String(prod?.category || '').toUpperCase());
+        }
 
         const DEFAULT_PRODUCTS = [
-            { id: 'PLS-TSEL-10', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 10.000', desc: 'Menambah masa aktif +15 hari', price: 11500, status: 'active' },
-            { id: 'PLS-TSEL-25', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 25.000', desc: 'Menambah masa aktif +30 hari', price: 26500, status: 'active' },
-            { id: 'PLS-TSEL-50', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 50.000', desc: 'Menambah masa aktif +45 hari', price: 51000, status: 'active' },
-            { id: 'PLS-BYU-10', category: 'pulsa', provider: 'by.U', name: 'Pulsa by.U 10.000', desc: 'Pulsa reguler by.U tanpa masa tenggang', price: 11200, status: 'active' },
-            { id: 'PLS-BYU-25', category: 'pulsa', provider: 'by.U', name: 'Pulsa by.U 25.000', desc: 'Pulsa reguler by.U instan', price: 26000, status: 'active' },
-            { id: 'PLS-ISAT-10', category: 'pulsa', provider: 'Indosat', name: 'Pulsa Indosat 10.000', desc: 'IM3 & Mentari tambah masa aktif', price: 11400, status: 'active' },
-            { id: 'PLS-ISAT-25', category: 'pulsa', provider: 'Indosat', name: 'Pulsa Indosat 25.000', desc: 'IM3 & Mentari proses otomatis', price: 26200, status: 'active' },
-            { id: 'PLS-XL-10', category: 'pulsa', provider: 'XL', name: 'Pulsa XL 10.000', desc: 'Pulsa reguler XL Axiata', price: 11400, status: 'active' },
-            { id: 'PLS-XL-25', category: 'pulsa', provider: 'XL', name: 'Pulsa XL 25.000', desc: 'Pulsa reguler XL Axiata', price: 26200, status: 'active' },
-            { id: 'PLS-AXIS-10', category: 'pulsa', provider: 'Axis', name: 'Pulsa Axis 10.000', desc: 'Pulsa reguler kartu Axis', price: 11300, status: 'active' },
-            { id: 'PLS-TRI-10', category: 'pulsa', provider: 'Tri (3)', name: 'Pulsa Tri 10.000', desc: 'Menambah masa aktif kartu 3', price: 11200, status: 'active' },
-            { id: 'PLS-SF-10', category: 'pulsa', provider: 'Smartfren', name: 'Pulsa Smartfren 10.000', desc: 'Pulsa reguler Smartfren 4G', price: 11200, status: 'active' },
+            { id: 'PLS-TSEL-10', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 10.000', desc: 'Menambah masa aktif +15 hari', price: 11500, status: 'active', image: createProductArtwork('10.000', 'Pulsa Telkomsel', '#ef4444', '#991b1b', 'PULSA') },
+            { id: 'PLS-TSEL-25', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 25.000', desc: 'Menambah masa aktif +30 hari', price: 26500, status: 'active', image: createProductArtwork('25.000', 'Pulsa Telkomsel', '#dc2626', '#7f1d1d', 'PULSA') },
+            { id: 'PLS-TSEL-50', category: 'pulsa', provider: 'Telkomsel', name: 'Pulsa Telkomsel 50.000', desc: 'Menambah masa aktif +45 hari', price: 51000, status: 'active', image: createProductArtwork('50.000', 'Pulsa Telkomsel', '#b91c1c', '#450a0a', 'PULSA') },
+            { id: 'PLS-BYU-10', category: 'pulsa', provider: 'by.U', name: 'Pulsa by.U 10.000', desc: 'Pulsa reguler by.U tanpa masa tenggang', price: 11200, status: 'active', image: createProductArtwork('10.000', 'Pulsa by.U', '#fb923c', '#c2410c', 'PULSA') },
+            { id: 'PLS-BYU-25', category: 'pulsa', provider: 'by.U', name: 'Pulsa by.U 25.000', desc: 'Pulsa reguler by.U instan', price: 26000, status: 'active', image: createProductArtwork('25.000', 'Pulsa by.U', '#f97316', '#9a3412', 'PULSA') },
+            { id: 'PLS-ISAT-10', category: 'pulsa', provider: 'Indosat', name: 'Pulsa Indosat 10.000', desc: 'IM3 & Mentari tambah masa aktif', price: 11400, status: 'active', image: createProductArtwork('10.000', 'Pulsa Indosat', '#facc15', '#b45309', 'PULSA') },
+            { id: 'PLS-ISAT-25', category: 'pulsa', provider: 'Indosat', name: 'Pulsa Indosat 25.000', desc: 'IM3 & Mentari proses otomatis', price: 26200, status: 'active', image: createProductArtwork('25.000', 'Pulsa Indosat', '#eab308', '#854d0e', 'PULSA') },
+            { id: 'PLS-XL-10', category: 'pulsa', provider: 'XL', name: 'Pulsa XL 10.000', desc: 'Pulsa reguler XL Axiata', price: 11400, status: 'active', image: createProductArtwork('10.000', 'Pulsa XL', '#3b82f6', '#1d4ed8', 'PULSA') },
+            { id: 'PLS-XL-25', category: 'pulsa', provider: 'XL', name: 'Pulsa XL 25.000', desc: 'Pulsa reguler XL Axiata', price: 26200, status: 'active', image: createProductArtwork('25.000', 'Pulsa XL', '#2563eb', '#1e3a8a', 'PULSA') },
+            { id: 'PLS-AXIS-10', category: 'pulsa', provider: 'Axis', name: 'Pulsa Axis 10.000', desc: 'Pulsa reguler kartu Axis', price: 11300, status: 'active', image: createProductArtwork('10.000', 'Pulsa Axis', '#a855f7', '#6b21a8', 'PULSA') },
+            { id: 'PLS-TRI-10', category: 'pulsa', provider: 'Tri (3)', name: 'Pulsa Tri 10.000', desc: 'Menambah masa aktif kartu 3', price: 11200, status: 'active', image: createProductArtwork('10.000', 'Pulsa Tri (3)', '#3f3f46', '#18181b', 'PULSA') },
+            { id: 'PLS-SF-10', category: 'pulsa', provider: 'Smartfren', name: 'Pulsa Smartfren 10.000', desc: 'Pulsa reguler Smartfren 4G', price: 11200, status: 'active', image: createProductArtwork('10.000', 'Pulsa Smartfren', '#f43f5e', '#9f1239', 'PULSA') },
 
-            { id: 'DATA-TSEL-5', category: 'data', provider: 'Telkomsel', name: 'Telkomsel Combo Sakti 5GB', desc: 'Kuota Utama 5GB + Nelpon 30 Hari', price: 28000, status: 'active' },
-            { id: 'DATA-TSEL-15', category: 'data', provider: 'Telkomsel', name: 'Telkomsel InternetMAX 15GB', desc: 'Full 24 Jam Nasional 30 Hari', price: 54000, status: 'active' },
-            { id: 'DATA-BYU-10', category: 'data', provider: 'by.U', name: 'by.U Yang Bikin Nagih 10GB', desc: 'Kuota Utama 10GB 30 Hari Full 24 Jam', price: 32000, status: 'active' },
-            { id: 'DATA-BYU-23', category: 'data', provider: 'by.U', name: 'by.U Yang Bikin Jaya 23GB', desc: 'Kuota Utama 23GB 30 Hari Full 24 Jam', price: 56000, status: 'active' },
-            { id: 'DATA-ISAT-12', category: 'data', provider: 'Indosat', name: 'Freedom Internet 12GB', desc: 'Kuota Utama 24 Jam tanpa pembagian', price: 38500, status: 'active' },
-            { id: 'DATA-XL-15', category: 'data', provider: 'XL', name: 'XL Xtra Combo Flex 15GB', desc: 'Kuota 24 Jam + Bonus Akses Aplikasi', price: 42000, status: 'active' },
-            { id: 'DATA-AXIS-8', category: 'data', provider: 'Axis', name: 'Axis Bronet 24 Jam 8GB', desc: 'Kuota Nasional 30 Hari', price: 27500, status: 'active' },
-            { id: 'DATA-TRI-14', category: 'data', provider: 'Tri (3)', name: 'Tri Happy 14GB 30 Hari', desc: 'Full 24 Jam Semua Jaringan', price: 34000, status: 'active' },
-            { id: 'DATA-SF-16', category: 'data', provider: 'Smartfren', name: 'Smartfren Kuota Nonstop 16GB', desc: '24 Jam + Akses Nonstop 30 Hari', price: 36000, status: 'active' },
+            { id: 'DATA-TSEL-5', category: 'data', provider: 'Telkomsel', name: 'Telkomsel Combo Sakti 5GB', desc: 'Kuota Utama 5GB + Nelpon 30 Hari', price: 28000, status: 'active', image: createProductArtwork('5 GB', 'Combo Sakti TSEL', '#ef4444', '#7f1d1d', 'KUOTA') },
+            { id: 'DATA-TSEL-15', category: 'data', provider: 'Telkomsel', name: 'Telkomsel InternetMAX 15GB', desc: 'Full 24 Jam Nasional 30 Hari', price: 54000, status: 'active', image: createProductArtwork('15 GB', 'InternetMAX TSEL', '#dc2626', '#450a0a', 'KUOTA') },
+            { id: 'DATA-BYU-10', category: 'data', provider: 'by.U', name: 'by.U Yang Bikin Nagih 10GB', desc: 'Kuota Utama 10GB 30 Hari Full 24 Jam', price: 32000, status: 'active', image: createProductArtwork('10 GB', 'by.U Bikin Nagih', '#fb923c', '#c2410c', 'KUOTA') },
+            { id: 'DATA-BYU-23', category: 'data', provider: 'by.U', name: 'by.U Yang Bikin Jaya 23GB', desc: 'Kuota Utama 23GB 30 Hari Full 24 Jam', price: 56000, status: 'active', image: createProductArtwork('23 GB', 'by.U Bikin Jaya', '#ea580c', '#7c2d12', 'KUOTA') },
+            { id: 'DATA-ISAT-12', category: 'data', provider: 'Indosat', name: 'Freedom Internet 12GB', desc: 'Kuota Utama 24 Jam tanpa pembagian', price: 38500, status: 'active', image: createProductArtwork('12 GB', 'Freedom Indosat', '#eab308', '#92400e', 'KUOTA') },
+            { id: 'DATA-XL-15', category: 'data', provider: 'XL', name: 'XL Xtra Combo Flex 15GB', desc: 'Kuota 24 Jam + Bonus Akses Aplikasi', price: 42000, status: 'active', image: createProductArtwork('15 GB', 'Xtra Combo XL', '#2563eb', '#1e3a8a', 'KUOTA') },
+            { id: 'DATA-AXIS-8', category: 'data', provider: 'Axis', name: 'Axis Bronet 24 Jam 8GB', desc: 'Kuota Nasional 30 Hari', price: 27500, status: 'active', image: createProductArtwork('8 GB', 'Axis Bronet 24J', '#9333ea', '#581c87', 'KUOTA') },
+            { id: 'DATA-TRI-14', category: 'data', provider: 'Tri (3)', name: 'Tri Happy 14GB 30 Hari', desc: 'Full 24 Jam Semua Jaringan', price: 34000, status: 'active', image: createProductArtwork('14 GB', 'Tri Happy 24J', '#27272a', '#09090b', 'KUOTA') },
+            { id: 'DATA-SF-16', category: 'data', provider: 'Smartfren', name: 'Smartfren Kuota Nonstop 16GB', desc: '24 Jam + Akses Nonstop 30 Hari', price: 36000, status: 'active', image: createProductArtwork('16 GB', 'Nonstop Smartfren', '#e11d48', '#881337', 'KUOTA') },
 
-            { id: 'GAME-FF-70', category: 'game', provider: 'Free Fire', name: '70 Diamonds Free Fire', desc: 'Top Up Direct via Player ID (Cukup 1 ID)', price: 10500, status: 'active', inputMode: 'id_only' },
-            { id: 'GAME-FF-140', category: 'game', provider: 'Free Fire', name: '140 Diamonds Free Fire', desc: 'Top Up Direct via Player ID (Cukup 1 ID)', price: 19800, status: 'active', inputMode: 'id_only' },
-            { id: 'GAME-ML-86', category: 'game', provider: 'Mobile Legends', name: '86 Diamonds (78 + 8 Bonus)', desc: 'Proses 1 Detik via User ID + Zone ID', price: 21500, status: 'active', inputMode: 'id_zone' },
-            { id: 'GAME-ML-WDP', category: 'game', provider: 'Mobile Legends', name: 'Weekly Diamond Pass (WDP)', desc: 'Total 220 Diamonds + Starlight Point', price: 28500, status: 'active', inputMode: 'id_zone' },
-            { id: 'GAME-GI-60', category: 'game', provider: 'Genshin Impact', name: '60 Genesis Crystals', desc: 'Top Up Resmi via UID & Pilihan Server', price: 15500, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'] },
-            { id: 'GAME-GI-330', category: 'game', provider: 'Genshin Impact', name: '300 + 30 Genesis Crystals', desc: 'Top Up Resmi via UID & Pilihan Server', price: 76000, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'] },
-            { id: 'GAME-GI-WM', category: 'game', provider: 'Genshin Impact', name: 'Blessing of the Welkin Moon', desc: '300 Genesis Crystals + 90 Primogems/Hari', price: 76000, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'] },
+            { id: 'GAME-FF-70', category: 'game', provider: 'Free Fire', name: '70 Diamonds Free Fire', desc: 'Top Up Direct via Player ID (Cukup 1 ID)', price: 10500, status: 'active', inputMode: 'id_only', image: createProductArtwork('70 DM', 'Free Fire Diamonds', '#f97316', '#9a3412', 'FREE FIRE') },
+            { id: 'GAME-FF-140', category: 'game', provider: 'Free Fire', name: '140 Diamonds Free Fire', desc: 'Top Up Direct via Player ID (Cukup 1 ID)', price: 19800, status: 'active', inputMode: 'id_only', image: createProductArtwork('140 DM', 'Free Fire Diamonds', '#ea580c', '#7c2d12', 'FREE FIRE') },
+            { id: 'GAME-ML-86', category: 'game', provider: 'Mobile Legends', name: '86 Diamonds (78 + 8 Bonus)', desc: 'Proses 1 Detik via User ID + Zone ID', price: 21500, status: 'active', inputMode: 'id_zone', image: createProductArtwork('86 DM', 'Mobile Legends', '#3b82f6', '#1e3a8a', 'MLBB') },
+            { id: 'GAME-ML-WDP', category: 'game', provider: 'Mobile Legends', name: 'Weekly Diamond Pass (WDP)', desc: 'Total 220 Diamonds + Starlight Point', price: 28500, status: 'active', inputMode: 'id_zone', image: createProductArtwork('WDP PASS', 'Weekly Diamond MLBB', '#2563eb', '#172554', 'BEST SELLER') },
+            { id: 'GAME-GI-60', category: 'game', provider: 'Genshin Impact', name: '60 Genesis Crystals', desc: 'Top Up Resmi via UID & Pilihan Server', price: 15500, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'], image: createProductArtwork('60 GC', 'Genesis Crystals', '#0ea5e9', '#1e1b4b', 'GENSHIN') },
+            { id: 'GAME-GI-330', category: 'game', provider: 'Genshin Impact', name: '300 + 30 Genesis Crystals', desc: 'Top Up Resmi via UID & Pilihan Server', price: 76000, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'], image: createProductArtwork('330 GC', 'Genesis Crystals', '#0284c7', '#1e1b4b', 'GENSHIN') },
+            { id: 'GAME-GI-WM', category: 'game', provider: 'Genshin Impact', name: 'Blessing of the Welkin Moon', desc: '300 Genesis Crystals + 90 Primogems/Hari', price: 76000, status: 'active', inputMode: 'id_server', serverOptions: ['Asia', 'America', 'Europe', 'TW, HK, MO'], image: createProductArtwork('WELKIN', 'Blessing Moon 30D', '#4f46e5', '#1e1b4b', 'GENSHIN') },
 
-            { id: 'PLN-20', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 20.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 21500, status: 'active' },
-            { id: 'PLN-50', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 50.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 51500, status: 'active' },
-            { id: 'PLN-100', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 100.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 101500, status: 'active' },
-            { id: 'PLN-200', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 200.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 201500, status: 'active' }
+            { id: 'PLN-20', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 20.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 21500, status: 'active', image: createProductArtwork('PLN 20RB', 'Token Stroom 20 Digit', '#10b981', '#065f46', 'TOKEN PLN') },
+            { id: 'PLN-50', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 50.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 51500, status: 'active', image: createProductArtwork('PLN 50RB', 'Token Stroom 20 Digit', '#059669', '#064e3b', 'TOKEN PLN') },
+            { id: 'PLN-100', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 100.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 101500, status: 'active', image: createProductArtwork('PLN 100RB', 'Token Stroom 20 Digit', '#047857', '#022c22', 'TOKEN PLN') },
+            { id: 'PLN-200', category: 'pln', provider: 'PLN Prabayar', name: 'Token Listrik PLN 200.000', desc: '20 Digit Kode Stroom Listrik Prabayar', price: 201500, status: 'active', image: createProductArtwork('PLN 200RB', 'Token Stroom 20 Digit', '#0d9488', '#134e4a', 'TOKEN PLN') }
         ];
 
         const DEFAULT_PAYMENT_METHODS = [
@@ -1919,10 +2067,12 @@
             selectedProduct: null,
             topupProofBase64: '',
             tempPaymentImageBase64: '',
+            tempProdImageBase64: '',
+            tempGroupImageBase64: '',
             editingOrderId: null,
             adminAuthenticated: false,
             activeAdminTab: 'orders',
-            githubUrl: '',
+            githubUrl: DEFAULT_GITHUB_RAW_URL,
             qrScannerInstance: null,
             qrScannerTargetMode: 'register',
             db: null,
@@ -3170,10 +3320,12 @@
                     if (Array.isArray(parsedRev) && parsedRev.length > 0) state.reviews = parsedRev;
                 }
                 if (savedGithub) {
-                    state.githubUrl = savedGithub;
-                    const urlInput = document.getElementById('githubJsonUrlInput');
-                    if (urlInput) urlInput.value = savedGithub;
+                    state.githubUrl = normalizeGitHubRawUrl(savedGithub);
+                } else {
+                    state.githubUrl = DEFAULT_GITHUB_RAW_URL;
                 }
+                const urlInput = document.getElementById('githubJsonUrlInput');
+                if (urlInput) urlInput.value = state.githubUrl;
             } catch (e) {
                 console.error('Error loading local state:', e);
             }
@@ -3413,6 +3565,16 @@
         window.selectCategory = function(cat) {
             state.selectedCategory = cat;
             state.selectedProvider = '';
+            state.selectedProduct = null;
+
+            const catLabels = {
+                pulsa: 'Pulsa Reguler',
+                data: 'Paket Data',
+                game: 'Top Up Game',
+                pln: 'Token Listrik'
+            };
+            const activeCatPill = document.getElementById('activeCategoryPill');
+            if (activeCatPill) activeCatPill.textContent = catLabels[cat] || cat;
 
             ['pulsa', 'data', 'game', 'pln'].forEach(c => {
                 const btn = document.getElementById(`cat-${c}`);
@@ -3453,6 +3615,7 @@
 
             populateProviderControls();
             renderCatalogGrid();
+            updateStepProgressUI();
         };
 
         window.handleTargetInput = function(val) {
@@ -3468,7 +3631,7 @@
                     if (detectedBadge) detectedBadge.classList.remove('hidden');
                     if (detectedText) detectedText.textContent = operator;
                     if (autoHint) autoHint.classList.remove('hidden');
-                    if (autoHintText) autoHintText.textContent = `Kartu ${operator} terdeteksi! Daftar produk ${operator} otomatis ditampilkan.`;
+                    if (autoHintText) autoHintText.textContent = `Kartu ${operator} terdeteksi! Daftar item ${operator} otomatis ditampilkan.`;
 
                     if (state.selectedProvider !== operator) {
                         state.selectedProvider = operator;
@@ -3480,6 +3643,61 @@
                 } else {
                     if (detectedBadge) detectedBadge.classList.add('hidden');
                     if (autoHint) autoHint.classList.add('hidden');
+                }
+            }
+            updateStepProgressUI();
+        };
+
+        window.updateStepProgressUI = function() {
+            const s1 = document.getElementById('stepBadge-1');
+            const s2 = document.getElementById('stepBadge-2');
+            const s3 = document.getElementById('stepBadge-3');
+            const groupBadge = document.getElementById('step2SelectedGroupBadge');
+            const stickyBar = document.getElementById('selectedItemCheckoutBar');
+
+            const hasGroup = Boolean(state.selectedProvider);
+            const targetVal = (document.getElementById('targetInput')?.value || '').trim();
+            const hasTarget = targetVal.length >= 3;
+            const hasItem = Boolean(state.selectedProduct);
+
+            if (groupBadge) {
+                if (hasGroup) {
+                    groupBadge.textContent = `Grup: ${state.selectedProvider}`;
+                    groupBadge.classList.remove('hidden');
+                } else {
+                    groupBadge.classList.add('hidden');
+                }
+            }
+
+            if (s1) {
+                s1.className = hasGroup
+                    ? 'flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-emerald-600 text-white font-bold shadow-sm transition-all'
+                    : 'flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-blue-600 text-white font-bold shadow-sm transition-all';
+            }
+            if (s2) {
+                s2.className = hasTarget
+                    ? 'flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-emerald-600 text-white font-bold shadow-sm transition-all'
+                    : hasGroup
+                        ? 'flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-blue-600 text-white font-bold shadow-sm transition-all'
+                        : 'flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold transition-all';
+            }
+            if (s3) {
+                s3.className = hasItem
+                    ? 'flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-blue-600 text-white font-bold shadow-sm transition-all'
+                    : 'flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold transition-all';
+            }
+
+            if (stickyBar) {
+                if (hasItem) {
+                    stickyBar.classList.remove('hidden');
+                    const imgEl = document.getElementById('stickySelectedProdImg');
+                    const nameEl = document.getElementById('stickySelectedProdName');
+                    const priceEl = document.getElementById('stickySelectedProdPrice');
+                    if (imgEl) imgEl.src = getProductImageUrl(state.selectedProduct);
+                    if (nameEl) nameEl.textContent = `${state.selectedProduct.name} (${state.selectedProduct.provider})`;
+                    if (priceEl) priceEl.textContent = formatRupiah(state.selectedProduct.price);
+                } else {
+                    stickyBar.classList.add('hidden');
                 }
             }
         };
@@ -3542,9 +3760,12 @@
             const catProducts = state.products.filter(p => p.category === state.selectedCategory);
             const providers = [...new Set(catProducts.map(p => p.provider))];
 
+            const groupCountText = document.getElementById('groupCountText');
+            if (groupCountText) groupCountText.textContent = `${providers.length} Grup Tersedia`;
+
             const selectEl = document.getElementById('providerFilterSelect');
             if (selectEl) {
-                selectEl.innerHTML = `<option value="">-- Pilih Provider / Produk (${providers.length} Tersedia) --</option>` +
+                selectEl.innerHTML = `<option value="">-- Pilih Grup Produk (${providers.length} Tersedia) --</option>` +
                     providers.map(prov => `<option value="${escapeHtml(prov)}" ${state.selectedProvider === prov ? 'selected' : ''}>${escapeHtml(prov)}</option>`).join('');
             }
 
@@ -3552,14 +3773,24 @@
             if (pillsContainer) {
                 pillsContainer.innerHTML = providers.map(prov => {
                     const isSelected = state.selectedProvider === prov;
+                    const groupItems = catProducts.filter(p => p.provider === prov);
+                    const customGroupImg = groupItems.find(p => p.groupImage)?.groupImage || getGroupArtwork(prov, state.selectedCategory);
+
                     return `
                         <button type="button" onclick="filterByProvider('${escapeHtml(prov)}')"
-                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
+                            class="group relative overflow-hidden rounded-2xl p-2.5 text-left transition-all border-2 flex flex-col justify-between ${
                                 isSelected
-                                    ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/25'
-                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-blue-500'
+                                    ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/60 shadow-md shadow-blue-600/15 ring-2 ring-blue-500/20'
+                                    : 'border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 hover:border-blue-400'
                             }">
-                            ${escapeHtml(prov)}
+                            <div class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 mb-2 relative">
+                                <img src="${escapeHtml(customGroupImg)}" alt="${escapeHtml(prov)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                ${isSelected ? `<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center shadow"><i class="fa-solid fa-check"></i></span>` : ''}
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${escapeHtml(prov)}</div>
+                                <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${groupItems.length} Item Produk</div>
+                            </div>
                         </button>
                     `;
                 }).join('');
@@ -3571,11 +3802,36 @@
 
         window.filterByProvider = function(provider) {
             state.selectedProvider = provider;
+            state.selectedProduct = null;
             const selectEl = document.getElementById('providerFilterSelect');
             if (selectEl) selectEl.value = provider;
             updateGameDynamicInputs();
             populateProviderControls();
             renderCatalogGrid();
+            updateStepProgressUI();
+
+            if (provider) {
+                const targetInput = document.getElementById('targetInput');
+                if (targetInput && !targetInput.value.trim()) {
+                    targetInput.focus();
+                }
+            }
+        };
+
+        window.selectProductItemCard = function(prodId) {
+            const prod = state.products.find(p => p.id === prodId);
+            if (!prod || prod.status !== 'active') return;
+            state.selectedProduct = prod;
+            renderCatalogGrid();
+            updateStepProgressUI();
+        };
+
+        window.proceedSelectedProductCheckout = function() {
+            if (!state.selectedProduct) {
+                showToast('Silakan pilih salah satu item produk terlebih dahulu!', 'warning');
+                return;
+            }
+            window.openCheckoutModal(state.selectedProduct.id);
         };
 
         function renderCatalogGrid() {
@@ -3590,7 +3846,7 @@
                 promptEl.classList.remove('hidden');
                 gridEl.classList.add('hidden');
                 emptyEl.classList.add('hidden');
-                if (summaryEl) summaryEl.textContent = 'Pilih provider di atas atau ketik nomor HP tujuan';
+                if (summaryEl) summaryEl.textContent = 'Pilih grup produk di Langkah 1 atau ketik nomor HP tujuan';
                 return;
             }
 
@@ -3600,7 +3856,7 @@
             );
 
             if (summaryEl) {
-                summaryEl.textContent = `Menampilkan ${filtered.length} paket untuk ${state.selectedProvider}`;
+                summaryEl.textContent = `Menampilkan ${filtered.length} item bergambar untuk grup ${state.selectedProvider}`;
             }
 
             if (filtered.length === 0) {
@@ -3614,39 +3870,62 @@
 
             gridEl.innerHTML = filtered.map(prod => {
                 const isAvailable = prod.status === 'active';
+                const isSelected = state.selectedProduct && state.selectedProduct.id === prod.id;
+                const prodImg = getProductImageUrl(prod);
+
                 return `
-                    <div class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between ${!isAvailable ? 'opacity-60' : ''}">
+                    <div onclick="${isAvailable ? `selectProductItemCard('${escapeHtml(prod.id)}')` : ''}"
+                        class="group relative bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border-2 transition-all flex flex-col justify-between ${
+                            !isAvailable
+                                ? 'opacity-60 border-slate-200 dark:border-slate-800 cursor-not-allowed'
+                                : isSelected
+                                    ? 'border-blue-600 ring-4 ring-blue-500/20 shadow-xl -translate-y-0.5 cursor-pointer'
+                                    : 'border-slate-200/90 dark:border-slate-800 hover:border-blue-500 shadow-sm hover:shadow-lg cursor-pointer'
+                        }">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-cyan-300">
+                            <!-- Individual Product Visual Image Header -->
+                            <div class="relative aspect-[16/10] w-full bg-slate-100 dark:bg-slate-950 overflow-hidden">
+                                <img src="${escapeHtml(prodImg)}" alt="${escapeHtml(prod.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold backdrop-blur-md bg-slate-950/65 text-white border border-white/15">
                                     ${escapeHtml(prod.provider)}
                                 </span>
-                                <span class="text-[11px] font-semibold ${isAvailable ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">
-                                    ${isAvailable ? '● Tersedia' : '● Gangguan'}
+                                <span class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full flex items-center justify-center text-xs shadow-md ${
+                                    isSelected
+                                        ? 'bg-blue-600 text-white'
+                                        : isAvailable
+                                            ? 'bg-emerald-500 text-white'
+                                            : 'bg-rose-600 text-white'
+                                }">
+                                    <i class="fa-solid ${isSelected ? 'fa-check' : isAvailable ? 'fa-bolt' : 'fa-xmark'}"></i>
                                 </span>
                             </div>
-                            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
-                                ${escapeHtml(prod.name)}
-                            </h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
-                                ${escapeHtml(prod.desc)}
-                            </p>
+
+                            <!-- Product Title & Info -->
+                            <div class="p-3.5 sm:p-4 pb-2">
+                                <h3 class="font-display font-bold text-sm sm:text-[15px] leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-2">
+                                    ${escapeHtml(prod.name)}
+                                </h3>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                                    ${escapeHtml(prod.desc)}
+                                </p>
+                            </div>
                         </div>
 
-                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                        <!-- Price & Direct Buy Footer -->
+                        <div class="p-3.5 sm:p-4 pt-2.5 mt-1 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 bg-slate-50/60 dark:bg-slate-950/40">
                             <div>
-                                <div class="text-[11px] text-slate-400">Harga (Potong Saldo)</div>
-                                <div class="font-display font-extrabold text-base text-blue-600 dark:text-cyan-400">
+                                <div class="text-[10px] font-semibold text-slate-400">Harga Member</div>
+                                <div class="font-display font-extrabold text-sm sm:text-base text-blue-600 dark:text-cyan-400">
                                     ${formatRupiah(prod.price)}
                                 </div>
                             </div>
-                            <button type="button" ${!isAvailable ? 'disabled' : `onclick="openCheckoutModal('${escapeHtml(prod.id)}')"`}
-                                class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                            <button type="button" ${!isAvailable ? 'disabled' : `onclick="event.stopPropagation(); openCheckoutModal('${escapeHtml(prod.id)}')"`}
+                                class="px-3 py-2 rounded-xl text-[11px] font-extrabold transition-all shrink-0 ${
                                     isAvailable
-                                        ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20'
+                                        ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-600/20'
                                         : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
                                 }">
-                                ${isAvailable ? 'Beli Sekarang' : 'Kosong'}
+                                ${isAvailable ? 'Beli' : 'Habis'}
                             </button>
                         </div>
                     </div>
@@ -3691,7 +3970,7 @@
 
             state.selectedProduct = prod;
             state.targetValue = formattedTarget;
-
+            document.getElementById('modalProdImg').src = getProductImageUrl(prod);
             document.getElementById('modalProdName').textContent = prod.name;
             document.getElementById('modalProdProvider').textContent = prod.provider;
             document.getElementById('modalTarget').textContent = formattedTarget;
@@ -4442,12 +4721,18 @@
                 const modeLabel = prod.category === 'game'
                     ? (prod.inputMode === 'id_zone' ? 'ID + Zone ID' : prod.inputMode === 'id_server' ? 'UID + Server' : 'ID Saja')
                     : '-';
+                const thumbImg = getProductImageUrl(prod);
 
                 return `
                     <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-950/50 transition-colors">
                         <td class="py-3.5 px-5">
-                            <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(prod.name)}</div>
-                            <div class="text-[11px] font-mono text-slate-400">${escapeHtml(prod.id)}</div>
+                            <div class="flex items-center gap-3">
+                                <img src="${escapeHtml(thumbImg)}" alt="${escapeHtml(prod.name)}" class="w-12 h-9 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100">
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(prod.name)}</div>
+                                    <div class="text-[11px] font-mono text-slate-400">${escapeHtml(prod.id)}</div>
+                                </div>
+                            </div>
                         </td>
                         <td class="py-3.5 px-4 uppercase text-xs font-bold text-slate-500">${escapeHtml(prod.category)}</td>
                         <td class="py-3.5 px-4 font-semibold">${escapeHtml(prod.provider)}</td>
@@ -4473,6 +4758,154 @@
                     </tr>
                 `;
             }).join('');
+        };
+
+        window.handleProductImageFileUpload = function(event, targetType) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if (targetType === 'group') {
+                    state.tempGroupImageBase64 = e.target.result;
+                    const gPrev = document.getElementById('formGroupImagePreview');
+                    if (gPrev) gPrev.src = state.tempGroupImageBase64;
+                } else {
+                    state.tempProdImageBase64 = e.target.result;
+                    const pPrev = document.getElementById('formProdImagePreview');
+                    const urlInput = document.getElementById('formProdImageUrl');
+                    if (pPrev) pPrev.src = state.tempProdImageBase64;
+                    if (urlInput) urlInput.value = '';
+                }
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.updateProductImagePreviewFromUrl = function(targetType, urlVal) {
+            const clean = String(urlVal || '').trim();
+            if (targetType === 'item') {
+                state.tempProdImageBase64 = clean;
+                const pPrev = document.getElementById('formProdImagePreview');
+                if (pPrev) {
+                    pPrev.src = clean || createProductArtwork('ITEM', 'Preview Produk', '#2563eb', '#1e3a8a', 'BARU');
+                }
+            }
+        };
+
+        window.toggleServerOptionsField = function() {
+            const mode = document.getElementById('formInputMode')?.value;
+            const wrapper = document.getElementById('formServerListWrapper');
+            if (wrapper) {
+                wrapper.classList.toggle('hidden', mode !== 'id_server');
+            }
+        };
+
+        window.openProductFormModal = function(prodId = '') {
+            const itemFile = document.getElementById('formProdImageFile');
+            const groupFile = document.getElementById('formGroupImageFile');
+            if (itemFile) itemFile.value = '';
+            if (groupFile) groupFile.value = '';
+
+            if (prodId) {
+                const prod = state.products.find(p => p.id === prodId);
+                if (!prod) return;
+                document.getElementById('productFormTitle').textContent = 'Edit Item & Gambar Produk';
+                document.getElementById('formProdId').value = prod.id;
+                document.getElementById('formCategory').value = prod.category;
+                document.getElementById('formProvider').value = prod.provider;
+                document.getElementById('formName').value = prod.name;
+                document.getElementById('formDesc').value = prod.desc;
+                document.getElementById('formPrice').value = prod.price;
+                document.getElementById('formStatus').value = prod.status;
+                document.getElementById('formInputMode').value = prod.inputMode || 'id_only';
+                document.getElementById('formServerOptions').value = Array.isArray(prod.serverOptions)
+                    ? prod.serverOptions.join(', ')
+                    : 'Asia, America, Europe, TW/HK/MO';
+
+                state.tempProdImageBase64 = prod.image || '';
+                state.tempGroupImageBase64 = prod.groupImage || '';
+
+                const urlInput = document.getElementById('formProdImageUrl');
+                if (urlInput) {
+                    urlInput.value = (prod.image && prod.image.startsWith('http')) ? prod.image : '';
+                }
+                const pPrev = document.getElementById('formProdImagePreview');
+                if (pPrev) pPrev.src = getProductImageUrl(prod);
+
+                const gPrev = document.getElementById('formGroupImagePreview');
+                if (gPrev) gPrev.src = prod.groupImage || getGroupArtwork(prod.provider, prod.category);
+            } else {
+                document.getElementById('productFormTitle').textContent = 'Tambah Item Produk Bergambar';
+                document.getElementById('formProdId').value = '';
+                document.getElementById('formCategory').value = 'pulsa';
+                document.getElementById('formProvider').value = '';
+                document.getElementById('formName').value = '';
+                document.getElementById('formDesc').value = '';
+                document.getElementById('formPrice').value = '';
+                document.getElementById('formStatus').value = 'active';
+                document.getElementById('formInputMode').value = 'id_only';
+                document.getElementById('formServerOptions').value = 'Asia, America, Europe, TW/HK/MO';
+
+                state.tempProdImageBase64 = '';
+                state.tempGroupImageBase64 = '';
+                const urlInput = document.getElementById('formProdImageUrl');
+                if (urlInput) urlInput.value = '';
+                const pPrev = document.getElementById('formProdImagePreview');
+                if (pPrev) pPrev.src = createProductArtwork('ITEM', 'Gambar Item', '#2563eb', '#1e3a8a', 'BARU');
+                const gPrev = document.getElementById('formGroupImagePreview');
+                if (gPrev) gPrev.src = createProductArtwork('GRUP', 'Grup', '#059669', '#064e3b', 'ICON');
+            }
+            toggleServerOptionsField();
+            document.getElementById('productFormModal')?.classList.remove('hidden');
+        };
+
+        window.saveProductFromForm = async function(event) {
+            event.preventDefault();
+            const id = document.getElementById('formProdId').value || ('PRD-' + Date.now());
+            const category = document.getElementById('formCategory').value;
+            const provider = document.getElementById('formProvider').value.trim();
+            const name = document.getElementById('formName').value.trim();
+            const desc = document.getElementById('formDesc').value.trim();
+            const price = Number(document.getElementById('formPrice').value);
+            const status = document.getElementById('formStatus').value;
+            const inputMode = document.getElementById('formInputMode').value;
+            const serverOptions = document.getElementById('formServerOptions').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const payload = {
+                id,
+                category,
+                provider,
+                name,
+                desc,
+                price,
+                status,
+                inputMode,
+                serverOptions,
+                image: state.tempProdImageBase64 || '',
+                groupImage: state.tempGroupImageBase64 || ''
+            };
+            const idx = state.products.findIndex(p => p.id === id);
+
+            if (idx >= 0) {
+                state.products[idx] = payload;
+            } else {
+                state.products.unshift(payload);
+            }
+
+            if (state.tempGroupImageBase64) {
+                state.products.forEach(item => {
+                    if (item.category === category && item.provider.toLowerCase() === provider.toLowerCase()) {
+                        item.groupImage = state.tempGroupImageBase64;
+                    }
+                });
+            }
+
+            await persistState();
+            closeModal('productFormModal');
+            refreshAllUI();
+            showToast('Item & gambar produk berhasil disimpan!', 'success');
         };
 
         window.toggleServerOptionsField = function() {
@@ -4545,22 +4978,22 @@
             showToast('Produk berhasil disimpan ke database!', 'success');
         };
 
-        window.deleteProduct = async function(prodId) {
-            state.products = state.products.filter(p => p.id !== prodId);
-            await persistState();
-            refreshAllUI();
-            showToast('Produk dihapus.', 'info');
-        };
+        window.syncFromGitHub = async function(silent = false) {
+            const inputEl = document.getElementById('githubJsonUrlInput');
+            const rawInput = inputEl?.value.trim() || state.githubUrl || DEFAULT_GITHUB_RAW_URL;
+            const url = normalizeGitHubRawUrl(rawInput);
 
-        window.syncFromGitHub = async function() {
-            const url = document.getElementById('githubJsonUrlInput')?.value.trim();
             if (!url) {
-                showToast('Masukkan URL Raw JSON GitHub terlebih dahulu!', 'warning');
+                if (!silent) showToast('Masukkan URL Raw JSON GitHub terlebih dahulu!', 'warning');
                 return;
             }
 
+            if (inputEl && inputEl.value !== url) {
+                inputEl.value = url;
+            }
+
             const btn = document.getElementById('syncGithubBtn');
-            if (btn) {
+            if (btn && !silent) {
                 btn.disabled = true;
                 btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengambil Data...';
             }
@@ -4582,11 +5015,11 @@
 
                 const label = document.getElementById('catalogSourceLabel');
                 if (label) label.textContent = 'GitHub Sync Active';
-                showToast(`Berhasil memuat ${items.length} produk dari GitHub!`, 'success');
+                if (!silent) showToast(`Berhasil memuat ${items.length} produk dari GitHub!`, 'success');
             } catch (err) {
-                showToast(`Gagal sinkronisasi GitHub: ${err.message}`, 'error');
+                if (!silent) showToast(`Gagal sinkronisasi GitHub: ${err.message}`, 'error');
             } finally {
-                if (btn) {
+                if (btn && !silent) {
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data GitHub';
                 }
@@ -4705,6 +5138,7 @@
             }
 
             await initCloudSync();
+            await window.syncFromGitHub(true);
         });
     </script>
 </body>
