@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AdminLogin — Database Admin HADI PONSEL</title>
+    <meta property="og:title" content="AdminLogin — Database Admin HADI PONSEL">
+    <meta property="og:description" content="Gerbang otorisasi Database Admin HADI PONSEL.">
+    <meta property="og:image" content="https://hadiponsel.id/logo-hadi-ponsel.jpg">
+    <link rel="icon" type="image/jpeg" href="https://hadiponsel.id/logo-hadi-ponsel.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +26,7 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background: radial-gradient(circle at top left, #1e1b4b, #020617 65%);
+            background: radial-gradient(circle at top left, #172554, #020617 65%);
             color: #f8fafc;
             font-family: 'Plus Jakarta Sans', sans-serif;
             display: flex;
@@ -32,7 +36,7 @@
             box-sizing: border-box;
         }
         .card {
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(20px);
             border-radius: 28px;
@@ -42,18 +46,20 @@
             text-align: center;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
         }
-        .icon-box {
-            width: 64px;
-            height: 64px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, #4f46e5, #06b6d4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            color: #fff;
+        .logo-box {
+            width: 72px;
+            height: 72px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #ffffff;
             margin: 0 auto 18px;
-            box-shadow: 0 12px 30px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+            border: 2px solid rgba(52, 211, 153, 0.45);
+        }
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .badge {
             display: inline-block;
@@ -61,15 +67,18 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #67e8f9;
+            color: #6ee7b7;
             font-size: 11px;
             font-weight: 700;
             margin-bottom: 14px;
         }
         h1 {
             margin: 0 0 8px;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 800;
+            background: linear-gradient(90deg, #93c5fd, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         p {
             margin: 0 0 24px;
@@ -85,20 +94,22 @@
             width: 100%;
             padding: 13px 18px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            background: linear-gradient(135deg, #2563eb, #10b981);
             color: #fff;
             text-decoration: none;
             font-size: 13px;
             font-weight: 700;
             box-sizing: border-box;
-            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
         }
     </style>
 </head>
 <body>
     <div class="card">
         <div class="badge"><i class="fa-solid fa-lock"></i> /AdminLogin</div>
-        <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="logo-box">
+            <img src="https://hadiponsel.id/logo-hadi-ponsel.jpg" alt="Logo HADI PONSEL">
+        </div>
         <h1>HADI PONSEL</h1>
         <p>Mengalihkan Anda ke gerbang otorisasi PIN 4 angka Database Admin...</p>
         <a href="/index.html?route=AdminLogin" class="btn">
